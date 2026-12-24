@@ -104,7 +104,7 @@ Lengths on the two sides of a curve, on vertical edges of the strip, on circles:
 
 ### 1.7 SLE_κ(ρ)
 
-**Not in QZ, LM, LD, SCC and the others** (searched for `rho`, `force`, `Bessel`). It is in two other libraries, which the library map and MOTMAP
+**Not in QZ, LM, LD, SCC and the others** (searched for `rho`, `force`, `Bessel`). It is in two other libraries, which the maps of the classical theorems and of Imaginary Geometry
 treat: `InteractingSLE.IsIntegratedSLEEvolution`, `InteractingSLE.IsIntegratedSLEPath`
 (`lean-research-isle/formalizations/interacting_sle/InteractingSLE/Frozen/Spec/`), chordal with force points, and the
 IGBlueprint/IG4 words for whole-plane flow lines. Both are **forward** flows. A reverse SLE_κ(ρ), as in 7.1, 7.2, 8, 9, is nowhere.
