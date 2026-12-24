@@ -28,7 +28,7 @@ Last change: 2026-12-24, by group L.
 | **One table of the whole proof**: every piece of both halves with its direct prerequisites ([`map.tsv`](map.tsv), [how to read it](MAP-TABLE.md)). From now on it decides what is proved when | done on 24 December: 639 rows, no circle. 37 rows are gaps which no reading had as a piece. An independent reading against the text is still needed |
 | Exact statements in Lean of the numbered statements of Sections 3 to 16 (first those which cross the border: 3.1 to 3.3, the laws of Section 4, Section 5, 11.1, 11.6, 12.1, 15.4, 16.1, 16.2), then of 27.3 to 27.6 and Sections 28 to 35 with items 1.14 to 1.19 | in work since 24 December |
 | Independent reading of the definitions of the surfaces and of items 1.1 to 1.5 | done on 24 December ([report](reading/surfaces-second.md)): right, except for two repairs, which are made in `drafts/` |
-| **Pieces of Half 2 taken over with your agreement (24 December)**: 27.F2, 27.F4, 27.F6, 27.F8, and 22.G8 and 2.C9 with their exact statements | 27.F8 proved, the others in work |
+| **Pieces of Half 2 taken over with your agreement (24 December)**: 27.F2, 27.F4, 27.F6, 27.F8, and 22.G8 and 2.C9 with their exact statements | all six proved on 24 December: 27.F2, 27.F8, 22.G8 with nothing open below them; 27.F4, 27.F6 from your 27.F3, 27.F5, 24.5; 2.C9 from your 2.B7 and 2.C8b. Statements of 22.G8, 2.C9 and of what 2.C9 uses of 2.C8b: `drafts/MoT/Sec22G8.lean`, `Sec02C9.lean`, `Sec02C8b.lean` |
 
 **Proofs in Half 1, begun on 24 December.** The order of work is now: the table and the statements first. Until they
 are complete we prove only pieces which rest on the libraries alone. The names are those of the reports in
