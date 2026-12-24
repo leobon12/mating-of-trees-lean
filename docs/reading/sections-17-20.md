@@ -233,6 +233,10 @@ them, transfer `localRule_tr`, `local_pair`, `ae_localRule_of_return_node`. Merg
 **N18.2 Arithmetic.** *Statement.* 0<k<4, λ>0, P=(4−k)λ. No element of Pℤ ∪ (P/2+Pℤ) lies in (−P/2, 0). If k ≤ 2 no element of P/2+Pℤ lies in (−P/2, kλ/2). If k ≤ 8/3 no nonzero
 element of Pℤ lies there. *Proof.* P/2 ≥ kλ/2 iff k ≤ 2; P ≥ kλ/2 iff k ≤ 8/3. *Difficulty 1, 150 lines.*
 
+*Correction, 24 December.* The proof of N18.5 below does not work: with the walk fixed and only h averaged, the mean of the length on a walk is singular to Lebesgue measure in a side chart. So N18.3 does not give N18.5 and is
+not needed. N18.5 is proved as in the text ("Measures tested against the other passage"): given the tested line its length is a known measure, every fixed point is missed by the other line, and the integral has mean zero; the test of
+`n27_5` on gate pairs sees both lines.
+
 **N18.3 Contacts are Lebesgue null in side charts.** *Statement.* A, B two walks as in N18.1, or A = B. For a visit a of A, a contact on side e is a pair of visits as in N18.1 with B locally on side e. Almost surely for every
 `ShoreChart A e F J u`: {x ∈ J : A has at u(x) a contact with B on side e} has Lebesgue measure zero. *Proof.* `n36_1` with the test T of 2.3 (S4): a chart ψ of an incident half-disk on side e, flat on A, in which the
 trace of B on the line is null. T is typical: a prescribed real point is missed by the reference ray (`n4_3`: landing would need a force point weight ≤ −2, here it is Δ/λ − 2 > −2), then Fubini. For non-fresh visits replace A, B by the helpers.
