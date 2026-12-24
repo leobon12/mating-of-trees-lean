@@ -1,4 +1,4 @@
-import MoTNum.N24_8Def
+import MoT.Num.N24_8Def
 import MoT.Sk24tJoin
 import MoT.S26BC
 import MoT.Sk26tDef

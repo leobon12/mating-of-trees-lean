@@ -1,4 +1,4 @@
-import MoTNum.N24_8Def
+import MoT.Num.N24_8Def
 
 /-!
 # 24.9: the words of the statement

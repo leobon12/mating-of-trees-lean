@@ -39,7 +39,8 @@ def field (E : DiskHost) (K : ℝ) (g : HField) : Fld dWin := fieldIn dWin E.f E
 def fill (E : DiskHost) (K : ℝ) (g : HField) : Curve := (plainFill K g).map E.f
 
 /-- The directed arm of colour `s` from the seed `z` up to its matching attachment: the stopped arm of 67.1 (`IGBlueprint.stoppedArm`), which is the arm of the text for
-`4 < K < 8`. Its colour is named there as seen from the other half-plane, therefore `s.opp`; it starts at the seed and ends on the bank of colour `s`. -/
+`4 < K < 8`. Its colour is named there as seen from the other half-plane, therefore `s.opp`; almost surely it starts at the seed and ends on the bank of colour `s`. (The pair of arms
+`IGBlueprint.matchingPair` is made for `K ≥ 8`; for `4 < K < 6` it stops with positive probability at an earlier landing, where the heights do not match, and is not the arm of the text.) -/
 def arm (E : DiskHost) (K : ℝ) (s : Side) (z : ℂ) (g : HField) : Curve := (stoppedArm K .bare (E.back z) g s.opp).map E.f
 
 /-- The restriction of the field to `V ∩ 𝔻`. -/

@@ -6,7 +6,7 @@ is the same thing as two random continuum trees glued along their branches, a "m
 of correlated Brownian motions, and this pair determines both the surface and the curve. On the way they show how such
 surfaces can be cut along SLE curves and welded back together.
 The 19 numbered items of Section 1 of the paper are proved here, in Lean 4, all but the last sentence of Remark 1.12. The
-proof has 98 numbered statements of its own; 82 of them are covered so far and 16 are in work.
+proof has 98 numbered statements of its own; 83 of them are covered so far and 15 are in work.
 
 This repository is for a formalization in Lean 4 of Section 1 of Bertrand Duplantier, Jason Miller and
 Scott Sheffield, *Liouville quantum gravity as a mating of trees*
@@ -14,9 +14,9 @@ Scott Sheffield, *Liouville quantum gravity as a mating of trees*
 qualifications that the proof in [`paper/`](paper) makes to them. The last sentence of Remark 1.12, on the Euclidean analogue of
 Holden and Sun (statements 23.4 to 23.6 of the proof), is in work.
 
-**State (24 December 2026):** 161 Lean statements proved; 82 of 98 numbered statements covered, 16 in work. The goal is
+**State (24 December 2026):** 162 Lean statements proved; 83 of 98 numbered statements covered, 15 in work. The goal is
 that nothing is assumed beyond Mathlib. The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
-groups. [`OPEN.md`](OPEN.md) lists the 161 statements: 22 for the 19 items, 98 for numbered statements of the proof, and
+groups. [`OPEN.md`](OPEN.md) lists the 162 statements: 22 for the 19 items, 99 for numbered statements of the proof, and
 41 for statements in its running text. There is no `sorry`, and the only axioms are Lean's three standard ones. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
 their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
 `MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md).
@@ -61,12 +61,11 @@ The numbered statements of the proof which are in work:
 - 23.4: reconstruction in the Euclidean setting, in work
 - 23.5: chaos on the chord's content, in work
 - 23.6: Minkowski lengths determine the curve, in work
-- 24.8: two disk rays agreeing locally, in work
 - 24.9: interval images determined by field, in work
 - 24.10: tightness of merging disk curves, in work
 - 30.1: field seen at typical time, in work
 
-The Lean statements of 24.8, 24.9 and 24.10 are in the separate folder [`MoTNum/`](MoTNum), with `sorry`.
+The Lean statements of 24.9 and 24.10 are in the separate folder [`MoTNum/`](MoTNum), with `sorry`.
 
 ## Where the Lean form differs from the paper
 
