@@ -46,21 +46,24 @@ are complete we prove only pieces which rest on the libraries alone. The names a
 |---|---|
 | What the *Imaginary Geometry* library gives at each of the 179 places where the text rests on it: [`LIBRARY-IG.md`](LIBRARY-IG.md), table [`LIBRARY-IG.tsv`](LIBRARY-IG.tsv) | done 24 December, by reading; nothing compiled for it |
 | Script that finds every definition a frozen statement uses and reports a change of any of them | done on 24 December: `frozen/check.py` with `frozen/Probe.lean`, how to run it: `frozen/README.md`, 24 test cases: `frozen/TESTS.md`. The first base is made when the build files are here |
-| Second reading, by two readers, of the drafts in `drafts/`: Section 1 with items 1.6 to 1.8, then the probabilistic part, before they are frozen | Section 1 done. `LevBasic`, `LevRegen`, `LevCone` done: `isGap_iff` needs the hypothesis `0 ∈ F`, all else true as typed. The other files in work |
-| Second reading of the shorter ways in our half: 17.1, 18.2, 20.1, those in Sections 25 and 26, and the pieces L1 to L3 in place of 24.7 to 24.10 | in work since 24 December |
-| Reading of the definitions of the surfaces and of the space-filling curve, before they are frozen; first `SrfLaws`, `SrfCut`, items 1.4, 1.5, 1.9 | next, after the probabilistic part |
+| Second reading, by two readers, of the drafts in `drafts/`: Section 1 with items 1.6 to 1.8, then the probabilistic part, before they are frozen | done on 24 December by two readers: `isGap_iff` needs the hypothesis `0 ∈ F`, `exists_poisson` one universe for `S` and the probability space; all else true as typed |
+| Second reading of the shorter ways in our half: 17.1, 18.2, 20.1, those in Sections 25 and 26, and the pieces L1 to L3 in place of 24.7 to 24.10 | done on 24 December: all hold, with the additions in issue 1; 24.L1 to 24.L3 without hypothesis (B) |
+| Reading of the definitions of the surfaces and of the space-filling curve, before they are frozen; first `SrfLaws`, `SrfCut`, items 1.4, 1.5, 1.9 | done on 24 December; the faults found (disk and sphere bounds, `igBlueprint_cone`) are in issue 1 |
+| Comparison of the rows of Half 2 in `map.tsv` with the text: [`reading/map-corrections-half-2.tsv`](reading/map-corrections-half-2.tsv) | done on 24 December, by reading |
+| Independent reading of `For*.lean` | statements 27.3, 27.6, 28.1, 28.2 and items 1.14 to 1.17 done; `Welding`, `IsWall`, `IsConeWall` read once, second reading in work |
 
-**First proofs in Half 2.** They start when the last commit of *Imaginary Geometry* is on its `main`; none is started yet.
-The names of Section 1 are those of `drafts/MoT` (A1 to A4 and A-Moore in the report on Sections 1 and 2 are the same
-work), the others those of the reports in `docs/reading/`.
+**Proofs in Half 2.** Started on 24 December. The names are those of `map.tsv`. Until the build files are here each piece has a
+file in `drafts/MoT/Pf/`, with the name of its section and row.
 
-| Section | Taken by group A |
-|---|---|
-| 1 | E2 (absolute continuity of the excursion), E4 (reflection at the running minimum), M2 (unicoherence), M3 (arc in a path) |
-| 2 | C0 (planar Brownian tools), C1 (exit from the sector), C2 (the killed kernel) |
-| 19 | N19.2 (fillings), N19.6 (Gaussian law and continuous version) |
-| 21 | O1 (the integer between two incoming arcs) |
-| 23 | P1 (translations and dyadic dilations), P6 (crossings) |
+| Section | In work | Next, taken by group A | Proved |
+|---|---|---|---|
+| 1 | E0 and E2 (absolute continuity of bridge and excursion), E4 (reflection at the running minimum), M2 (unicoherence), M3 (arc in a path) | E1, E3, E5, E6, M1, M4 | |
+| 2 | C0 (planar Brownian tools), C2 (the killed kernel), Dynkin's formula with time (for C2) | C1 (exit from the sector), C4 | |
+| 17 | | N17.1, N17.2 | |
+| 19 | N19.2 (fillings), N19.6 (Gaussian law and continuous version) | | |
+| 21 | O1 and O2 as one piece (the gap of two passages, order of the visits), T1 | | |
+| 23 | P1 (translations and dyadic dilations) | | P6 (crossings): `S23_P6.lean` |
+| 27 | | C1 | |
 
 ## Changes of statements
 
