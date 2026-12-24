@@ -144,4 +144,150 @@ theorem min_ne_of_disjoint_real {Ω : Type*} [MeasurableSpace Ω] {P : Measure �
   have h : (fun t => w t ω) = fun t => B t ω := funext h1
   rwa [h] at h2
 
+/-! ### The two-sided planar motion -/
+
+/-- A real process indexed by the line with the covariance of two-sided Brownian motion of variance rate `σ²`. -/
+lemma ae_ne_min_twoSided {σ : ℝ} (hσ : 0 < σ) {X : ℝ → Ω → ℝ} (hg : IsGaussianProcess X P)
+    (hm : ∀ t, ∫ ω, X t ω ∂P = 0)
+    (hcov : ∀ s t, cov[X s, X t; P] = σ ^ 2 * MoT.Lev.bmCov s t)
+    (hcont : ∀ᵐ ω ∂P, Continuous fun t => X t ω)
+    {a b c d : ℝ} (hab : a ≤ b) (hbc : b < c) (hcd : c ≤ d) :
+    ∀ᵐ ω ∂P, sInf ((fun t => X t ω) '' Icc a b) ≠ sInf ((fun t => X t ω) '' Icc c d) := by
+  have : IsProbabilityMeasure P := hg.isProbabilityMeasure
+  have hL2 : ∀ t, MemLp (X t) 2 P := fun t => (hg.hasGaussianLaw_eval t).memLp_two
+  have hint : ∀ t, Integrable (X t) P := fun t => (hL2 t).integrable one_le_two
+  -- the standard motion after `a`
+  set W : ℝ≥0 → Ω → ℝ := fun t ω => σ⁻¹ * (X (a + t) ω - X a ω) with hW
+  have hWg : IsGaussianProcess W P := by
+    refine hg.of_isGaussianProcess fun t => ?_
+    classical
+    refine ⟨{a + (t : ℝ), a}, σ⁻¹ • (ContinuousLinearMap.proj (R := ℝ)
+        (φ := fun _ : ({a + (t : ℝ), a} : Finset ℝ) => ℝ) ⟨a + (t : ℝ), by simp⟩ -
+      ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ({a + (t : ℝ), a} : Finset ℝ) => ℝ) ⟨a, by simp⟩), fun ω => ?_⟩
+    simp [hW]
+  have hWm : ∀ t, ∫ ω, W t ω ∂P = 0 := fun t => by
+    simp only [hW]
+    rw [integral_const_mul, integral_sub (hint _) (hint _), hm, hm, sub_zero, mul_zero]
+  have hWc : ∀ s t : ℝ≥0, s ≤ t → cov[W s, W t; P] = s := by
+    intro s t hst
+    have e : ∀ r : ℝ≥0, W r = fun ω => σ⁻¹ * (X (a + r) - X a) ω := fun r => rfl
+    rw [e, e, covariance_const_mul_left, covariance_const_mul_right,
+      covariance_sub_left (hL2 _) (hL2 _) ((hL2 _).sub (hL2 _)),
+      covariance_sub_right (hL2 _) (hL2 _) (hL2 _), covariance_sub_right (hL2 _) (hL2 _) (hL2 _),
+      hcov, hcov, hcov, hcov]
+    have key : MoT.Lev.bmCov (a + s) (a + t) - MoT.Lev.bmCov (a + s) a -
+        (MoT.Lev.bmCov a (a + t) - MoT.Lev.bmCov a a) = s := by
+      have h1 : (s : ℝ) ≤ t := hst
+      have e1 : a + (t : ℝ) - (a + s) = t - s := by ring
+      have e2 : a - (a + (s : ℝ)) = -s := by ring
+      have e3 : a + (t : ℝ) - a = t := by ring
+      simp only [MoT.Lev.bmCov, e1, e2, e3, sub_self, abs_zero, abs_neg,
+        abs_of_nonneg (sub_nonneg.2 h1), NNReal.abs_eq]
+      ring
+    have hσ0 : σ ≠ 0 := hσ.ne'
+    field_simp
+    linear_combination key
+  have hWB : IsBrownianReal W P :=
+    { toIsPreBrownianReal := hWg.isPreBrownianReal_of_covariance hWm hWc
+      cont := hcont.mono fun ω h => by
+        simp only [hW]
+        exact continuous_const.mul ((h.comp (continuous_const.add NNReal.continuous_coe)).sub continuous_const) }
+  have htn : ∀ x y : ℝ, x ≤ y → (x - a).toNNReal ≤ (y - a).toNNReal := fun x y h =>
+    Real.toNNReal_le_toNNReal (by linarith)
+  have hbc' : (b - a).toNNReal < (c - a).toNNReal :=
+    (Real.toNNReal_lt_toNNReal_iff (by linarith)).2 (by linarith)
+  filter_upwards [hcont, min_ne_of_disjoint_real hWB (htn a b hab) hbc' (htn c d hcd)] with ω hc h
+  -- the minima of `X` are the same affine image of the minima of `W`
+  have key : ∀ x y : ℝ, a ≤ x → x ≤ y → sInf ((fun t => X t ω) '' Icc x y) =
+      X a ω + σ * sInf ((fun t => W t ω) '' Icc (x - a).toNNReal (y - a).toNNReal) := by
+    intro x y hax hxy
+    set e : ℝ ≃o ℝ := (OrderIso.mulLeft₀ σ hσ).trans (OrderIso.addLeft (X a ω)) with he
+    have hWω : Continuous fun t => W t ω := by
+      simp only [hW]
+      exact continuous_const.mul ((hc.comp (continuous_const.add NNReal.continuous_coe)).sub continuous_const)
+    have hne : ((fun t => W t ω) '' Icc (x - a).toNNReal (y - a).toNNReal).Nonempty :=
+      (nonempty_Icc.2 (htn x y hxy)).image _
+    have hbdd := (isCompact_Icc (a := (x - a).toNNReal) (b := (y - a).toNNReal)).image hWω
+    have himg : (fun t => X t ω) '' Icc x y =
+        e '' ((fun t => W t ω) '' Icc (x - a).toNNReal (y - a).toNNReal) := by
+      have hev : ∀ t : ℝ≥0, e (W t ω) = X (a + t) ω := fun t => by
+        simp only [he, hW, OrderIso.trans_apply, OrderIso.mulLeft₀_apply, OrderIso.addLeft_apply]
+        rw [mul_inv_cancel_left₀ hσ.ne']
+        ring
+      rw [image_image]
+      simp only [hev]
+      ext v
+      constructor
+      · rintro ⟨t, ht, rfl⟩
+        have h0 : 0 ≤ t - a := by linarith [ht.1]
+        refine ⟨(t - a).toNNReal, ⟨htn x t ht.1, htn t y ht.2⟩, ?_⟩
+        simp only [Real.coe_toNNReal _ h0, add_sub_cancel]
+      · rintro ⟨r, hr, rfl⟩
+        have h1 := NNReal.coe_le_coe.2 hr.1
+        have h2 := NNReal.coe_le_coe.2 hr.2
+        rw [Real.coe_toNNReal _ (by linarith)] at h1 h2
+        exact ⟨a + r, ⟨by linarith, by linarith⟩, rfl⟩
+    rw [himg, ← e.map_csInf' hne hbdd.bddBelow]
+    rfl
+  rw [key a b le_rfl hab, key c d (hab.trans hbc.le) hcd]
+  intro heq
+  exact h (mul_left_cancel₀ hσ.ne' (add_left_cancel heq))
+
+/-- **1.A5.** Almost surely the minima of a coordinate over any two disjoint closed rational intervals of the line are
+different (`b < c` orders the two intervals). -/
+theorem min_ne_of_disjoint {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {σ ρ : ℝ} (hσ : 0 < σ)
+    {Z : ℝ → Ω → ℝ × ℝ} (hZ : MoT.Lev.IsPlanarBM2 σ ρ Z P) :
+    ∀ᵐ ω ∂P, ∀ a b c d : ℚ, a ≤ b → b < c → c ≤ d →
+      sInf ((fun t => (Z t ω).1) '' Icc (a : ℝ) b) ≠ sInf ((fun t => (Z t ω).1) '' Icc (c : ℝ) d) ∧
+      sInf ((fun t => (Z t ω).2) '' Icc (a : ℝ) b) ≠ sInf ((fun t => (Z t ω).2) '' Icc (c : ℝ) d) := by
+  have h1 : IsGaussianProcess (fun t ω => (Z t ω).1) P := by
+    refine hZ.gauss.of_isGaussianProcess fun t => ⟨{t},
+      (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.proj (R := ℝ) ⟨t, by simp⟩), fun ω => rfl⟩
+  have h2 : IsGaussianProcess (fun t ω => (Z t ω).2) P := by
+    refine hZ.gauss.of_isGaussianProcess fun t => ⟨{t},
+      (ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.proj (R := ℝ) ⟨t, by simp⟩), fun ω => rfl⟩
+  have c1 : ∀ᵐ ω ∂P, Continuous fun t => (Z t ω).1 := hZ.cont.mono fun ω h => continuous_fst.comp h
+  have c2 : ∀ᵐ ω ∂P, Continuous fun t => (Z t ω).2 := hZ.cont.mono fun ω h => continuous_snd.comp h
+  simp only [ae_all_iff, eventually_imp_distrib_left]
+  intro a b c d hab hbc hcd
+  have hab' : (a : ℝ) ≤ b := by exact_mod_cast hab
+  have hbc' : (b : ℝ) < c := by exact_mod_cast hbc
+  have hcd' : (c : ℝ) ≤ d := by exact_mod_cast hcd
+  exact (ae_ne_min_twoSided hσ h1 hZ.mean₁ hZ.cov₁₁ c1 hab' hbc' hcd').and
+    (ae_ne_min_twoSided hσ h2 hZ.mean₂ hZ.cov₂₂ c2 hab' hbc' hcd')
+
+/-- Two local minima with different times, one left of the other, have rational intervals around them on which they are
+the minima. -/
+lemma exists_interval_of_isLocalMin {f : ℝ → ℝ} {s : ℝ} (hs : IsLocalMin f s) {l r : ℝ} (hl : l < s) (hr : s < r) :
+    ∃ a b : ℚ, l < a ∧ (a : ℝ) < s ∧ s < b ∧ (b : ℝ) < r ∧ sInf (f '' Icc (a : ℝ) b) = f s := by
+  obtain ⟨l', r', ⟨hl', hr'⟩, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 hs
+  obtain ⟨a, ha1, ha2⟩ := exists_rat_btwn (max_lt hl hl')
+  obtain ⟨b, hb1, hb2⟩ := exists_rat_btwn (lt_min hr hr')
+  refine ⟨a, b, (le_max_left _ _).trans_lt ha1, ha2, hb1, hb2.trans_le (min_le_left _ _), ?_⟩
+  refine IsLeast.csInf_eq ⟨mem_image_of_mem f ⟨ha2.le, hb1.le⟩, ?_⟩
+  rintro _ ⟨x, hx, rfl⟩
+  exact hsub ⟨((le_max_right _ _).trans_lt ha1).trans_le hx.1, hx.2.trans_lt (hb2.trans_le (min_le_right _ _))⟩
+
+lemma localMin_ne_of_intervals {f : ℝ → ℝ}
+    (h : ∀ a b c d : ℚ, a ≤ b → b < c → c ≤ d → sInf (f '' Icc (a : ℝ) b) ≠ sInf (f '' Icc (c : ℝ) d))
+    {s t : ℝ} (hst : s ≠ t) (hs : IsLocalMin f s) (ht : IsLocalMin f t) : f s ≠ f t := by
+  wlog hlt : s < t generalizing s t
+  · exact (this hst.symm ht hs (lt_of_le_of_ne (not_lt.1 hlt) hst.symm)).symm
+  obtain ⟨m, hm1, hm2⟩ := exists_between hlt
+  obtain ⟨a, b, -, ha, hb, hbm, e1⟩ := exists_interval_of_isLocalMin hs (sub_one_lt s) hm1
+  obtain ⟨c, d, hmc, hc, hd, -, e2⟩ := exists_interval_of_isLocalMin ht hm2 (lt_add_one t)
+  rw [← e1, ← e2]
+  exact h a b c d (by exact_mod_cast (ha.trans hb).le) (by exact_mod_cast hbm.trans hmc)
+    (by exact_mod_cast (hc.trans hd).le)
+
+/-- Almost surely two different local minimum times of a coordinate have different values. -/
+theorem localMin_values_ne {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {σ ρ : ℝ} (hσ : 0 < σ)
+    {Z : ℝ → Ω → ℝ × ℝ} (hZ : MoT.Lev.IsPlanarBM2 σ ρ Z P) :
+    ∀ᵐ ω ∂P, ∀ s t : ℝ, s ≠ t →
+      (IsLocalMin (fun u => (Z u ω).1) s → IsLocalMin (fun u => (Z u ω).1) t → (Z s ω).1 ≠ (Z t ω).1) ∧
+      (IsLocalMin (fun u => (Z u ω).2) s → IsLocalMin (fun u => (Z u ω).2) t → (Z s ω).2 ≠ (Z t ω).2) := by
+  filter_upwards [min_ne_of_disjoint hσ hZ] with ω h s t hst
+  exact ⟨localMin_ne_of_intervals (fun a b c d h1 h2 h3 => (h a b c d h1 h2 h3).1) hst,
+    localMin_ne_of_intervals (fun a b c d h1 h2 h3 => (h a b c d h1 h2 h3).2) hst⟩
+
 end MoT.Pf.S01_A5
