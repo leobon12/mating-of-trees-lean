@@ -45,7 +45,7 @@ are complete we prove only pieces which rest on the libraries alone. The names a
 | What | State |
 |---|---|
 | What the *Imaginary Geometry* library gives at each of the 179 places where the text rests on it: [`LIBRARY-IG.md`](LIBRARY-IG.md), table [`LIBRARY-IG.tsv`](LIBRARY-IG.tsv) | done 24 December, by reading; nothing compiled for it |
-| Script that finds every definition a frozen statement uses and reports a change of any of them | in work since 24 December |
+| Script that finds every definition a frozen statement uses and reports a change of any of them | done on 24 December: `frozen/check.py` with `frozen/Probe.lean`, how to run it: `frozen/README.md`, 24 test cases: `frozen/TESTS.md`. The first base is made when the build files are here |
 | Second reading, by two readers, of the drafts in `drafts/`: Section 1 with items 1.6 to 1.8, then the probabilistic part, before they are frozen | Section 1 done. `LevBasic`, `LevRegen`, `LevCone` done: `isGap_iff` needs the hypothesis `0 ∈ F`, all else true as typed. The other files in work |
 | Second reading of the shorter ways in our half: 17.1, 18.2, 20.1, those in Sections 25 and 26, and the pieces L1 to L3 in place of 24.7 to 24.10 | in work since 24 December |
 | Reading of the definitions of the surfaces and of the space-filling curve, before they are frozen; first `SrfLaws`, `SrfCut`, items 1.4, 1.5, 1.9 | next, after the probabilistic part |
