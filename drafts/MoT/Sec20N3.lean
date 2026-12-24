@@ -14,10 +14,12 @@ word, so that `n20_2` gives such a `τ`. It is a time of the curve alone, in are
 visited more than once.
 
 Inputs: `lemma18_1`, `thm19_3` (anchors), 20.N20.2, 20.N20.1 (`Section20.N20-1`), 18.N18.6, 17.N17.7, 17.N17.W, Cameron-Martin.
+Check: put the file into drafts/MoT and run mot-lean.sh.
 
-The last two clauses of `hτ` say which visit of the merger point is meant: the walk of `v (a q)` joins that of `v n`, and
-the walk of `v (b q)` joins that of `v m`, strictly before the merger of these two (positions, no points: a walk from an
-interior time may pass a point twice, and the joining path alone does not say which visit is meant).
+The last two clauses of `hτ` say which visit of the merger point is meant: the walk of `v (a q)` joins that of `v n` before
+the merger of the walks of `n` and `m`, and the walk of `v (b q)` joins that of `v n` at this merger, not before (positions on
+the walk of `n`, no points: a walk from an interior time may pass a point twice, and the joining path alone does not say
+which visit is meant).
 -/
 
 set_option autoImplicit false
@@ -44,7 +46,7 @@ theorem n20_3 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2)
           Tendsto (fun q => v (a q)) atTop (𝓝 (τ c)) ∧ Tendsto (fun q => v (b q)) atTop (𝓝 (τ c)) ∧
           ∀ q, p ∈ ((W (v (a q))).joinPath (W (v (b q)))).trace ∧
             (v (a q) = v n ∨ ((W (v n)).merger (W (v (a q)))).1 < ((W (v n)).merger (W (v m))).1) ∧
-            (v (b q) = v m ∨ ((W (v m)).merger (W (v (b q)))).1 < ((W (v m)).merger (W (v n))).1)) :
+            ((W (v n)).merger (W (v (b q)))).1 = ((W (v n)).merger (W (v m))).1) :
     ∀ᵐ x ∂P,
       let η := quantumCurve γ (h x) (ξ x)
       let Z := lengthPair γ (h x) η

@@ -13,9 +13,9 @@ The statement is made on the curve alone, in its own area time (`curveLaw`): `τ
 which is what N20.3 uses. For the quantum clock the same point and the same walks are read at the image of `τ` under the
 change of clock. The marks are dense, so that their visit times are dense.
 
-The last two clauses say which visit of the merger point is meant: before the merger of the walks of `n` and `m`, the walk
-of `v (a q)` has joined that of `v n`, and the walk of `v (b q)` has joined that of `v m` (positions on the outer walk, no
-points: a walk from an interior time may pass a point twice).
+The last two clauses say which visit of the merger point is meant: the walk of `v (a q)` has joined that of `v n` before
+the merger of the walks of `n` and `m`, and the walk of `v (b q)` joins that of `v n` at this merger, not before (positions on
+the walk of `n`, no points: a walk from an interior time may pass a point twice).
 -/
 
 set_option autoImplicit false
@@ -40,7 +40,7 @@ theorem n20_2 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (z : ℕ → ℂ) (hz : DenseRan
           Tendsto (fun q => v (a q)) atTop (𝓝 (τ c)) ∧ Tendsto (fun q => v (b q)) atTop (𝓝 (τ c)) ∧
           ∀ q, p ∈ ((W (v (a q))).joinPath (W (v (b q)))).trace ∧
             (v (a q) = v n ∨ ((W (v n)).merger (W (v (a q)))).1 < ((W (v n)).merger (W (v m))).1) ∧
-            (v (b q) = v m ∨ ((W (v m)).merger (W (v (b q)))).1 < ((W (v m)).merger (W (v n))).1) := by
+            ((W (v n)).merger (W (v (b q)))).1 = ((W (v n)).merger (W (v m))).1 := by
   sorry
 
 end MoT.Sfc
