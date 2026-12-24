@@ -8,7 +8,7 @@ import MoT.LevGood
 Text: Section 27, "The loop and line coordinates" and "Disk attachment and orientation"; DMS, before Definition 1.14.
 `k = γ²`, `2 < k < 4`, `K = 16/k = dual (γ^2)`, `p = 4/k = K/4` (DMS: `α = κ'/4`).
 
-The *record* (side, stable path, for each jump a quantum disk with one boundary mark) is the definition; the
+WORDS, decision 8: the *record* (side, stable path, for each jump a quantum disk with one boundary mark) is the definition; the
 *surface* (`ForSurf`) is its image with contour and time forgotten.
 -/
 
@@ -62,7 +62,7 @@ def diskSeed (γ : ℝ) : Measure HField :=
 /-- The disk `h`, enlarged to the perimeter `l`. -/
 def resize (γ l : ℝ) (h : HField) : HField := shift h ((γ / 2)⁻¹ * Real.log (l / perimeter γ h))
 
-/-- `diskAt γ 2 l` (weight 2: the ordinary disk, text: `n_{k-2}`) is the seed enlarged to `l`. -/
+/-- `diskAt γ 2 l` of SRF (weight 2: the ordinary disk, text: `n_{k-2}`) is the seed enlarged to `l`. -/
 theorem diskAt_eq_resize (γ l : ℝ) : diskAt γ 2 l = (diskSeed γ).map (resize γ l) := rfl
 
 /-- **The rooted disk of perimeter `l`.** The two construction marks `0, ∞` are independent samples of the normalized length (24.5);
@@ -111,9 +111,11 @@ structure Forest (γ : ℝ) (s : Side) where
 
 variable {γ : ℝ} {s : Side}
 
-/-- The σ-algebra of the path and of the marked point measure of the jumps. -/
+/-- The σ-algebra of the path, of the marked point measure of the jumps, and of the event that the path is right continuous with left
+limits. The last one is needed: a measurable set of paths depends on countably many times only, so that without it no law on this
+space could be carried by paths which are right continuous with left limits. -/
 instance : MeasurableSpace (Forest γ s) :=
-  MeasurableSpace.comap (fun F : Forest γ s => (F.path, Lev.markMeasure (Lev.jumps F.path) F.disk)) inferInstance
+  MeasurableSpace.comap (fun F : Forest γ s => ((F.path, Lev.markMeasure (Lev.jumps F.path) F.disk), IsCadlag F.path)) inferInstance
 
 /-- The line alone: the path `-t`, without jumps. -/
 instance : Inhabited (Forest γ s) := ⟨⟨fun t => -(t : ℝ), fun _ => default, fun _ _ => rfl⟩⟩
