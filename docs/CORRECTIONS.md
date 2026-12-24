@@ -142,3 +142,12 @@ All 11 statements are true as written, for 2 < k < 4. Seven small gaps, all repa
 32.1 uses 2.2, which is stated only for continuous paths without marks; 2.2 has to be stated for paths with jumps.
 A new proof of 31.1 by unique welding makes 29.2 and Section 30 unnecessary, and 33.1 follows from the stable process
 alone (report, 2.1 and 2.2); **both not yet read by a second person**, the text is the fallback.
+
+## Section 24 (group L, 24 December)
+
+24.1 to 24.6 and their running text are true as written; nine gaps, all repaired (report). In 24.7 to 24.10 the reader
+found no error, but did not compare every step with the edition: **these four are read, not certified.** They serve
+only the tightness of the curves in 26.1. The reader replaces them by a deterministic lemma (pieces L1 to L3), **not
+yet read by a second person**; the text is the fallback. With this replacement the estimate at the end of the excursion
+in Section 26 is needed and must stay, against the proposal in the reading of Sections 25 and 26; a proof of about 250
+lines is given (piece N17).
