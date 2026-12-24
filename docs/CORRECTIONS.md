@@ -16,3 +16,21 @@ All nine statements are true as written, in all ranges. Seven small gaps:
 | 2.4, compensation | E_x B_tau = x at the exit is used silently | true since p > 1; follows from the tail of the excursion measure |
 | 2.6, last paragraph | "generate the same information" rests on the decomposition of Lévy and Itô | direct proof, node C9 (c) of the report |
 | 25.2 | distinct values of local minima, and "goes lower immediately after b'", used without reference | nodes A5 and C5 (e) of the report |
+
+## Sections 27 and 28 (group L, 24 December)
+
+All eight statements are true as written; no false step. Four true facts are used which stand earlier only inside a
+proof or in running text. They need numbers of their own:
+
+| Used in | Missing statement | Where it belongs |
+|---|---|---|
+| 27.3 | the conformal map onto a swallowed component extends continuously to the closed disk, for all components at once | 25.1 |
+| 27.6 | the local rule of increments: one Borel function gives the increments inside a bead of the past | after 19.2 |
+| 27.6 | who visits a swallowed disk: only times of its gap inside; every boundary point is visited again later | Section 26 |
+| 27.6 | the complement of the simultaneous records seen from a rational time is the union of the traversal intervals of the beads of the past | Section 22 |
+
+**Two meanings of "forested line".** The text changes silently between the *record* (the stable path with its rooted
+disks) and the *surface* (the same with the contour forgotten): 27.3 and the outer contours mean the record, 27.5 and
+the last sentence of 27.6 the surface, 28.1 goes from one to the other by 27.4. Proposal: both get a name in Lean;
+the record is the definition, the surface is its image, and that the surface determines the record (27.4) is part of
+item 1.14. Wherever the paper says "determines", the item is stated for the surface, the stronger reading.
