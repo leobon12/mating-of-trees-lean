@@ -1,15 +1,16 @@
 import MoT.Pf.S18_N4c
+import MoT.Pf.S18_N4g
+import MoT.Pf.S18_N4m
 import MoT.Anc3Def
 import MoT.SrfFan
 import MoT.Pf.S17_N17_6
 import MoT.Pf.S17_RerootAC
 
 /-!
-# 18.N18.4: what the proof uses and does not prove
+# 18.N18.4: what the proof uses
 
-Five statements. `rerooting` and `reroot_ac` are proved, the other three are **not proved**. Besides them, the proof of `n18_4` uses `MoT.Sfc.quantum_clock` and
-`MoT.Anc.anc_16_1` (through
-`anc_16_1_outward`), which are stated in their own files.
+Five statements. Four are proved, from the anchor statements of Sections 3, 4 and 16; `walks_at_marks` is **not proved**.
+Besides them, the proof of `n18_4` uses `MoT.Sfc.quantum_clock` and `MoT.Anc.anc_16_1` (through `anc_16_1_outward`).
 
 * `slit_chart_length`, `slit_chart_edge`: the cut law 16.2 (1) read in the shore charts of the flow line which cuts the cone.
 * `rerooting`: Theorem 17.1 as an invariance of the pair (field, contour), with the dilation measurable in the time and the
@@ -33,16 +34,16 @@ def WalkEdge (γ : ℝ) (h : PlaneField) (c : Contour) (t : ℝ) (i : Side) : Pr
   ∀ (j : Side) (F : SphereMap) (J : Set ℝ) (u : ℝ → ℝ), ShoreChart (walk (γ ^ 2) c t i) j F J u →
     EdgeRule γ hWin J (chg γ hWin (localCoord F) h)
 
-/-- The cut of the cone: the length of the left shore is read in every shore chart of the flow line, from both sides. -/
-theorem slit_chart_length (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
-    ∀ᵐ q ∂coneSlit γ (4 - γ ^ 2), ∀ d, IsSlitCut γ q d → ChartLength γ q.1 (q.2 0) (shoreLen γ d .left) := by
-  sorry
-
 /-- The cut of the cone: in every shore chart of the flow line the field satisfies the edge rule. -/
 theorem slit_chart_edge (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
     ∀ᵐ q ∂coneSlit γ (4 - γ ^ 2), ∀ (j : Side) (F : SphereMap) (J : Set ℝ) (u : ℝ → ℝ), ShoreChart (q.2 0) j F J u →
-      EdgeRule γ hWin J (chg γ hWin (localCoord F) q.1) := by
-  sorry
+      EdgeRule γ hWin J (chg γ hWin (localCoord F) q.1) :=
+  S18_N4g.slit_chart_edge γ hγ
+
+/-- The cut of the cone: the length of the left shore is read in every shore chart of the flow line, from both sides. -/
+theorem slit_chart_length (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
+    ∀ᵐ q ∂coneSlit γ (4 - γ ^ 2), ∀ d, IsSlitCut γ q d → ChartLength γ q.1 (q.2 0) (shoreLen γ d .left) :=
+  slit_chart_length_of_edge γ hγ (slit_chart_edge γ hγ)
 
 /-- Re-rooting at the time `t`, followed by the dilation by `a`. -/
 def shiftPair (γ : ℝ) (a : ℝ) (p : PlaneField × Contour) (t : ℝ) : PlaneField × Contour :=
