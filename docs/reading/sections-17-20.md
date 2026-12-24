@@ -248,9 +248,9 @@ weight 4−k with equal lengths on both banks: 16.1, 16.2; finite prefixes, no a
 relative to μ_h is a typical time; for a prescribed z use N17.4: h near z has the same null sets as a sampled one, away from z the field is absolutely continuous. Visits seen
 from one side only are repeated or on the wall of a pinch, null by 16.2. *Uses* 16.1, 16.2, N17.4, N17.6. *Difficulty 4, 700 lines.*
 
-**N18.5 Contacts have no length.** *Statement.* `GoodWalks.other`, `same`, `simple` for all pairs of typical times or marks. *Proof.* Fix the pair. Given H, h is a field independent of the slit chart and of the
-contact set N ⊂ ℝ, null by N18.3. Boundary length of the slit field has on compact J a mean which is absolutely continuous to Lebesgue measure, or, after truncation of the radial part, a density in L¹_loc. So its N-mass is 0.
-As ν is common to both banks, contacts on side e are tested from side e. Root at the starting point of the slit: covered by exhausting J away from it. Pairs of times: s=0 and t=T(z) for sampled z is a statement for H and marks; then N17.7. *Uses* N18.3, N18.4,
+**N18.5 Contacts have no length.** *Statement.* `GoodWalks.other`, `same`, `simple` for all pairs of typical times or marks. *Proof.* Fix the pair. The mean of the boundary length of the slit field is singular to Lebesgue measure in the side chart, so a Lebesgue null contact set does not settle
+it. Instead, Fubini against the mean length itself: given the field on the slit side and the tested line, the second line misses each fixed point of the chart almost surely, so the expected length of its contacts is 0 (`LineLengthNull` in `S18_N5R.lean`; from there
+to pairs of walks by the rule of the length on the edges, 18.N18.4). As ν is common to both banks, contacts on side e are tested from side e. Root at the starting point of the slit: covered by exhausting J away from it. Pairs of times: s=0 and t=T(z) for sampled z is a statement for H and marks; then N17.7. *Uses* N18.4,
 expected length (the reading of Sections 3 to 6, 3.1). *Difficulty 4, 600 lines.*
 
 **N18.6 Mergers and order.** *Statement.* For typical s<t: `GoodWalks.single`, `frontier`, `merge`, `between`, `low`, `lowMerge`, `tails`. If s<u<t are typical, A^i_u passes through m_i(s,t). *Proof.* Marks: `n28_4`, `n32_1`, `n32_2`; the leaves below a
@@ -280,7 +280,7 @@ time interval, and the times outside all open block intervals are null. *Proof.*
 The conformal charts are chosen measurably (the reading of Sections 3 to 6, normalized Riemann maps). *Uses* N19.1, N19.2, N17.3. *Difficulty 3, 800 lines.*
 
 **N19.4 Arms read from the block.** *Setting.* A half, future side at time 0 (past: reversed). E a block, F its chart (ℍ;0,∞), b its filling as curve in the closed half-plane, u a time in which b is in E, t the global time. Let K_u = b(up to u),
-x_i(u) the end point of K_u on the axis of colour i (left: negative axis; `sSup` of |x| over K_u ∩ axis), and α_i(u) the boundary arc of K_u from b(u) to x_i(u). *Statement.* Almost surely for a.e. t in each block: the walk A^i_t, from
+x_i(u) the end point of the filled initial segment of the axis of colour i (left: negative axis; the largest r such that all points of the axis up to distance r lie in K_u; for 2 < k < 4 this is not `sSup` of |x| over K_u ∩ axis, since the curve can fill a boundary point before the bubble below it), and α_i(u) the boundary arc of K_u from b(u) to x_i(u). *Statement.* Almost surely for a.e. t in each block: the walk A^i_t, from
 its start up to m_i(0,t), is F∘α_i(u); the merger is the visit of A^i_0 given by the prime end x_i(u); and x_i(u) is neither 0 nor ∞. *Proof.* t is a sampled mark, z = η(t). By N17.1 the boundary of the future of t in E is F of the two
 boundary arcs. The walk of colour i from z stays in F_0 (it does not cross the wall, N18.1) and in the closed block (the block is left only through its closing point, which is not reached before the merger).
 `n36_2` (`intrinsicPlain`, `continuedOrder`) identifies in the chart the ray of the plain field with label i from F^{-1}(z), continued by reflection at the axis of colour i, with α_i(u) followed by the axis; its last arrival at the axis is x_i(u); by

@@ -141,25 +141,21 @@ lemma chart_coord {F : SphereMap} {U : Region} {x y : Sph} (hF : ChordChart F U 
   · have : F (pt z) = F (pt w) := by rw [hval z hz, hval w hw, he]
     exact OnePoint.coe_injective (hb.injOn (hm hz) (hm hw) this)
 
-/-- **Two charts of one piece differ by a dilation**, and give the same marks. -/
-theorem charts_dilate {A : Side → Curve} (hA : Separated A) {p p' : Piece}
-    (hp : IsPiece planeRegion A p) (hp' : IsPiece planeRegion A p') (hU : p.U = p'.U) :
-    (∃ α : ℝ, 0 < α ∧ ∀ z ∈ QH, localCoord p.F z = localCoord p'.F (mulChart (α : ℂ) z)) ∧
-      ∀ s, p.a s = p'.a s ∧ p.b s = p'.b s := by
-  have hfin : p.U ⊆ planeRegion := by
-    obtain ⟨z, -, e⟩ := hp.1
-    rw [e]; exact (connectedComponentIn_subset _ _).trans sdiff_subset
-  have h1 := chart_coord (hp.2 .left).1 hfin
-  have h2 := chart_coord (hp'.2 .left).1 (hU ▸ hfin)
+/-- Two charts of one finite region differ by a real Möbius map, inside and on the boundary. -/
+lemma chart_mobius {F F' : SphereMap} {U : Region} {x y x' y' : Sph} (h : ChordChart F U x y)
+    (h' : ChordChart F' U x' y') (hfin : U ⊆ planeRegion) :
+    ∃ (m : ℂ → ℂ) (a b c d : ℝ), 0 < a * d - b * c ∧ EqOn m (realMobius a b c d) QH ∧
+      (∀ z ∈ QH, localCoord F' (m z) = localCoord F z) ∧
+      ∀ t : ℝ, c * t + d ≠ 0 → F (pt (t : ℂ)) = F' (pt (((a * t + b) / (c * t + d) : ℝ) : ℂ)) := by
+  have h1 := chart_coord h hfin
+  have h2 := chart_coord h' hfin
   obtain ⟨hval, hd, hi⟩ := h1
   obtain ⟨hval', hd', hi'⟩ := h2
-  set F := p.F with hF
-  set F' := p'.F with hF'
   have hHo : IsOpen QH := isOpen_lt continuous_const Complex.continuous_im
-  have hbF : BijOn F half p.U := (hp.2 .left).1.1.1.2.2.1
-  have hbF' : BijOn F' half p.U := hU ▸ (hp'.2 .left).1.1.1.2.2.1
-  have hcF : ContinuousOn F (closure half) := (hp.2 .left).1.1.2
-  have hcF' : ContinuousOn F' (closure half) := (hp'.2 .left).1.1.2
+  have hbF : BijOn F half U := h.1.1.2.2.1
+  have hbF' : BijOn F' half U := h'.1.1.2.2.1
+  have hcF : ContinuousOn F (closure half) := h.1.2
+  have hcF' : ContinuousOn F' (closure half) := h'.1.2
   have himg : ∀ z ∈ QH, localCoord F z ∈ localCoord F' '' QH := fun z hz => by
     obtain ⟨_, ⟨w, hw, rfl⟩, e⟩ := hbF'.surjOn (hbF.mapsTo (mem_image_of_mem pt hz))
     exact ⟨w, hw, OnePoint.coe_injective ((hval' w hw).symm.trans (e.trans (hval z hz)))⟩
@@ -204,6 +200,20 @@ theorem charts_dilate {A : Side → Curve} (hA : Separated A) {p p' : Piece}
     refine ((tendsto_chart hcF' _).comp hcont).congr' (eventually_nhdsWithin_of_forall fun z hz => ?_)
     show F' (pt (realMobius a b c d z)) = F (pt z)
     rw [← hM hz, hchart z hz]
+  exact ⟨m, a, b, c, d, hdet, hM, hmm, hbdry⟩
+
+/-- **Two charts of one piece differ by a dilation**, and give the same marks. -/
+theorem charts_dilate {A : Side → Curve} (hA : Separated A) {p p' : Piece}
+    (hp : IsPiece planeRegion A p) (hp' : IsPiece planeRegion A p') (hU : p.U = p'.U) :
+    (∃ α : ℝ, 0 < α ∧ ∀ z ∈ QH, localCoord p.F z = localCoord p'.F (mulChart (α : ℂ) z)) ∧
+      ∀ s, p.a s = p'.a s ∧ p.b s = p'.b s := by
+  have hfin : p.U ⊆ planeRegion := by
+    obtain ⟨z, -, e⟩ := hp.1
+    rw [e]; exact (connectedComponentIn_subset _ _).trans sdiff_subset
+  obtain ⟨m, a, b, c, d, hdet, hM, hmm, hbdry⟩ :=
+    chart_mobius (hp.2 .left).1 (hU ▸ (hp'.2 .left).1) hfin
+  set F := p.F with hF
+  set F' := p'.F with hF'
   -- no real point changes side
   have hsign : ∀ x : ℝ, 0 ≤ x * (a * x + b) * (c * x + d) := by
     by_contra hcon
@@ -333,6 +343,191 @@ theorem charts_dilate {A : Side → Curve} (hA : Separated A) {p p' : Piece}
   rw [csInf_Ioo hr2, csInf_Ioo hs2] at e1
   rw [csSup_Ioo hr2, csSup_Ioo hs2] at e2
   exact ⟨e1, e2⟩
+
+/-- No region is a piece both of two walls and of the same walls with the sides exchanged. -/
+theorem no_flip {A : Side → Curve} (hA : Separated A) {p p' : Piece}
+    (hp : IsPiece planeRegion A p) (hp' : IsPiece planeRegion (fun s => A s.opp) p')
+    (hU : p.U = p'.U) : False := by
+  have hfin : p.U ⊆ planeRegion := by
+    obtain ⟨z, -, e⟩ := hp.1
+    rw [e]; exact (connectedComponentIn_subset _ _).trans sdiff_subset
+  obtain ⟨-, a, b, c, d, hdet, -, -, hbdry⟩ :=
+    chart_mobius (hp.2 .left).1 (hU ▸ (hp'.2 .left).1) hfin
+  set F := p.F with hF
+  set F' := p'.F with hF'
+  have hopp : ∀ s : Side, s.opp.sign = -s.sign := fun s => by cases s <;> simp [Side.sign, Side.opp]
+  have hoo : ∀ s : Side, s.opp.opp = s := fun s => by cases s <;> rfl
+  have hss : ∀ s : Side, s.sign * s.sign = 1 := fun s => by cases s <;> simp [Side.sign]
+  have hside : ∀ x : ℝ, x ≠ 0 → ∃ s : Side, 0 < s.sign * x := fun x hx => by
+    rcases lt_or_gt_of_ne hx with h | h
+    · exact ⟨.left, by simp only [Side.sign]; linarith⟩
+    · exact ⟨.right, by simp only [Side.sign]; linarith⟩
+  -- no real point stays on its side
+  have hsign : ∀ x : ℝ, x * (a * x + b) * (c * x + d) ≤ 0 := by
+    by_contra hcon
+    push Not at hcon
+    obtain ⟨x0, hx0⟩ := hcon
+    have hx00 : x0 ≠ 0 := by rintro rfl; simp at hx0
+    obtain ⟨s, hs⟩ := hside x0 hx00
+    set y0 := s.sign * x0 with hy0
+    have hx : s.sign * y0 = x0 := by rw [hy0, ← mul_assoc, hss, one_mul]
+    set f : ℝ → ℝ := fun y => (s.sign * y) * (a * (s.sign * y) + b) * (c * (s.sign * y) + d) with hf
+    have hfc : Continuous f := by rw [hf]; fun_prop
+    have hf0 : 0 < f y0 := by simp only [hf, hx]; exact hx0
+    have hnhds : {y | 0 < y ∧ 0 < f y} ∈ 𝓝 y0 :=
+      (isOpen_Ioi.inter (isOpen_lt continuous_const hfc)).mem_nhds ⟨hs, hf0⟩
+    obtain ⟨p1, q1, hy, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 hnhds
+    have hp0 : 0 < (p1 + y0) / 2 ∧ (p1 + y0) / 2 < y0 := by
+      have : (p1 + y0) / 2 ∈ Ioo p1 q1 := ⟨by linarith [hy.1], by linarith [hy.1, hy.2]⟩
+      exact ⟨(hsub this).1, by linarith [hy.1]⟩
+    have hin : ∀ y ∈ Ioo ((p1 + y0) / 2) y0, (A s).run (p.u s y) ∈ (A s.opp).trace := by
+      intro y hyy
+      have hfy : 0 < f y := (hsub ⟨by linarith [hyy.1, hy.1], hyy.2.trans hy.2⟩).2
+      have hy0' : 0 < y := hp0.1.trans hyy.1
+      set x := s.sign * y with hxdef
+      have hfx : 0 < x * (a * x + b) * (c * x + d) := hfy
+      have hcx : c * x + d ≠ 0 := by
+        intro h0; rw [h0, mul_zero] at hfx; exact lt_irrefl _ hfx
+      set w := (a * x + b) / (c * x + d) with hw
+      have hxw : 0 < x * w := by
+        have e1 : x * w = x * (a * x + b) * (c * x + d) / (c * x + d) ^ 2 := by
+          rw [hw]; field_simp
+        rw [e1]
+        exact div_pos hfx (by positivity)
+      have hsw : 0 < s.sign * w := by
+        have e1 : s.sign * w = (x * w) / y := by
+          rw [hxdef]; field_simp
+        rw [e1]
+        exact div_pos hxw hy0'
+      have r1 := (hp.2 s).2.2.2.2.2.2.2 y hy0'
+      have r2 := (hp'.2 s).2.2.2.2.2.2.2 _ hsw
+      have r3 : realPt (s.sign * (s.sign * w)) = realPt w := by
+        rw [sign_mul_pos _ hsw]
+      rw [r3, ← hF'] at r2
+      have key : F (realPt x) = F' (realPt w) := hbdry x hcx
+      rw [← hF, ← hxdef, key, r2] at r1
+      rw [← r1]
+      have hmem := (hp'.2 s).2.2.2.2.2.2.1
+      have ha := (hp'.2 s).2.1
+      have hb := (hp'.2 s).2.2.2.1
+      have : p'.u s (s.sign * w) ∈ Ioo (p'.a s) (p'.b s) := hmem ▸ mem_image_of_mem _ (mem_Ioi.2 hsw)
+      exact ⟨_, ⟨ha.trans this.1.le, this.2.le.trans hb⟩, rfl⟩
+    obtain ⟨a', b', ha', hab', hb', h⟩ := arc_of_run (hp.2 s).2 hp0.1 hp0.2 hin
+    exact hA.common s a' b' ha' hab' hb' h
+  -- and some real point changes side
+  obtain ⟨x0, hx0⟩ : ∃ x : ℝ, x * (a * x + b) * (c * x + d) < 0 := by
+    by_contra hcon
+    push Not at hcon
+    have h0 : ∀ x : ℝ, x * (a * x + b) * (c * x + d) = 0 := fun x =>
+      le_antisymm (hsign x) (hcon x)
+    have h1 := h0 1
+    have h2 := h0 (-1)
+    have h3 := h0 2
+    have hbd : b * d = 0 := by nlinarith
+    have hac : a * c = 0 := by nlinarith
+    have had : a * d + b * c = 0 := by nlinarith
+    have : (a * d - b * c) ^ 2 = 0 := by
+      linear_combination (a * d + b * c) * had - 4 * b * d * hac
+    have := pow_eq_zero_iff (two_ne_zero) |>.1 this
+    linarith
+  have hx00 : x0 ≠ 0 := by rintro rfl; simp at hx0
+  have hcx0 : c * x0 + d ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hx0; exact lt_irrefl _ hx0
+  obtain ⟨s, hs⟩ := hside x0 hx00
+  set y0 := s.sign * x0 with hy0
+  have hx : s.sign * y0 = x0 := by rw [hy0, ← mul_assoc, hss, one_mul]
+  set f : ℝ → ℝ := fun y => (s.sign * y) * (a * (s.sign * y) + b) * (c * (s.sign * y) + d) with hf
+  set D : ℝ → ℝ := fun y => c * (s.sign * y) + d with hD
+  set z : ℝ → ℝ := fun y => s.opp.sign * ((a * (s.sign * y) + b) / D y) with hz
+  have hfc : Continuous f := by rw [hf]; fun_prop
+  have hDc : Continuous D := by rw [hD]; fun_prop
+  set N : Set ℝ := {y | 0 < y ∧ f y < 0 ∧ 0 < D y * D y0} with hN
+  have hNo : IsOpen N := isOpen_Ioi.inter ((isOpen_lt hfc continuous_const).inter
+    (isOpen_lt continuous_const (hDc.mul continuous_const)))
+  have hD0 : D y0 ≠ 0 := by simp only [hD, hx]; exact hcx0
+  have hy0N : y0 ∈ N := ⟨hs, by simp only [hf, hx]; exact hx0, mul_self_pos.2 hD0⟩
+  have hDne : ∀ y ∈ N, D y ≠ 0 := fun y hy h => by
+    have := hy.2.2
+    rw [h, zero_mul] at this
+    exact lt_irrefl _ this
+  have hz0 : ∀ y ∈ N, 0 < z y := fun y hy => by
+    have hfx : (s.sign * y) * (a * (s.sign * y) + b) * D y < 0 := hy.2.1
+    have e1 : z y = -((s.sign * y) * (a * (s.sign * y) + b) * D y) / (y * D y ^ 2) := by
+      have := hDne y hy
+      have := hy.1.ne'
+      simp only [hz, hopp]; field_simp
+    rw [e1]
+    have h1 := hDne y hy
+    have h2 := hy.1
+    exact div_pos (neg_pos.2 hfx) (by positivity)
+  have hzc : ContinuousOn z N :=
+    continuousOn_const.mul (ContinuousOn.div (Continuous.continuousOn (by fun_prop))
+      hDc.continuousOn hDne)
+  obtain ⟨hr1, hr2, hr3, hr4, hr5, hr6, hr7⟩ := (hp.2 s).2
+  obtain ⟨hs1, hs2, hs3, hs4, hs5, hs6, hs7⟩ := (hp'.2 s.opp).2
+  simp only [hoo] at hs7
+  set u := p.u s with hu
+  set v : ℝ → ℝ := fun y => p'.u s.opp (z y) with hv
+  have hvc : ContinuousOn v N := hs4.comp hzc fun y hy => mem_Ioi.2 (hz0 y hy)
+  have hmem : ∀ y ∈ N, u y ∈ unitInterval ∧ v y ∈ unitInterval := fun y hy => by
+    have h1 : u y ∈ Ioo (p.a s) (p.b s) := hr6 ▸ mem_image_of_mem u (mem_Ioi.2 hy.1)
+    have h2 : v y ∈ Ioo (p'.a s.opp) (p'.b s.opp) :=
+      hs6 ▸ mem_image_of_mem _ (mem_Ioi.2 (hz0 y hy))
+    exact ⟨⟨hr1.trans h1.1.le, h1.2.le.trans hr3⟩, ⟨hs1.trans h2.1.le, h2.2.le.trans hs3⟩⟩
+  have hrun : ∀ y ∈ N, (A s).run (u y) = (A s).run (v y) := fun y hy => by
+    have r1 : F (realPt (s.sign * y)) = (A s).run (u y) := hr7 y hy.1
+    have r2 : F' (realPt (s.opp.sign * z y)) = (A s).run (v y) := hs7 _ (hz0 y hy)
+    have key : F (realPt (s.sign * y)) = F' (realPt ((a * (s.sign * y) + b) / D y)) :=
+      hbdry _ (hDne y hy)
+    have e1 : s.opp.sign * z y = (a * (s.sign * y) + b) / D y := by
+      have := hz0 y hy
+      simp only [hz] at this ⊢
+      exact sign_mul_pos _ this
+    rw [← r1, ← r2, key, e1]
+  have huv : ∀ y ∈ N, u y = v y := by
+    intro y1 hy1
+    by_contra hne
+    have hN1 : N ∈ 𝓝 y1 := hNo.mem_nhds hy1
+    have hcont : ContinuousAt (fun y => u y - v y) y1 :=
+      (hr4.continuousAt (Ioi_mem_nhds hy1.1)).sub (hvc.continuousAt hN1)
+    have hnhds : {y | y ∈ N ∧ u y - v y ≠ 0} ∈ 𝓝 y1 :=
+      inter_mem hN1 (hcont.eventually_ne (sub_ne_zero.2 hne))
+    obtain ⟨p1, q1, hy, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 hnhds
+    have hp0 : 0 < (p1 + y1) / 2 ∧ (p1 + y1) / 2 < y1 := by
+      have : (p1 + y1) / 2 ∈ Ioo p1 q1 := ⟨by linarith [hy.1], by linarith [hy.1, hy.2]⟩
+      exact ⟨(hsub this).1.1, by linarith [hy.1]⟩
+    have hin : ∀ y ∈ Ioo ((p1 + y1) / 2) y1, (A s).run (u y) ∈ (A s).multiple := by
+      intro y hyy
+      have h1 := hsub ⟨by linarith [hyy.1, hy.1], hyy.2.trans hy.2⟩
+      have hne' : u y ≠ v y := sub_ne_zero.1 h1.2
+      show 1 < (A s).visits ((A s).run (u y))
+      refine Set.one_lt_encard_iff.2 ⟨u y, v y, ⟨(hmem y h1.1).1, rfl⟩, ⟨(hmem y h1.1).2, ?_⟩, hne'⟩
+      exact (hrun y h1.1).symm
+    obtain ⟨a', b', ha', hab', hb', h⟩ := arc_of_run (hp.2 s).2 hp0.1 hp0.2 hin
+    exact hA.multiple s a' b' ha' hab' hb' h
+  -- the first time grows with `y`, the second one falls
+  obtain ⟨p1, q1, hy, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 (hNo.mem_nhds hy0N)
+  set y1 := (p1 + y0) / 2 with hy1
+  have hy1N : y1 ∈ N := hsub ⟨by rw [hy1]; linarith [hy.1], by rw [hy1]; linarith [hy.1, hy.2]⟩
+  have hlt : y1 < y0 := by rw [hy1]; linarith [hy.1]
+  have h1 : u y1 < u y0 := hr5 (mem_Ioi.2 hy1N.1) (mem_Ioi.2 hs) hlt
+  rw [huv y1 hy1N, huv y0 hy0N] at h1
+  have h2 : z y1 < z y0 :=
+    (hs5.lt_iff_lt (mem_Ioi.2 (hz0 y1 hy1N)) (mem_Ioi.2 (hz0 y0 hy0N))).1 h1
+  have key : ∀ t t' : ℝ, c * (s.sign * t) + d ≠ 0 → c * (s.sign * t') + d ≠ 0 →
+      z t - z t' = -((a * d - b * c) * (t - t') / (D t' * D t)) := fun t t' ht ht' => by
+    have e : (a * (s.sign * t) + b) * (c * (s.sign * t') + d)
+        - (c * (s.sign * t) + d) * (a * (s.sign * t') + b) = (a * d - b * c) * s.sign * (t - t') := by
+      ring
+    simp only [hz, hD, hopp]
+    rw [← mul_sub, div_sub_div _ _ ht ht', e, mul_comm (c * (s.sign * t') + d), ← mul_div_assoc,
+      ← neg_div]
+    congr 1
+    linear_combination (-((a * d - b * c) * (t - t'))) * hss s
+  have h3 := key y0 y1 hD0 (hDne y1 hy1N)
+  have h4 : 0 < (a * d - b * c) * (y0 - y1) / (D y1 * D y0) :=
+    div_pos (mul_pos hdet (sub_pos.2 hlt)) hy1N.2.2
+  linarith
 
 /-- Each entry of one list has a partner in the other: same bead, same component, same marks, same
 surface. -/

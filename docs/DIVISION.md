@@ -15,6 +15,11 @@
 >
 > **Agreed by both groups on 24 December.**
 >
+> **Second change of 24 December.** Of Half 2, group L takes over **Sections 22, 24, 25, 26 and 27** with 2.C9 to 2.C11 and 2.coneExc; group A
+> keeps 2, 17, 18, 19, 20, 21 and 23. The pieces of these sections which group A had proved or begun stay with it: 22.G3, 22.G5, 24.L3, 24.N1 to N4,
+> 24.N7, 24.N8, 24.N10, 24.N11, 24.N14, 24.recPot, 24.tagLaw, 25.Fl1, 25.Fl2, 25.Fl8, 25.comp, 26.Tr5a, 26.Tr8, 26.Tr10, 26.rdisk, 27.F1, 27.F3,
+> 27.F5, 27.F7, 27.G1, 27.L1. The column `half` of `map.tsv` follows this division.
+>
 > **Additions to the border** (found by group A): Section 5, marked charts and observation (used by 17, 18, 19.1, 23.3, 24.7), to be frozen in
 > step (1); Section 3, comparison of Gaussian fields (17, 20.1, 23.1, 24.8, 24.10), in step (1) with 3.1 to 3.3; Section 2, normalization of the local time (14), with 2.1;
 > Section 19, closed disks on area intervals (35.1), and Section 26, area at given perimeter (35), in step (4).
