@@ -41,6 +41,12 @@ theorem measurable_doubly : Measurable (doubly : Chain (Bead γ) × Forest γ .l
 theorem cStable_pos {p : ℝ} (hp : 1 < p ∧ p < 2) : 0 < Lev.cStable p :=
   div_pos (mul_pos (by linarith) (by linarith)) (Real.Gamma_pos_of_pos (by linarith))
 
+/-! ## `SameRec` -/
+
+theorem SameRec.symm {R R' : Rec γ} (h : SameRec γ R R') : SameRec γ R' R := by
+  obtain ⟨r, r', h1, h2, h3⟩ := h
+  exact ⟨r', r, h2, h1, h3.symm⟩
+
 /-! ## The laws of the curves are probability measures, so `asProb` changes nothing -/
 
 theorem dual_gt {γ : ℝ} (hγ : γ ∈ Ioo 0 2) : 4 < dual (γ ^ 2) := by

@@ -1,5 +1,5 @@
-import MoT.FullEJ
 import MoT.FullD
+import MoT.ItemsP
 
 /-!
 # Duplantier, Miller, Sheffield, "Liouville quantum gravity as a mating of trees", Section 1: items 1.9 to 1.13
@@ -110,6 +110,26 @@ theorem item_1_11 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
         let η := fun x => quantumCurve γ (h x) (ξ x)
         ∀ᵐ x ∂P, ∃ θ : ℝ, (h x, η x) = similar γ (cis θ) (G (lengthPair γ (h x) (η x))) :=
   ⟨Full.item1_11_any γ hγ, Full.item1_11 γ hγ⟩
+
+/-- **Theorem 1.11 for one half.** In the setting of Theorem 1.9 fix a time `a` and look at the past `η((-∞, a])` or at the future `η([a, ∞))`,
+as a quantum surface of its own with its part of the curve. This half is almost surely determined by the changes of the two boundary lengths
+on its own side of the time `a`; the other half of the path `(L, R)` is not needed.
+
+*In Lean:* `e` is the side: `.left` (sign `-1`) for the past, `.right` (sign `1`) for the future. There is a Borel map `G`, chosen before
+the probability space, such that for every embedding of the cone, almost surely:
+1. the half has a list `r` of its components with field and curve (`IsHalf`);
+2. for every such list the ordered chain of decorated surfaces is `G` of the path `u ↦ Z_{a ± u} - Z_a`, `u ≥ 0`, where `Z = (L, R)`.
+
+*Difference from the paper.* This is not a part of the theorem in the paper. The paper uses it for `a = 0` and the future, in the proof of
+Theorem 1.15. -/
+theorem item_1_11_halves (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (a : ℝ) (e : Side) :
+    ∃ G : (ℝ → ℝ × ℝ) → Chain (DBead γ 1), Measurable G ∧
+      ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), AnyCoupled γ P h ξ →
+        let η := fun x => quantumCurve γ (h x) (ξ x)
+        let Z := fun x => lengthPair γ (h x) (η x)
+        ∀ᵐ x ∂P, (∃ r, IsHalf γ (h x) (η x) a e r) ∧
+          ∀ r, IsHalf γ (h x) (η x) a e r → beads γ r = G (fun u => if 0 ≤ u then Z x (a + e.sign * u) - Z x a else 0) :=
+  halves_any γ hγ a e
 
 /-- **Theorem 1.11, why the scale must be fixed.** Move the cone in the normal embedding, with its curve, by an independent random dilation
 `z ↦ a z`, where `a` is `1` or `2` with probability `1/2` each. The result is again a `γ`-quantum cone with its curve.

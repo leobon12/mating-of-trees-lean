@@ -262,11 +262,14 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.Items.item_1_9` | `MoT/ItemsB.lean` | rests on 6 open statements |
 | `MoT.Items.item_1_10` | `MoT/ItemsB.lean` | rests on 6 open statements |
 | `MoT.Items.item_1_11` | `MoT/ItemsB.lean` | rests on 5 open statements |
+| `MoT.Items.item_1_11_halves` | `MoT/ItemsB.lean` | rests on 6 open statements |
 | `MoT.Items.item_1_11_scale` | `MoT/ItemsB.lean` | rests on 1 open statement |
 | `MoT.Items.item_1_12` | `MoT/ItemsB.lean` | rests on 5 open statements |
 | `MoT.Items.item_1_13` | `MoT/ItemsB.lean` | rests on 6 open statements |
 | `MoT.Items.item_1_13_brownian` | `MoT/ItemsB.lean` | proved |
 | `MoT.Items.item_1_14` | `MoT/ItemsC.lean` | proved |
+| `MoT.Items.item_1_14_quotient` | `MoT/ItemsC.lean` | proved |
+| `MoT.Items.item_1_14_sides` | `MoT/ItemsC.lean` | proved |
 | `MoT.Items.item_1_15` | `MoT/ItemsC.lean` | rests on 10 open statements |
 | `MoT.Items.item_1_16` | `MoT/ItemsC.lean` | rests on 10 open statements |
 | `MoT.Items.item_1_17` | `MoT/ItemsC.lean` | rests on 10 open statements |
@@ -346,5 +349,11 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.S27IS.lemma27_4_wedges` | `MoT/S27IS.lean` | proved |
 | `MoT.S27IS.lemma27_5_line` | `MoT/S27IS.lean` | proved |
 | `MoT.S27IS.lemma27_5_every` | `MoT/S27IS.lean` | proved |
+| `MoT.S14LR.distinguishable` | `MoT/S14LR.lean` | proved |
+| `MoT.S14LR.mutuallySingular` | `MoT/S14LR.lean` | proved |
+| `MoT.S14LR.space_tells_side` | `MoT/S14LR.lean` | proved |
+| `MoT.S14LR.reflection_of_records` | `MoT/S14LR.lean` | proved |
+| `MoT.S14LR.reflection` | `MoT/S14LR.lean` | proved |
+| `MoT.S14LR.reflection_exchanges` | `MoT/S14LR.lean` | proved |
 
 Left out: `MoT.Anc.anc_4_text_cont` (not needed: its only use, the continuity at the critical weight, is proved directly (13.W)).

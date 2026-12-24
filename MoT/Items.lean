@@ -6,7 +6,7 @@ import MoT.ItemsD
 /-!
 # The 19 numbered items of Section 1 of "Liouville quantum gravity as a mating of trees"
 
-B. Duplantier, J. Miller, S. Sheffield, arXiv 1409.7055v4. Each item is one theorem `MoT.Items.item_1_n` with its full statement written out, or two theorems.
+B. Duplantier, J. Miller, S. Sheffield, arXiv 1409.7055v4. Each item is one theorem `MoT.Items.item_1_n` with its full statement written out, or two or three theorems.
 The comment above it gives the item in words, says what each clause of the Lean says, and names the differences from the paper.
 
 | Item | Theorem | File |
@@ -19,10 +19,10 @@ The comment above it gives the item in words, says what each clause of the Lean 
 | 1.6, 1.7, 1.8 topological mating, Moore's theorem | `item_1_6`, `item_1_7`, `item_1_8` | `ItemsA` |
 | 1.9 cone and space-filling curve: Brownian motion | `item_1_9` | `ItemsB` |
 | 1.10 the covariance for all `κ' > 4` | `item_1_10` | `ItemsB` |
-| 1.11 the pair of lengths determines everything | `item_1_11`, `item_1_11_scale` | `ItemsB` |
+| 1.11 the pair of lengths determines everything; each half by itself; the scale | `item_1_11`, `item_1_11_halves`, `item_1_11_scale` | `ItemsB` |
 | 1.12 observations on a mesh (without the last sentence) | `item_1_12` | `ItemsB` |
 | 1.13 ancestor free times: stable processes | `item_1_13`, `item_1_13_brownian` | `ItemsB` |
-| 1.14 forested wedges | `item_1_14` | `ItemsC` |
+| 1.14 forested wedges; the glued space; left and right | `item_1_14`, `item_1_14_quotient`, `item_1_14_sides` | `ItemsC` |
 | 1.15 two forested lines make a wedge | `item_1_15` | `ItemsC` |
 | 1.16 forested wedges and `SLE_{κ'}(ρ₁;ρ₂)` | `item_1_16` | `ItemsC` |
 | 1.17 forested lines and the cone | `item_1_17` | `ItemsC` |
@@ -108,7 +108,10 @@ law says independence. `∃!` means: exactly one. `Ioo`, `Ioc`, `Icc` are interv
 | `sector γ i r` | the sector `i` between the curves, as an ordered chain of surfaces; for one curve `0` is the left, `1` the right side | `SrfCut` |
 | `coneCut γ (h, c)` | the plane cut along the curve, as an ordered chain of surfaces | `SrfCut` |
 | `Matched γ d s e t` | the bank `s` of `d` and the bank `t` of `e` are the same curve, identified by quantum length | `SrfCut` |
-| `Competitor`, `ConeCompetitor` | another conformal realization of the welding, see 1.4 and 1.5 | `Item14`, `Item15` |
+| `bankPos γ r s m x` | length on the bank `s` of the whole chain `r`, from its opening to the point at distance `x` on the bead `m` | `SrfCut` |
+| `Anc.InterfaceClock γ r d ℓ` | `ℓ i` reads this length along the curve in the bead `i`, the same on both banks of the curve | `Anc15Def` |
+| `Anc.LenRealization` | a conformal realization of the welding of two chains by length, with no ambient field, see 1.4 | `Anc15Def` |
+| `Anc.ConeRealization` | the same for the two banks of one chain, on the sphere, see 1.5 | `Anc16Def` |
 | `walkWeights`, `kpz` | the weights `2, W₀, 2, …, 2`; the boundary KPZ formula | `Item13` |
 
 **The topological mating (1.6 to 1.8)**
@@ -151,6 +154,16 @@ law says independence. `∃!` means: exactly one. `Ioo`, `Ioc`, `Icc` are interv
 | `FSurf γ` | forested surfaces, with contour and time forgotten | `ForSurf` |
 | `lineSurf`, `forested`, `doubly` | the surface of a forested line; of a wedge with one forest; with two | `ForSurf` |
 | `forestedWedge γ W s`, `doublyForestedWedge γ W` | their laws, Definition 1.14 | `ForSurf` |
+| `plainBeads γ r = c` | `r` is a choice of the embeddings of the beads of the chain `c` | `SrfChain` |
+| `bare`; `only s G`, `both F` | the chain without beads; one forest, of side `s`; two forests | `ForCut`, `ForSurf` |
+| `glued γ r F` | the space of a chain `r` of beads with the forests `F`, with the charts of its disks | `ForSurf` |
+| `beadPt`, `linePos`, `diskPt` | a point of a bead; the point of the line at a given length; a point of the disk of a forest, in this space | `ForSurf` |
+| `S14HS.Pieces`, `gluing`, `Pasted`, `paste` | the closed pieces side by side; the equivalence relation; the quotient; the class of a point | `S14HSDef` |
+| `S14HS.backSpace`, `forestSpace`, `closedBead` | the closed wedge; a closed forest; a closed bead | `S14HSDef` |
+| `S14HS.bankPt`, `natural` | the point of a bank at a given length; the natural map from the pieces to the coordinates of `glued` | `S14HSDef` |
+| `WellFormed` | a chain of beads and forests with the regularity which almost all have | `ForSurf` |
+| `SameBeaded γ A B` | `A` and `B` are the same surface: a homeomorphism, conformal in the charts with the change of the fields | `ForSurf` |
+| `S14LR.IsReflection γ x y` | `y` is the mirror image of the surface `x` under `z ↦ -z̄` | `S14LRDef` |
 | `critWedge γ` | the wedge of Theorem 1.15 with its curves | `ForCut` |
 | `outwards` | reverses the curves | `ForCut` |
 | `IsWelded γ m F` | the beads `m` with their curves are the gluing of the two forests `F` at equal natural times | `ForCut` |
@@ -174,6 +187,10 @@ law says independence. `∃!` means: exactly one. `Ioo`, `Ioc`, `Icc` are interv
 | `forestOf γ (h, c) e` | the forest which `c` surrounds on the side `e` | `ZipDisk` |
 | `qnt γ (h, c) u` | the capacity time `𝔮_u` at quantum natural time `u` | `ZipDisk` |
 | `cutNat γ (h, c) u` | `(h ∘ f⁻¹ + Q log \|(f⁻¹)'\|, f(c))` with `f = f_{𝔮_u}` | `ZipDisk` |
+| `IsExtList γ (h, c) e d` | `d` lists the beads of the exterior of `c` on the side `e`, in order | `ZipSkel` |
+| `sideSpace γ r F G` | one side of the figure: the exterior beads `r`, the forest `F` of the curve, the forest `G` below the real line | `ZipSkel` |
+| `skel γ r F G t` | the contour of this side at the time `t ∈ ℝ`; the tip is at `t = 0` (`skel_mem`: it lies in the side) | `ZipSkel` |
+| `DiskAt γ r F G t φ g` | the disk of the time `t` of this side has the chart `φ` and the field `g` | `ZipSkel` |
 | `netChange γ (h, c) e u` | the net change of the length of the half-line on the side `e` under this cut | `ZipSlide` |
 | `codeOf γ (h, c) F`, `shift`, `lower` | the code of the figure; its shift; its forests below the real line | `ZipCode` |
 -/

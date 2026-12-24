@@ -119,9 +119,15 @@ They are obtained by welding the right side of the first to the left side of the
    curve exactly when they have the same, finite, quantum length from the opening point.
 2. Determined: there is one Borel map `f` which, on every probability space and for every embedding of the wedge, almost surely gives back
    the ordered chain of beads with their curves from the two sides.
-3. The welding is unique: let `p` be any continuous path from `0` to `∞` in the closed half-plane, with conformal maps `G` of the pieces
-   onto the components of its complement which respect the identification by length at a dense set of times (`Competitor`). Then `p` and `G`
-   are the given ones up to one dilation. Nothing is assumed on the regularity of `p`.
+3. The welding is unique, among all realizations of the length quotient, without any ambient field. There is a common clock `ℓ i` of the
+   curve in each bead `i`: it reads the quantum length on the two banks which are glued (`InterfaceClock`). The given beads, with the curve
+   in this clock and the charts of the pieces, are a realization (`LenRealization`). Let any other realization be given: target disks
+   `i ∈ I` with disjoint intervals `(a i, b i)` of length positions, an assignment `t` of the pieces to the target disks, in each disk a
+   continuous path `p i` from `0` to `∞` in the closed half-plane, and conformal maps `G` of the pieces onto components of its complement
+   which respect the identification by length at a dense set of positions. Then it is the given one: `e` is a bijection of the target disks
+   with the beads, each piece lies in the disk of its own bead, the intervals are the same (so the order also), and in each disk `p` and `G`
+   are the given ones up to one dilation. So it is a conclusion, not an assumption, which pieces lie in one bead; this matters if
+   `W₁ + W₂ < k/2`. Nothing is assumed on the regularity of `p`.
 4. The quantum area exists as a limit and gives the curve no mass. The field lies in `H^{-1/8}_loc`, and in this class it is the only
    extension of its restriction to the complement of the curve. So the fields of the two sides determine the field of the wedge.
 
@@ -137,15 +143,23 @@ theorem item_1_4 (γ W₁ W₂ : ℝ) (hγ : γ ∈ Ioo 0 2) (h₁ : 0 < W₁) (
         HasLawOn P (fun ω => (X ω, c ω)) ((P.map X).prod (Measure.infinitePi fun _ : ℕ => oneCurve (adjLaw (γ ^ 2) (W₁ - 2) (W₂ - 2)))) →
         ∀ᵐ ω ∂P, f (sector γ 0 (attach (X ω, c ω)), sector γ 1 (attach (X ω, c ω))) = beads γ (attach (X ω, c ω))) ∧
     (∀ᵐ r ∂cutWedge γ W₁ W₂, ∀ d : Side → CutData, (∀ s, (d s).Of γ half (walls (sideOf s)) r) →
-      ∀ i l h c, r i = some (l, h, c) → ∀ p G, Competitor d i p G →
-        ∃ t : ℝ, 0 < t ∧ (∀ u ∈ unitInterval, p u = dilation t ((c 0).run u)) ∧
-          ∀ s m, ((d s).out m).isSome → (d s).idx m = i → EqOn (G s m) (dilation t ∘ ((d s).piece m).F) half) ∧
+      ∃ (ℓ : ℕ → ℝ → ℝ≥0∞) (p₀ : ℕ → ℝ≥0∞ → Sph), Anc.InterfaceClock γ r d ℓ ∧
+        (∀ i l h c, r i = some (l, h, c) → ∀ u ∈ unitInterval, p₀ i (ℓ i u) = (c 0).run u) ∧
+        Anc.LenRealization γ (fun s => (d s).out) {i | (r i).isSome} (fun i => ℓ i 0) (fun i => ℓ i 1) (fun s => (d s).idx) p₀
+          (fun s m => ((d s).piece m).F) ∧
+        ∀ I a b t p G, Anc.LenRealization γ (fun s => (d s).out) I a b t p G →
+          ∃ e : ℕ → ℕ, BijOn e I {i | (r i).isSome} ∧ (∀ s m, ((d s).out m).isSome → e (t s m) = (d s).idx m) ∧
+            ∀ i ∈ I, a i = ℓ (e i) 0 ∧ b i = ℓ (e i) 1 ∧ ∃ x : ℝ, 0 < x ∧
+              (∀ l h c, r (e i) = some (l, h, c) → ∀ u ∈ unitInterval, p i (ℓ (e i) u) = dilation x ((c 0).run u)) ∧
+              ∀ s m, ((d s).out m).isSome → t s m = i → EqOn (G s m) (dilation x ∘ ((d s).piece m).F) half) ∧
     ∀ᵐ r ∂cutWedge γ W₁ W₂, ∀ i l h c, r i = some (l, h, c) →
       QuantumZipper.IsVagueLimitOn (points hWin) (areaSeq γ h) (qArea γ h) ∧ qArea γ h (c 0).finiteTrace = 0 ∧ NegSobolev (1 / 8) h ∧
       ∀ h' : HField, NegSobolev (1 / 8) h' →
         restrictField (win (H \ (c 0).finiteTrace)) h' = restrictField (win (H \ (c 0).finiteTrace)) h → h' = h :=
   have h := MoT.Anc.item1_4_of γ W₁ W₂ hγ h₁ h₂
-  ⟨h.1, Full.item1_4_every γ W₁ W₂ hγ h₁ h₂, h.2.2⟩
+  ⟨h.1, Full.item1_4_every γ W₁ W₂ hγ h₁ h₂, (MoT.Sk15.join_15_4 γ W₁ W₂ hγ h₁ h₂).2.2.2.1.mono fun _ H d hd =>
+    have ⟨ℓ, p₀, a, b, c, u⟩ := H d hd
+    ⟨ℓ, p₀, a, c, b, u⟩, h.2.2.2⟩
 
 /-- **Theorem 1.5 (cutting and welding a quantum cone).** Let `0 < γ < 2` and `W > 0`. Cut a quantum cone `(ℂ, h, 0, ∞)` of weight `W` along an
 independent whole-plane `SLE_k(W-2)` from `0`. The surface `(ℂ ∖ η, h, 0, ∞)` is a quantum wedge of weight `W`. It almost surely determines
@@ -157,8 +171,11 @@ the cone with the curve, and these are obtained by welding its left to its right
    to `z ↦ a z`, `a ∈ ℂ ∖ {0}`; the pieces of the cut are all components of the complement of the curve, each listed once.
 2. In the normal embedding (`coneSlit`), as in the clauses below: a list of the pieces exists.
 3. The two banks of the cut are welded by length.
-4. The welding is unique: any continuous path from `0` to `∞` with conformal maps of the pieces onto distinct components of its complement,
-   which respects the identification by length at a dense set of times (`ConeCompetitor`), is the given one up to `z ↦ a z`.
+4. The welding is unique, among all realizations of the length quotient, without any ambient field. There is a clock `ℓ` from `[0,1]` onto
+   `[0,∞]` of the curve, which reads the quantum length on either bank, and the given pieces with the curve in this clock are a realization
+   (`ConeRealization`). Any other one, that is any continuous path on the sphere from `0` to `∞` with conformal maps of the pieces onto
+   distinct components of its complement which respects the identification by length at a dense set of positions, is the given one up to
+   `z ↦ a z`. (Here all pieces lie in the one sphere, so there is no question which of them lie together, as in 1.4.)
 5. The quantum area exists and gives the curve no mass; the field is in `H^{-1/8}_loc` and is there the only extension of its restriction to
    the complement of the curve.
 
@@ -175,16 +192,21 @@ theorem item_1_5 (γ W : ℝ) (hγ : γ ∈ Ioo 0 2) (hW : 0 < W) :
           ∀ U, IsComp ((c ω 0).trace)ᶜ U → ∃! m, (d.out m).isSome ∧ (d.piece m).U = U) ∧
     (∀ᵐ q ∂coneSlit γ W, ∃ d : CutData, d.Of γ planeRegion slitWalls (RawChain.single q)) ∧
     (∀ᵐ q ∂coneSlit γ W, ∀ d : CutData, d.Of γ planeRegion slitWalls (RawChain.single q) → Matched γ d .left d .right) ∧
-    (∀ᵐ q ∂coneSlit γ W, ∀ d : CutData, d.Of γ planeRegion slitWalls (RawChain.single q) → ∀ p G, ConeCompetitor d p G →
-      ∃ a : ℂ, a ≠ 0 ∧ (∀ u ∈ unitInterval, p u = atInfinity (mulChart a) ((q.2 0).run u)) ∧
-        ∀ m, (d.out m).isSome → EqOn (G m) (atInfinity (mulChart a) ∘ (d.piece m).F) half) ∧
+    (∀ᵐ q ∂coneSlit γ W, ∀ d : CutData, d.Of γ planeRegion slitWalls (RawChain.single q) →
+      ∃ (ℓ : ℝ → ℝ≥0∞) (p₀ : ℝ≥0∞ → Sph), StrictMonoOn ℓ unitInterval ∧ ContinuousOn ℓ unitInterval ∧ ℓ 0 = 0 ∧ ℓ 1 = ⊤ ∧
+        (∀ s m x, (d.out m).isSome → 0 < x → ℓ ((d.piece m).u s x) = bankPos γ d.out s m x) ∧
+        (∀ u ∈ unitInterval, p₀ (ℓ u) = (q.2 0).run u) ∧ Anc.ConeRealization γ d.out p₀ (fun m => (d.piece m).F) ∧
+        ∀ p G, Anc.ConeRealization γ d.out p G →
+          ∃ a : ℂ, a ≠ 0 ∧ (∀ u ∈ unitInterval, p (ℓ u) = atInfinity (mulChart a) ((q.2 0).run u)) ∧
+            ∀ m, (d.out m).isSome → EqOn (G m) (atInfinity (mulChart a) ∘ (d.piece m).F) half) ∧
     ∀ᵐ q ∂coneSlit γ W,
       QuantumZipper.IsVagueLimitOn (points deletedPlane) (areaSeq γ (restrictField deletedPlane q.1)) (planeArea γ q.1) ∧
       planeArea γ q.1 (q.2 0).finiteTrace = 0 ∧ NegSobolev (1 / 8) q.1 ∧
       ∀ h' : PlaneField, NegSobolev (1 / 8) h' →
         restrictField (win ((q.2 0).finiteTrace)ᶜ) h' = restrictField (win ((q.2 0).finiteTrace)ᶜ) q.1 → h' = q.1 :=
   have h := Full.item1_5 γ W hγ hW
-  ⟨Full.item1_5_every γ W hγ hW, h.2.mono fun _ h => h.1, h.1.2.1, h.1.2.2.2⟩
+  ⟨Full.item1_5_every γ W hγ hW, h.2.mono fun _ h => h.1, h.1.2.1,
+    (MoT.Sk16.j16_2 γ W hγ hW).2.2.mono fun _ h => h.2, h.1.2.2.2.2⟩
 
 /-! ## 1.6 to 1.8: the topological mating of two excursions -/
 

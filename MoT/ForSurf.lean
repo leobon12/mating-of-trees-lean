@@ -250,4 +250,5 @@ def forestedWedge (γ W : ℝ) (s : Side) : Measure (FSurf γ) := ((wedge₀ γ 
 def doublyForestedWedge (γ W : ℝ) : Measure (FSurf γ) :=
   ((wedge₀ γ W).prod ((forestLaw γ .left).prod (forestLaw γ .right))).map doubly
 
+instance (W : ℝ) : IsProbabilityMeasure (forestedWedge γ W s) := by unfold forestedWedge; infer_instance
 end MoT.For

@@ -2,7 +2,7 @@ import IGBlueprint.Lib.N9_4Redraw
 import MoT.Sk24tJoin
 import MoT.S26TR11D
 
-/-! RN24: the link between the experiment of 24.3 and the law conditioned in 24.6. Consequences of `thm24_3`, `thm24_6`; no new assumption. -/
+/-! the link between the experiment of 24.3 and the law conditioned in 24.6. Consequences of `thm24_3`, `thm24_6`; no new assumption. -/
 
 set_option autoImplicit false
 noncomputable section

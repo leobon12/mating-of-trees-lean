@@ -1,7 +1,7 @@
 import MoT.S24N12A
 import MoT.S09B2BG
 
-/-! RN24: 24.4, last sentence, second half: area and length of the field with the tag at `e^v` are the images of those of the bead. -/
+/-! 24.4, last sentence, second half: area and length of the field with the tag at `e^v` are the images of those of the bead. -/
 
 set_option autoImplicit false
 noncomputable section

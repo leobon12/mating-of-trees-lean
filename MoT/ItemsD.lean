@@ -1,4 +1,4 @@
-import MoT.FullZD
+import MoT.ItemsP
 
 /-!
 # Duplantier, Miller, Sheffield, "Liouville quantum gravity as a mating of trees", Section 1: items 1.18 and 1.19
@@ -41,14 +41,22 @@ zipping and unzipping by quantum natural time.
 5. For each fixed `u ≥ 0`: the surface after the cut, with the two forests which then hang below the real line, has the law of the whole
    figure.
 6. For each fixed `u ∈ ℝ`, of both signs: the law of the code of the figure does not change under the shift by `u`.
-7. Code and figure determine one another by Borel maps, almost surely.
+7. Code and figure determine one another by Borel maps, almost surely. (`MoT.Full.thm35_2_law` has the paths of the code as right-continuous
+   paths with left limits. The code also determines each side as a topological space, by the rules by which the disks are attached to the
+   contour: `MoT.S35TP.full_topology`.)
 8. For each fixed `u ≥ 0` the shift by `u` is the actual cut: almost surely the shifted code is the code of the cut surface with its new
    lower forests.
-9. For each fixed `w ≥ 0` the shift by `-w` is the zipping: there is a figure `(h', c', F')` on the same probability space, in the normal
+9. For each fixed `u ≥ 0` the cut only moves the tip; all disks hang at their old places. On the side `e` let `sideSpace` be the glued space
+   of the exterior beads (listed by `d` before the cut, by `d'` after it; `IsExtList`), the forest of the curve and the forest below the
+   real line; let `skel … t`, `t ∈ ℝ`, be its contour, with the tip at `t = 0`, and `DiskAt … r φ g` the disk which belongs to the time `r`,
+   with its chart `φ` and its field `g`, whether it is a bead or a disk of one of the forests. Almost surely such lists exist, and there is
+   a homeomorphism `Φ` from the side after the cut onto the side before it, with `Φ(P'(t)) = P(u + t)` for all contour points; and the disk
+   of each time `r` goes by a conformal map `ψ`, with the change of the field, to the disk of the time `u + r`.
+10. For each fixed `w ≥ 0` the shift by `-w` is the zipping: there is a figure `(h', c', F')` on the same probability space, in the normal
    embedding, with the same law, whose code is the shifted one and whose cut at `w` is the given figure.
 
 *Difference from the paper.* The invariance is claimed for each fixed `u`, not for random ones. "Zipping", which the paper describes by the
-picture, is made precise by clauses 6 to 9. -/
+picture, is made precise by clauses 6 to 10. -/
 theorem item_1_18 (hγ : γ ∈ Ioo (√2) 2) (H : SurfFull γ P h c F) :
     HasLawOn P (fun ω => (For.fullSide γ (one (h ω, c ω)) .left, For.fullSide γ (one (h ω, c ω)) .right))
       ((For.forestedWedge γ (γ ^ 2 - 2) .left).prod (For.forestedWedge γ (γ ^ 2 - 2) .right)) ∧
@@ -65,11 +73,21 @@ theorem item_1_18 (hγ : γ ∈ Ioo (√2) 2) (H : SurfFull γ P h c F) :
       Recovers P (fun ω => (deco γ (h ω, c ω), F .left ω, F .right ω)) (fun ω => codeOf γ (h ω, c ω) (fun e => F e ω))) ∧
     (∀ u : ℝ≥0, ∀ᵐ ω ∂P, let s := (codeOf γ (h ω, c ω) (fun e => F e ω)).shift u
       codeOf γ (cutNat γ (h ω, c ω) u) (lower s) = s) ∧
+    (∀ u : ℝ≥0, ∀ᵐ ω ∂P, let x := (h ω, c ω)
+      let x' := cutNat γ x u
+      let F' := lower ((codeOf γ x (fun e => F e ω)).shift u)
+      ∀ e, (∃ d, IsExtList γ x e d) ∧ (∃ d', IsExtList γ x' e d') ∧ ∀ d d', IsExtList γ x e d → IsExtList γ x' e d' →
+        ∃ Φ : sideSpace γ d'.out (forestOf γ x' e) (F' e) ≃ₜ sideSpace γ d.out (forestOf γ x e) (F e ω),
+          (∀ t, (Φ ⟨_, skel_mem d'.out (forestOf γ x' e) (F' e) t⟩ : For.Pos) = skel γ d.out (forestOf γ x e) (F e ω) (u + t)) ∧
+          ∀ r φ' g', DiskAt γ d'.out (forestOf γ x' e) (F' e) r φ' g' →
+            ∃ φ g ψ, DiskAt γ d.out (forestOf γ x e) (F e ω) (u + r) φ g ∧ ConfOnto ψ hWin hWin ∧ g' = chg γ hWin ψ g ∧
+              ∀ z ∈ IGBlueprint.H, ∀ hm : φ' (pt z) ∈ sideSpace γ d'.out (forestOf γ x' e) (F' e), (Φ ⟨_, hm⟩ : For.Pos) = φ (pt (ψ z))) ∧
     ∀ w : ℝ≥0, ∃ (h' : Ω → HField) (c' : Ω → Curve) (F' : (e : Side) → Ω → For.Forest γ e.opp), Zip.Full γ P h' c' F' ∧
       ∀ᵐ ω ∂P, codeOf γ (h' ω, c' ω) (fun e => F' e ω) = (codeOf γ (h ω, c ω) (fun e => F e ω)).shift (-w) ∧
         deco γ (cutNat γ (h' ω, c' ω) w) = deco γ (h ω, c ω) ∧
         ∀ e, lower ((codeOf γ (h' ω, c' ω) (fun e => F' e ω)).shift w) e = F e ω :=
-  Full.item1_18_any hγ H
+  have ⟨a, b, c, d, e, f, g, i, j⟩ := Full.item1_18_any hγ H
+  ⟨a, b, c, d, e, f, g, i, fun u => places_any hγ H u, j⟩
 
 /-- **Corollary 1.19.** In Figure 1.19, as one zips up, the net changes of the quantum lengths of `ℝ₋` and `ℝ₊` are independent totally
 asymmetric `κ'/4`-stable Lévy processes with positive jumps. As one unzips, they are independent totally asymmetric `κ'/4`-stable Lévy

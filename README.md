@@ -13,7 +13,7 @@ most of them a shorter argument stands in their place): 11.5, 11.7, 14.1 to 14.4
 
 Clauses of the text which stand in further theorems, not in the numbered ones: in 1.14 the glued space is the quotient of the text,
 Hausdorff, with closed pieces embedded (`S14HS`), and left and right forested wedges are told apart almost surely and exchanged by a reflection
-(`S14LR`, comes with the next version); in 25.1 the link of the time intervals with the components of the plane (`S25LK`); in 27.4 and 27.5 line, roots and
+(`S14LR`); in 25.1 the link of the time intervals with the components of the plane (`S25LK`); in 27.4 and 27.5 line, roots and
 contour read from the space (`S27IS`); the whole of 29.2 (`S29AR.lemma29_2`); in 35.1 the rules determine the topology (`S35TP`).
 
 **State (24 December 2026).** The folder [`MoT/`](MoT) has the whole proof as one Lean library, with the work of both groups: every
