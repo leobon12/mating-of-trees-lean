@@ -7,6 +7,8 @@ import MoT.Pf.S17_N1
 `n20_6_of` is the statement of N20.6 (the clauses `inner` and `walks` of `TreeOf` and the cut equation of `thm20_1`, at all
 times on one event) from three hypotheses: `N20_5Stmt` (the coded tree, 20.N20.5, word for word as typed), the statement of
 `MoT.Sfc.lemma18_1` (18.N18.7) and that of `MoT.Sfc.quantum_clock` (17.N17.3). From N17.1 it uses `n17_1_balls`.
+`thm20_1_of` is Theorem 20.1, `MoT.Sfc.thm20_1`, from the same three; its field `merge` is proved here
+(`merge_clause`).
 -/
 
 set_option autoImplicit false
@@ -384,5 +386,53 @@ theorem n20_6_of (H5 : N20_5Stmt) (H18 : type_of% @MoT.Sfc.lemma18_1) (Hq : type
     have : b = q := le_antisymm (hbmin q ⟨(not_le.1 hqt).le, (not_le.1 hcon).le⟩) hq.2
     rw [← this, hzb] at hcon
     exact hcon le_rfl
+
+/-- The walks of two times run together from the minimum between them on; `η` sees only the tree. -/
+theorem merge_clause {η : ℝ → ℂ} {z : ℝ → ℝ} (hz : Continuous z)
+    (hlow : Tendsto (fun t => sInf (z '' Icc t 0)) atBot atBot)
+    (hglue : ∀ s t, (s, t) ∈ treeRel z → η s = η t) (s t : ℝ) :
+    ∃ u ≥ 0, ∃ v ≥ 0, u - v = z t - z s ∧ u + v = treeDist z s t ∧
+      ∀ w ≥ 0, lengthWalk η z t (u + w) = lengthWalk η z s (v + w) := by
+  obtain ⟨c, hc, hmin⟩ := isCompact_uIcc.exists_isMinOn (nonempty_uIcc (a := s) (b := t)) hz.continuousOn
+  have hmin' : ∀ r ∈ uIcc s t, z c ≤ z r := fun r hr => hmin hr
+  have hinf : sInf (z '' uIcc s t) = z c :=
+    IsLeast.csInf_eq ⟨⟨c, hc, rfl⟩, by rintro _ ⟨r, hr, rfl⟩; exact hmin' r hr⟩
+  have hs := hmin' s left_mem_uIcc
+  have ht := hmin' t right_mem_uIcc
+  refine ⟨z t - z c, by linarith, z s - z c, by linarith, by ring, by rw [treeDist, hinf]; ring, fun w hw => ?_⟩
+  have ha := lastTime_spec hz hlow t (u := z t - z c + w) (by linarith)
+  have hb := lastTime_spec hz hlow s (u := z s - z c + w) (by linarith)
+  set a := lastTime z t (z t - z c + w)
+  set b := lastTime z s (z s - z c + w)
+  have eqa : z a = z c - w := by rw [ha.2.1]; ring
+  have eqb : z b = z c - w := by rw [hb.2.1]; ring
+  refine hglue a b ⟨by rw [eqa, eqb], fun r hr => ?_⟩
+  show z a ≤ z r
+  rw [eqa]
+  rcases mem_uIcc.1 hr with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · rcases eq_or_lt_of_le h1 with rfl | h1
+    · exact eqa.ge
+    by_cases hrt : r ≤ t
+    · have := ha.2.2 r ⟨h1, hrt⟩
+      linarith
+    · have := hmin' r (mem_uIcc.2 (Or.inr ⟨(not_le.1 hrt).le, h2.trans hb.1⟩))
+      linarith
+  · rcases eq_or_lt_of_le h1 with rfl | h1
+    · exact eqb.ge
+    by_cases hrs : r ≤ s
+    · have := hb.2.2 r ⟨h1, hrs⟩
+      linarith
+    · have := hmin' r (mem_uIcc.2 (Or.inl ⟨(not_le.1 hrs).le, h2.trans ha.1⟩))
+      linarith
+
+/-- **Theorem 20.1**, from 20.N20.5 and 20.N20.6. -/
+theorem thm20_1_of (H5 : N20_5Stmt) (H18 : type_of% @MoT.Sfc.lemma18_1) (Hq : type_of% @MoT.Sfc.quantum_clock) :
+    type_of% @MoT.Sfc.thm20_1 := by
+  intro Ω _ γ hγ P h ξ hC z hz
+  filter_upwards [H5 γ hγ P h ξ hC z hz, n20_6_of H5 H18 Hq γ hγ P h ξ hC z hz] with x h5 h6
+  intro η Z
+  refine ⟨fun i => ?_, h6.2⟩
+  obtain ⟨h1, h2, h3, h4, h7, h8, h9⟩ := h5 i
+  exact ⟨h1, h2, h3, h4, h7, h8, h9, merge_clause h1 h2.2 h7, (h6.1 i).1, (h6.1 i).2⟩
 
 end MoT.Pf.S20_N6
