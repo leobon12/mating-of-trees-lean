@@ -118,8 +118,9 @@ theorem localTime_unique {P : Measure Ω} [IsProbabilityMeasure P] [NormedSpace 
 def gapMark (ℓ : ℝ≥0 → ℝ≥0) (x : ℝ≥0 → E) (v : ℝ≥0) : C(ℝ≥0, E) × ℝ≥0 :=
   (toC (piece x (invL ℓ v) (invR ℓ v)), invR ℓ v - invL ℓ v)
 
-/-- The gaps are exactly the intervals `(T_{v-}, T_v)`, and the label of the gap `(a,b)` is `ℓ_b`. -/
-theorem isGap_iff {F : Set ℝ≥0} {ℓ : ℝ≥0 → ℝ≥0} (h : IsClock F ℓ) (a b : ℝ≥0) :
+/-- The gaps are exactly the intervals `(T_{v-}, T_v)`, and the label of the gap `(a,b)` is `ℓ_b`. (`0 ∈ F` is needed: for
+`F = [1,∞)`, `ℓ_t = (t-1)⁺` the interval `(0,1)` is `(T_{0-}, T_0)`, but not a gap.) -/
+theorem isGap_iff {F : Set ℝ≥0} {ℓ : ℝ≥0 → ℝ≥0} (h : IsClock F ℓ) (h0 : (0 : ℝ≥0) ∈ F) (a b : ℝ≥0) :
     IsGap F a b ↔ ℓ b ∈ gapLabels ℓ ∧ a = invL ℓ (ℓ b) ∧ b = invR ℓ (ℓ b) := by
   sorry
 

@@ -143,13 +143,15 @@ density by their Weyl factors"): under `P(dh) μ_h(dz)` the point `z` has the de
 `λ` times the covariance with `z`; for the area (`λ = γ`) and for the length on a flat free edge (`λ = γ/2`; there the covariance is
 `-2 log|w-z| + ...`, so that the insertion is `-γ log|w-z|` in both cases). An independent random element may be adjoined by Tonelli. -/
 theorem anc_3_text_campbell (hγ : γ ∈ Ioo 0 2) :
-    (∀ (U : Window) (g : ℂ → ℂ → ℝ) (m : ℂ → ℝ) (μ : Measure (Fld U)), Cont2 g (points U) → ContinuousOn m (points U) →
+    (∀ (U : Window) (g : ℂ → ℂ → ℝ) (m : ℂ → ℝ) (μ : Measure (Fld U)), Cont2 g (points U) →
+      (∀ z ∈ points U, ∀ w ∈ points U, g z w = g w z) → ContinuousOn m (points U) →
       IsGaussField U (bulkKer g) μ → LocGFF U μ → ∀ F : Fld U × ℂ → ℝ≥0∞, Measurable F →
         ∫⁻ h, ∫⁻ z, F (h + regular U m, z) ∂qArea γ (h + regular U m) ∂μ =
           ∫⁻ z in points U, ENNReal.ofReal (Real.exp (γ * m z + γ ^ 2 * g z z / 2)) *
             ∫⁻ h, F (h + regular U fun w => m w + γ * bulkKer g w z, z) ∂μ) ∧
     ∀ (U : Window) (J : Set ℝ) (g : ℂ → ℂ → ℝ) (m : ℂ → ℝ) (μ : Measure (Fld U)), FlatEdge U J → Cont2 g (points U ∪ onLine J) →
-      ContinuousOn m (points U ∪ onLine J) → IsGaussField U (edgeKer g) μ → LocGFFEdge U J μ → ∀ F : Fld U × ℝ → ℝ≥0∞, Measurable F →
+      (∀ z ∈ points U, ∀ w ∈ points U, g z w = g w z) → ContinuousOn m (points U ∪ onLine J) →
+      IsGaussField U (edgeKer g) μ → LocGFFEdge U J μ → ∀ F : Fld U × ℝ → ℝ≥0∞, Measurable F →
         ∫⁻ h, ∫⁻ x, F (h + regular U m, x) ∂edgeLen γ J (h + regular U m) ∂μ =
           ∫⁻ x in J, ENNReal.ofReal (Real.exp (γ / 2 * m x + (γ / 2) ^ 2 * g x x / 2)) *
             ∫⁻ h, F (h + regular U fun w => m w + γ / 2 * edgeKer g w x, x) ∂μ := by

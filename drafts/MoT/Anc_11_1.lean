@@ -28,11 +28,12 @@ Repairs (`docs/reading/sections-11-13.md`):
   hypothesis holds;
 * G3: the second limit is for a random height, uniform on `[N, 2N]` and independent; the height is kept
   in the joint law;
-* G4: the gauge may also be the area of the half-disk (used in Section 31).
+* G4: the gauge is a length on one side of the root. The area of the half-disk as gauge is used only by the text's proof of 31.1, which
+  is replaced (`docs/reading/sections-31-33-second.md`).
 The first clause says that the zooms are random variables; without it the image laws would mean nothing. -/
 theorem anc_11_1 {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {ι : Type} [Fintype ι] {Ω : Type} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {h : ι → Ω → HField} (hm : ∀ i, AEMeasurable (h i) P)
-    {θ : ι → ℝ} (hθ : ∀ i, θ i < Q γ) (g : ι → Gauge) {r : ℝ} (hr : 0 < r)
+    {θ : ι → ℝ} (hθ : ∀ i, θ i < Q γ) (g : ι → Gauge) (hg : ∀ i, ∃ s, g i = Gauge.len s) {r : ℝ} (hr : 0 < r)
     (hac : P.map (fun ω i => near r (h i ω)) ≪ Measure.pi fun i => (modelH (θ i)).map (near r)) :
     AEMeasurable (fun q : Ω × ℝ => fun i => zoom γ (g i) r q.2 (h i q.1)) (P.prod volume) ∧
     (∀ b, AEMeasurable (fun ω i => zoom γ (g i) r b (h i ω)) P) ∧

@@ -3,7 +3,7 @@ import MoT.SfcCone
 /-!
 # Theorems 20.1 and 23.3
 
-Propositions 23.4 to 23.6 are not part of the project (left out by agreement, `docs/DIVISION.md`).
+Propositions 23.4 to 23.6 are not part of the project (`DECISIONS.md`, T14).
 -/
 
 set_option autoImplicit false
@@ -37,6 +37,9 @@ structure TreeOf (γ : ℝ) (h : PlaneField) (η : Contour) (i : Side) (z : ℝ 
   /-- at a mark, the rootward walk of the tree is the directed ray, parametrized by its length -/
   ray : ∀ t ∈ S, ∀ a ∈ Ico (0 : ℝ) 1, let A := walk (γ ^ 2) η t i
     A.run a = pt (lengthWalk η.η z t (wallLen γ h A (Icc 0 a)).toReal)
+  /-- (19.1) at every time: the walks of two times run together from the lengths `u`, `v` on, and the net length `u - v` is `Z_t - Z_s` -/
+  merge : ∀ s t, ∃ u ≥ 0, ∃ v ≥ 0, u - v = z t - z s ∧ u + v = treeDist z s t ∧
+    ∀ w ≥ 0, lengthWalk η.η z t (u + w) = lengthWalk η.η z s (v + w)
   /-- every interior point of an arc is in a finite tree of marks: from there on the walk is that of a mark -/
   inner : ∀ t, ∀ u > 0, ∃ s ∈ S, ∃ v ≥ 0, (lastTime z t u, lastTime z s v) ∈ treeRel z ∧
     ∀ w ≥ 0, lengthWalk η.η z t (u + w) = lengthWalk η.η z s (v + w)

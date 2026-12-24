@@ -2,7 +2,7 @@ import MoT.LevCone
 import MoT.LevTree
 
 /-!
-# Obligations about the words  which are not numbered statements of the text
+# Obligations about the words of `Lev*.lean` which are not numbered statements of the text
 
 Existence of the objects, and the bridge between the two descriptions of a stable process.
 -/
@@ -18,7 +18,7 @@ namespace MoT.Lev
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω]
 
 /-- A Poisson process with a given σ-finite intensity exists (as a random measure). -/
-theorem exists_poisson {S : Type*} [MeasurableSpace S] (M : Measure S) [SigmaFinite M] :
+theorem exists_poisson {S : Type} [MeasurableSpace S] (M : Measure S) [SigmaFinite M] :
     ∃ (Ω' : Type) (_ : MeasurableSpace Ω') (P : Measure Ω') (N : Ω' → Measure S), IsProbabilityMeasure P ∧ Measurable N ∧
       IsPoisson N M P := by
   sorry

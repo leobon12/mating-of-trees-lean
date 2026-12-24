@@ -213,9 +213,10 @@ theorem igBlueprint_quantumWedge {γ W : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : 0 < W
     HasLawOn P (fun D => plainBeads γ fun n =>
       some ((D n).1, chg γ hWin Complex.log (D n).2.field)) (wedge γ W) := by sorry
 
-/-- The cone of `IGBlueprint` (edition 76.3) is ours. -/
+/-- The cone of `IGBlueprint` (edition 76.3) is ours. `thinCone` reads the field off `0` only, so a point mass at `0` must be excluded: this
+is the hypothesis `hN`. -/
 theorem igBlueprint_cone {γ W : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : 0 < W)
-    (P : Measure (C(ℝ, ℝ) × PlaneField)) (hP : thinCone γ W P) :
+    (P : Measure (C(ℝ, ℝ) × PlaneField)) (hP : thinCone γ W P) (hN : ∀ᵐ a ∂P, NegSobolev (1 / 8) a.2) :
     HasLawOn P (fun a => DSphere.mk γ (a.2, (Fin.elim0 : Fin 0 → Curve))) (cone γ W) := by sorry
 
 end MoT
