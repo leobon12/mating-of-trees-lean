@@ -1,14 +1,22 @@
 import MoT.Pf.S19_N5b
 import MoT.Pf.S19_N5g
+import MoT.Pf.S19_N19_3
+import MoT.Pf.S19_N5r
+import MoT.Pf.S17_N17_3
+import MoT.Pf.S19_N19_3w
+import MoT.Pf.S19_mainA
 
 /-!
 # Node 19.N19.5, helper: one Borel function of a bead, for all times
 
-Inside a bead the shifted length process is continuous and agrees almost everywhere with the reading of the bead. So it
-is a function of the class of the decorated bead and of the local time; a standard Borel argument gives a Borel function
-at one time, and the equality of the laws of the halves at all times gives the same function at every time.
+Inside a bead the shifted length process agrees almost everywhere with the reading of the bead. So it is almost
+everywhere the tangent of the limit of the averages of the arctangent of the reading over short intervals, which is a
+function of the class of the decorated bead and of the local time; no continuity of the process is used.  A standard
+Borel argument gives a Borel function at one time, and the equality of the laws of the halves at all times gives the same
+function at every time.
 
-The open inputs are the statements on the fixed time halves, on the blocks and on the reading of a bead.
+The open inputs are the statements on the fixed time halves, on the reading of a bead, and Theorem 17.1, which the proof
+of the statement on the blocks takes as a premise.
 -/
 
 set_option autoImplicit false
@@ -260,9 +268,85 @@ lemma mh_null_iff {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {R : Z0 → RawChain (Dec hW
         exact h0 x.1 x.2 rfl
   rw [forall_congr' h1, ← ae_all_iff]
 
+/-! ### A function of the local time, read back from its averages -/
+
+/-- The local times of a bead. -/
+def life (γ : ℝ) (d : DBead γ 1) : Set ℝ := {v | 0 < v ∧ ENNReal.ofReal v < beadArea γ d}
+
+lemma measurableSet_life (γ : ℝ) (d : DBead γ 1) : MeasurableSet (life γ d) :=
+  (measurableSet_lt measurable_const measurable_id).inter
+    (measurableSet_lt ENNReal.measurable_ofReal measurable_const)
+
+/-- The tangent of the limit of the averages of the arctangent of `g` over short intervals, inside the bead. -/
+def avgv (γ : ℝ) (d : DBead γ 1) (g : ℝ → ℝ) (w : ℝ) : ℝ :=
+  Real.tan (liminf (fun k : ℕ => ⨍ v in Metric.closedBall w (1 / ((k : ℝ) + 1)),
+    (life γ d).indicator (fun v => Real.arctan (g v)) v) atTop)
+
+lemma avgv_congr {γ : ℝ} {d : DBead γ 1} {g g' : ℝ → ℝ} (h : ∀ᵐ v : ℝ, v ∈ life γ d → g v = g' v) (w : ℝ) :
+    avgv γ d g w = avgv γ d g' w := by
+  have he : (life γ d).indicator (fun v => Real.arctan (g v)) =ᵐ[volume]
+      (life γ d).indicator (fun v => Real.arctan (g' v)) := by
+    filter_upwards [h] with v hv
+    by_cases hvI : v ∈ life γ d
+    · simp only [indicator_of_mem hvI, hv hvI]
+    · simp only [indicator_of_notMem hvI]
+  unfold avgv
+  simp only [average_congr (ae_restrict_of_ae he)]
+
+lemma ae_avgv {γ : ℝ} {d : DBead γ 1} {g : ℝ → ℝ} (hg : Measurable g) :
+    ∀ᵐ w : ℝ, w ∈ life γ d → avgv γ d g w = g w := by
+  set G : ℝ → ℝ := (life γ d).indicator (fun v => Real.arctan (g v)) with hG
+  have hGm : Measurable G := (Real.continuous_arctan.measurable.comp hg).indicator (measurableSet_life γ d)
+  have hGl : LocallyIntegrable G volume := by
+    refine (locallyIntegrable_const (Real.pi / 2)).mono hGm.aestronglyMeasurable (Eventually.of_forall fun v => ?_)
+    refine (norm_indicator_le_norm_self _ _).trans ?_
+    rw [Real.norm_eq_abs, Real.norm_of_nonneg (by positivity)]
+    exact abs_le.2 ⟨(Real.neg_pi_div_two_lt_arctan _).le, (Real.arctan_lt_pi_div_two _).le⟩
+  filter_upwards [IsUnifLocDoublingMeasure.ae_tendsto_average (μ := volume) hGl 1] with w hw hmem
+  have hδ : Tendsto (fun k : ℕ => 1 / ((k : ℝ) + 1)) atTop (𝓝[>] 0) :=
+    tendsto_nhdsWithin_iff.2 ⟨tendsto_one_div_add_atTop_nhds_zero_nat,
+      Eventually.of_forall fun k => show (0 : ℝ) < 1 / ((k : ℝ) + 1) by positivity⟩
+  have h := hw (fun _ => w) _ hδ (Eventually.of_forall fun k => Metric.mem_closedBall_self (by positivity))
+  show Real.tan (liminf (fun k : ℕ => ⨍ v in Metric.closedBall w (1 / ((k : ℝ) + 1)), G v) atTop) = g w
+  rw [h.liminf_eq, hG, indicator_of_mem hmem, Real.tan_arctan]
+
+lemma measurable_avgv {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {X : Type} [MeasurableSpace X] {d : X → DBead γ 1}
+    (hd : Measurable d) {g : X → ℝ → ℝ} (hg : Measurable fun p : X × ℝ => g p.1 p.2) {u : X → ℝ}
+    (hu : Measurable u) : Measurable fun x => avgv γ (d x) (g x) (u x) := by
+  have h1 : ∀ k : ℕ, Measurable fun x => ⨍ v in Metric.closedBall (u x) (1 / ((k : ℝ) + 1)),
+      (life γ (d x)).indicator (fun v => Real.arctan (g x v)) v := by
+    intro k
+    set r : ℝ := 1 / ((k : ℝ) + 1) with hr
+    have hS : MeasurableSet {p : X × ℝ | |p.2 - u p.1| ≤ r ∧ 0 < p.2 ∧ ENNReal.ofReal p.2 < beadArea γ (d p.1)} :=
+      (measurableSet_le (measurable_snd.sub (hu.comp measurable_fst)).norm measurable_const).inter
+        ((measurableSet_lt measurable_const measurable_snd).inter
+          (measurableSet_lt (ENNReal.measurable_ofReal.comp measurable_snd)
+            ((measurable_beadArea hγ).comp (hd.comp measurable_fst))))
+    have hint : StronglyMeasurable fun x => ∫ v,
+        {p : X × ℝ | |p.2 - u p.1| ≤ r ∧ 0 < p.2 ∧ ENNReal.ofReal p.2 < beadArea γ (d p.1)}.indicator
+          (fun p => Real.arctan (g p.1 p.2)) (x, v) :=
+      ((Real.continuous_arctan.measurable.comp hg).indicator hS).stronglyMeasurable.integral_prod_right'
+    have he : (fun x => ⨍ v in Metric.closedBall (u x) r, (life γ (d x)).indicator (fun v => Real.arctan (g x v)) v) =
+        fun x => (2 * r)⁻¹ * ∫ v,
+          {p : X × ℝ | |p.2 - u p.1| ≤ r ∧ 0 < p.2 ∧ ENNReal.ofReal p.2 < beadArea γ (d p.1)}.indicator
+            (fun p => Real.arctan (g p.1 p.2)) (x, v) := by
+      funext x
+      rw [setAverage_eq, Real.volume_real_closedBall (by positivity), smul_eq_mul,
+        ← integral_indicator Metric.isClosed_closedBall.measurableSet]
+      congr 1
+      refine integral_congr_ae (Eventually.of_forall fun v => ?_)
+      have hb : v ∈ Metric.closedBall (u x) r ↔ |v - u x| ≤ r := by rw [Metric.mem_closedBall, Real.dist_eq]
+      simp only [indicator_apply, hb, life, mem_setOf_eq, ite_and]
+    rw [he]
+    exact hint.measurable.const_mul _
+  have h2 := Measurable.liminf h1
+  unfold avgv
+  simp only [Real.tan_eq_sin_div_cos]
+  exact (Real.measurable_sin.comp h2).div (Real.measurable_cos.comp h2)
+
 /-- **One Borel function of a bead reads the lengths at every time.** -/
 theorem walk_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hC0 : Coupled γ (m0 γ) hZ ξZ) {zm : Z0 × ℝ → ℝ × ℝ}
-    (hzm : Measurable zm) (hzc : ∀ᵐ z ∂m0 γ, Continuous fun t => zm (z, t))
+    (hzm : Measurable zm)
     (hzi : ∀ a : ℝ, ∀ᵐ z ∂m0 γ, ∀ᵐ t : ℝ, ∀ i, coord i (zm (z, t)) - coord i (zm (z, a)) =
       increment γ (hZ z) (quantumCurve γ (hZ z) (ξZ z)) i a t) :
     ∃ H : Side → Side → DBead γ 1 × ℝ → ℝ, (∀ e i, Measurable (H e i)) ∧
@@ -287,12 +371,12 @@ theorem walk_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hC0 : Coupled γ (m0 γ)
           ∀ n l q, R z n = some (l, q) → ∀ i, ∀ᵐ w : ℝ, 0 < w → ENNReal.ofReal w < beadArea γ (DBead.mk γ q) →
             Dfun γ a e i zm z (R z) n w = H e i (DBead.mk γ q, w) := by
   have hprob := hC0.prob
-  obtain ⟨F, hF⟩ := MoT.S19.n19_5_reading γ hγ
+  obtain ⟨F, hF⟩ := MoT.Pf.S19_N5r.n19_5_reading γ hγ
   have hR : ∀ (a : ℝ) (e : Side), ∃ R : Z0 → RawChain (Dec hWin 1), Measurable R ∧
       (∀ᵐ z ∂m0 γ, IsHalf γ (hZ z) (quantumCurve γ (hZ z) (ξZ z)) a e (R z)) ∧
       (m0 γ).map (fun z => beads γ (R z)) = halfLaw γ := by
     intro a e
-    obtain ⟨r, hr, hhalf, hlaw⟩ := prop19_1 γ hγ (m0 γ) hZ ξZ hC0 a
+    obtain ⟨r, hr, hhalf, hlaw⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ (m0 γ) hZ ξZ hC0 a
     have hb : ∀ e', AEMeasurable (fun z => beads γ (r e' z)) (m0 γ) := fun e' =>
       (measurable_beads γ 1).comp_aemeasurable (hr e')
     have hhalfprob : IsProbabilityMeasure (halfLaw γ) := by
@@ -336,17 +420,16 @@ theorem walk_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hC0 : Coupled γ (m0 γ)
         (∀ᵐ v : ℝ, 0 < v → ∃! n, ∃ l q, R a e z n = some (l, q) ∧
           before γ (beadArea γ) (R a e z) n < ENNReal.ofReal v ∧
           ENNReal.ofReal v < before γ (beadArea γ) (R a e z) n + beadArea γ (DBead.mk γ q))) ∧
-        Continuous (fun t => zm (z, t)) ∧
         ∀ n l q, R a e z n = some (l, q) → ∀ i, ∀ᵐ w : ℝ, 0 < w → ENNReal.ofReal w < beadArea γ (DBead.mk γ q) →
           Dfun γ a e i zm z (R a e z) n w = F e i (DBead.mk γ q, w) := by
     intro a e
     obtain ⟨h1, h2⟩ := hF (m0 γ) hZ ξZ hC0 a e
-    filter_upwards [hRh a e, quantum_clock γ hγ (m0 γ) hZ ξZ hC0, MoT.S19.n19_3_blocks γ hγ (m0 γ) hZ ξZ hC0 a,
-      h1, h2, hgood a e .left, hgood a e .right, hzc, hzi a] with z hhalf hclock hblocks harea hread hgl hgr hc hz
+    filter_upwards [hRh a e, MoT.Pf.S17_N17_3.quantum_clock γ hγ (m0 γ) hZ ξZ hC0, MoT.Pf.S19_N19_3w.n19_3_blocks γ hγ (m0 γ) hZ ξZ hC0 a,
+      h1, h2, hgood a e .left, hgood a e .right, hzi a] with z hhalf hclock hblocks harea hread hgl hgr hz
     intro η
     obtain ⟨hmt, hproper, -⟩ := hclock
     have hfr := frame hhalf hmt hproper.1 (hblocks e) harea
-    refine ⟨hfr, hc, fun n l q hn i => ?_⟩
+    refine ⟨hfr, fun n l q hn i => ?_⟩
     have hhalf' := hhalf
     obtain ⟨V, hV1, -⟩ := hhalf
     obtain ⟨hV, hl, hb⟩ := hV1 n l q hn
@@ -363,24 +446,7 @@ theorem walk_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hC0 : Coupled γ (m0 γ)
     change StandardBorelSpace (Fld hWin × (Fin 1 → Curve))
     infer_instance
   have : StandardBorelSpace Z0 := standardBorel_Z0
-  let F' : Side → Side → DBead γ 1 → ℝ → ℝ := fun e i d w =>
-    if h : ∃ g : ℝ → ℝ, Continuous g ∧ ∀ᵐ v : ℝ, 0 < v → ENNReal.ofReal v < beadArea γ d → g v = F e i (d, v)
-    then h.choose w else 0
-  have hF' : ∀ (e i : Side) (d : DBead γ 1) (g : ℝ → ℝ), Continuous g →
-      (∀ᵐ v : ℝ, 0 < v → ENNReal.ofReal v < beadArea γ d → g v = F e i (d, v)) →
-      ∀ w : ℝ, 0 < w → ENNReal.ofReal w < beadArea γ d → g w = F' e i d w := by
-    intro e i d g hg hgF w hw0 hw
-    have hex : ∃ g : ℝ → ℝ, Continuous g ∧
-        ∀ᵐ v : ℝ, 0 < v → ENNReal.ofReal v < beadArea γ d → g v = F e i (d, v) := ⟨g, hg, hgF⟩
-    have hU : IsOpen {v : ℝ | 0 < v ∧ ENNReal.ofReal v < beadArea γ d} :=
-      (isOpen_lt continuous_const continuous_id).inter (isOpen_lt ENNReal.continuous_ofReal continuous_const)
-    have heq : g =ᵐ[volume.restrict {v : ℝ | 0 < v ∧ ENNReal.ofReal v < beadArea γ d}] hex.choose := by
-      rw [EventuallyEq, ae_restrict_iff' hU.measurableSet]
-      filter_upwards [hgF, hex.choose_spec.2] with v h1 h2 hv
-      rw [h1 hv.1 hv.2, h2 hv.1 hv.2]
-    have h := Measure.eqOn_open_of_ae_eq heq hU hg.continuousOn hex.choose_spec.1.continuousOn ⟨hw0, hw⟩
-    rw [h]
-    simp only [F', dif_pos hex]
+  let F' : Side → Side → DBead γ 1 → ℝ → ℝ := fun e i d w => avgv γ d (fun v => F e i (d, v)) w
   let D : ℝ → Side → Side → ℕ × (Z0 × ℝ) → ℝ := fun a e i y => Dfun γ a e i zm y.2.1 (R a e y.2.1) y.1 y.2.2
   have hDm : ∀ a e i, Measurable (D a e i) := by
     intro a e i
@@ -396,17 +462,39 @@ theorem walk_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hC0 : Coupled γ (m0 γ)
       (hS _ (measurable_beadBank hγ _))
   have hDF : ∀ a e i, ∀ᵐ y ∂mh γ (R a e), D a e i y = F' e i (DBead.mk γ (PU (R a e) y).1) (PU (R a e) y).2 := by
     intro a e i
-    refine ae_mh hγ (hRm a e) ?_
-    filter_upwards [hall a e] with z hz n w hmem
-    obtain ⟨-, hc, hread⟩ := hz
-    obtain ⟨hsome, hw0, hw⟩ := hmem
-    obtain ⟨x, hx⟩ := Option.isSome_iff_exists.1 hsome
-    have hp : pn (R a e) n z = x.2 := pn_of (l := x.1) hx
-    change ENNReal.ofReal w < beadArea γ (DBead.mk γ (pn (R a e) n z)) at hw
-    rw [hp] at hw
-    show Dfun γ a e i zm z (R a e z) n w = F' e i (DBead.mk γ (pn (R a e) n z)) w
-    rw [hp]
-    exact hF' e i _ _ (continuous_Dfun hc _ _) (hread n x.1 x.2 hx i) w hw0 hw
+    -- the same averages, taken of the lengths of the sample itself
+    let E : ℕ × (Z0 × ℝ) → ℝ := fun y =>
+      avgv γ (DBead.mk γ (PU (R a e) y).1) (fun v => D a e i (y.1, (y.2.1, v))) y.2.2
+    have hEm : Measurable E := by
+      refine measurable_avgv hγ ((DBead.measurable_mk γ 1).comp (measurable_fst.comp (measurable_PU (hRm a e))))
+        ?_ (measurable_snd.comp measurable_snd)
+      exact (hDm a e i).comp ((measurable_fst.comp measurable_fst).prodMk
+        ((measurable_fst.comp (measurable_snd.comp measurable_fst)).prodMk measurable_snd))
+    have h1 : ∀ᵐ y ∂mh γ (R a e), D a e i y = E y := by
+      rw [mh, Measure.ae_sum_iff]
+      intro n
+      rw [(measurableEmbedding_prodMk_left n).ae_map_iff, ae_restrict_iff' (measurableSet_Aset hγ (hRm a e) n),
+        Measure.ae_prod_iff_ae_ae]
+      · refine Eventually.of_forall fun z => ?_
+        have hgm : Measurable fun v => D a e i (n, (z, v)) :=
+          (hDm a e i).comp (measurable_prodMk_left.comp measurable_prodMk_left)
+        filter_upwards [ae_avgv (γ := γ) (d := DBead.mk γ (pn (R a e) n z)) hgm] with w hw hmem
+        exact (hw ⟨hmem.2.1, hmem.2.2⟩).symm
+      · exact (measurableSet_Aset hγ (hRm a e) n).himp
+          (measurableSet_eq_fun ((hDm a e i).comp measurable_prodMk_left) (hEm.comp measurable_prodMk_left))
+    have h2 : ∀ᵐ y ∂mh γ (R a e), E y = F' e i (DBead.mk γ (PU (R a e) y).1) (PU (R a e) y).2 := by
+      refine ae_mh hγ (hRm a e) ?_
+      filter_upwards [hall a e] with z hz n w hmem
+      obtain ⟨-, hread⟩ := hz
+      obtain ⟨hsome, -, -⟩ := hmem
+      obtain ⟨x, hx⟩ := Option.isSome_iff_exists.1 hsome
+      have hp : pn (R a e) n z = x.2 := pn_of (l := x.1) hx
+      show avgv γ (DBead.mk γ (pn (R a e) n z)) (fun v => D a e i (n, (z, v))) w =
+        avgv γ (DBead.mk γ (pn (R a e) n z)) (fun v => F e i (DBead.mk γ (pn (R a e) n z), v)) w
+      rw [hp]
+      refine avgv_congr ?_ w
+      filter_upwards [hread n x.1 x.2 hx i] with v hv hvI using hv hvI.1 hvI.2
+    filter_upwards [h1, h2] with y e1 e2 using e1.trans e2
   have hH : ∀ e i, ∃ H : DBead γ 1 × ℝ → ℝ, Measurable H ∧
       ∀ᵐ y ∂mh γ (R 0 e), D 0 e i y = H (DBead.mk γ (PU (R 0 e) y).1, (PU (R 0 e) y).2) := by
     intro e i

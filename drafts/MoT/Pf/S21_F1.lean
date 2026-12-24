@@ -1,6 +1,8 @@
 import MoT.Pf.S21_F1b
 import MoT.Sec18N8
 import MoT.Pf.S17_N17_3
+import MoT.Pf.S18_N8
+import MoT.Pf.S18_main
 
 /-!
 # 21.F1: the finite partition of time
@@ -28,7 +30,7 @@ theorem n21_F1 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2
       (∀ j, t j ∈ markTimes (η x) z ∪ range T ∪ range s) → CellFacts (γ ^ 2) (η x) t := by
   intro η
   filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC, MoT.Pf.S17_N17_3.n17_3_area γ hγ P h ξ hC,
-    (lemma18_1 γ hγ P h ξ hC z T n).1, n18_8 γ hγ P h ξ hC z T n] with x hq ha hg hl
+    (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC z T n).1, MoT.Pf.S18_N8.n18_8 γ hγ P h ξ hC z T n] with x hq ha hg hl
   filter_upwards [hg, hl] with s hgs hls
   intro m t ht hmem
   have H : PartA (η x) t := partA hq.2.1 hq.2.2.1 ha.2.1 ht

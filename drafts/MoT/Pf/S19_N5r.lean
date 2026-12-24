@@ -1,10 +1,12 @@
 /-
 19.N19.5: a bead is read in its chart.  Clause 1 (the areas) is proved in `S19_N5ra`.  Clause 2 (the increment formula at
-almost every time) is proved here from the three statements of `S19_N5ro`: the point of the filling at the time `q` is read
+almost every time) is proved here from `S19_N5arc`, `S19_N5l` and the statement of `S19_N5ro`: the point of the filling at the time `q` is read
 off the area filled by then (`S19_N5rb`), and the two lengths of the increment are read from the bead at this point.
 -/
 import MoT.Pf.S19_N5rb
 import MoT.Pf.S19_N5ro
+import MoT.Pf.S19_N5arc
+import MoT.Pf.S19_N5l
 import MoT.Pf.S19_N5c
 import MoT.Pf.S19_N5d
 import MoT.Pf.S17_N17_3
@@ -34,8 +36,8 @@ theorem n19_5_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
                 increment γ (h x) η i a (a + e.sign * q) =
                   F e i (DBead.mk γ p, filledIn γ (h x) η a e V q) -
                     (prefixLen γ (forget r) (e.select i.opp i) n).toReal) := by
-  obtain ⟨A, hA⟩ := MoT.Pf.S19_N5ro.n19_5_arco γ hγ
-  obtain ⟨Λ, hΛ⟩ := MoT.Pf.S19_N5ro.n19_5_lengtho γ hγ
+  obtain ⟨A, hA⟩ := MoT.Pf.S19_N5arc.n19_5_arco γ hγ
+  obtain ⟨Λ, hΛ⟩ := MoT.Pf.S19_N5l.n19_5_lengtho γ hγ
   -- a parameter of the filling up to which the area is `v`
   let u : Dec hWin 1 → ℝ → ℝ := fun p v =>
     Classical.epsilon fun s => s ∈ unitInterval ∧ (qArea γ p.1 (pt ⁻¹' ((p.2 0).run '' Icc 0 s))).toReal = v

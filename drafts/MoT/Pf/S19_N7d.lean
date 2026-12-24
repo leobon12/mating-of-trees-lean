@@ -12,7 +12,7 @@ continuity (17.N17.W). The bump is placed on a piece of the walk of one colour w
 set_option autoImplicit false
 noncomputable section
 
-open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc MoT.Pf.S19_N7o
+open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc
 open scoped NNReal ENNReal Real Classical
 
 namespace MoT.Pf.S19_N7

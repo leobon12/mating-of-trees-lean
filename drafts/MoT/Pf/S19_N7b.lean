@@ -1,6 +1,8 @@
 import MoT.Pf.S19_N7a
+import MoT.Pf.S19_Scal
 import MoT.Pf.S17_N17_2
 import MoT.Pf.S19_N5a
+import MoT.Pf.S18_main
 
 /-!
 # 19.N19.7, second part: independence, stationarity, the reversed setting
@@ -11,7 +13,7 @@ The increments satisfy the hypotheses of 19.N19.6. Reversal of time keeps the co
 set_option autoImplicit false
 noncomputable section
 
-open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc MoT.Pf.S19_N7o
+open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc
 open scoped NNReal ENNReal Real Classical
 
 namespace MoT.Pf.S19_N7
@@ -36,38 +38,6 @@ theorem iIndepFun_of_prefix {Ω β : Type*} [MeasurableSpace Ω] [MeasurableSpac
     rw [Finset.prod_insert has, Finset.set_biInter_insert, inter_comm, e,
       (h a).measure_inter_preimage_eq_mul _ _ hAm (hsets a (Finset.mem_insert_self _ _)), mul_comm, ← e,
       ih fun i hi => hsets i (Finset.mem_insert_of_mem hi)]
-
-theorem good_mono {h : PlaneField} {c : Contour} {S S' : Set ℝ} (hG : GoodWalks γ h c S') (hS : S ⊆ S') :
-    GoodWalks γ h c S where
-  single t ht := hG.single t (hS ht)
-  ends t ht := hG.ends t (hS ht)
-  frontier t ht := hG.frontier t (hS ht)
-  merge s hs t ht := hG.merge s (hS hs) t (hS ht)
-  between s hs t ht := hG.between s (hS hs) t (hS ht)
-  common t ht := hG.common t (hS ht)
-  simple t ht := hG.simple t (hS ht)
-  other s hs t ht := hG.other s (hS hs) t (hS ht)
-  same s hs t ht := hG.same s (hS hs) t (hS ht)
-  tails s hs t ht := hG.tails s (hS hs) t (hS ht)
-  low hk s hs t ht := hG.low hk s (hS hs) t (hS ht)
-  lowMerge hk s hs t ht := hG.lowMerge hk s (hS hs) t (hS ht)
-  weyl f hf t ht := hG.weyl f hf t (hS ht)
-
-/-- At countably many fixed times the conclusions of Lemma 18.1 hold together. -/
-theorem ae_good (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (T : ℕ → ℝ) :
-    ∀ᵐ x ∂P, GoodWalks γ (h x) (eta γ h ξ x) (range T) := by
-  filter_upwards [(lemma18_1 γ hγ P h ξ hC (fun _ => 0) T 1).1] with x hx
-  obtain ⟨s, hs⟩ := hx.exists
-  exact good_mono hs fun y hy => Or.inl (Or.inr hy)
-
-/-- Additivity of the increments at three fixed times. -/
-theorem ae_add (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (s t u : ℝ) :
-    ∀ᵐ x ∂P, Dx γ h ξ s u x = Dx γ h ξ s t x + Dx γ h ξ t u x := by
-  filter_upwards [ae_good hγ hC fun n => if n = 0 then s else if n = 1 then t else u] with x hx
-  have hs : s ∈ range fun n : ℕ => if n = 0 then s else if n = 1 then t else u := ⟨0, by simp⟩
-  have ht : t ∈ range fun n : ℕ => if n = 0 then s else if n = 1 then t else u := ⟨1, by simp⟩
-  have hu : u ∈ range fun n : ℕ => if n = 0 then s else if n = 1 then t else u := ⟨2, by simp⟩
-  exact Prod.ext (Pf.S19_N5a.increment_add hx hs ht hu .left) (Pf.S19_N5a.increment_add hx hs ht hu .right)
 
 theorem indep_Dx (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) : HasIndepIncrements (Dx γ h ξ 0) P := by
   have := hC.prob
@@ -110,7 +80,7 @@ theorem statIncr (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) : StatIncr P (D
   add := ae_add hγ hC
   stat s t hst := identDistrib_Dx hγ hC hC hst (by ring)
   indep := indep_Dx hγ hC
-  scale c hc := n19_7_scale γ hγ P h ξ hC c hc
+  scale c hc := MoT.Pf.S19_Scal.n19_7_scale γ hγ P h ξ hC c hc
 
 /-! ### Reversal of time -/
 

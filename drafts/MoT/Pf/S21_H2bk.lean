@@ -5,6 +5,11 @@ import MoT.Pf.S21_H2o
 import MoT.Pf.S21_H1a
 import MoT.Sec19N3
 import MoT.SfcOpen
+import MoT.Pf.S19_N19_3
+import MoT.Pf.S17_N17_3
+import MoT.Pf.S19_N19_3w
+import MoT.Pf.S18_main
+import MoT.Pf.S17_N1
 
 /-!
 # 21.H2, piece 2b: the banks of the blocks, from the cut of the halves
@@ -268,10 +273,10 @@ theorem h21_2_banks_of (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [Measurable
     rw [(Denumerable.eqv (ℕ ⊕ ℚ)).symm.surjective.range_comp, Sum.elim_range]
   have : NeZero (volume : Measure (Fin 0 → ℝ)) := ⟨by
     rw [volume_pi, Measure.pi_of_empty]; exact Measure.dirac_ne_zero⟩
-  have hballs := ae_of_ae_map hC.curve.1 (hC.curve.2.symm ▸ curveLaw_balls γ hγ)
-  filter_upwards [(lemma18_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) T' 0).1, quantum_clock γ hγ P h ξ hC, hballs,
+  have hballs := ae_of_ae_map hC.curve.1 (hC.curve.2.symm ▸ MoT.Pf.S17_N1.n17_1_balls γ hγ)
+  filter_upwards [(MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) T' 0).1, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC, hballs,
     ae_all_iff.2 fun n => hfilled (T' n), ae_all_iff.2 fun n => hray (T' n), ae_all_iff.2 fun n => hshores (T' n),
-    ae_all_iff.2 fun n => horder (T' n), ae_all_iff.2 fun n => n19_3_blocks γ hγ P h ξ hC (T' n)]
+    ae_all_iff.2 fun n => horder (T' n), ae_all_iff.2 fun n => MoT.Pf.S19_N19_3w.n19_3_blocks γ hγ P h ξ hC (T' n)]
     with x h18 hx hbx hfil hry hsh hor hbl
   intro a ha e
   rw [← hT'] at ha

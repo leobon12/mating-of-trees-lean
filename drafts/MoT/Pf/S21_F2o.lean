@@ -1,4 +1,5 @@
 import MoT.Sec18N8
+import MoT.Pf.S18_N8
 
 /-!
 # 21.F2: the input on local arcs
@@ -21,6 +22,6 @@ theorem walk_local_arc {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈
     let η := fun x => quantumCurve γ (h x) (ξ x)
     ∀ᵐ x ∂P, ∀ᵐ s : Fin n → ℝ, ∀ t ∈ markTimes (η x) z ∪ range T ∪ range s, ∀ i,
       ∀ a ∈ Ioo (0 : ℝ) 1, ∃ d : ℝ, 0 < d ∧ InjOn (walk (γ ^ 2) (η x) t i).run (Icc (a - d) (a + d)) :=
-  n18_8 γ hγ P h ξ hC z T n
+  MoT.Pf.S18_N8.n18_8 γ hγ P h ξ hC z T n
 
 end MoT

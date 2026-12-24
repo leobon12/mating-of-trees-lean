@@ -1,6 +1,7 @@
-import MoT.Pf.S19_N7o
 import MoT.Pf.S19_N6
 import MoT.Pf.S19_N5
+import MoT.Pf.S19_N5j
+import MoT.Pf.S19_mainA
 
 /-!
 # 19.N19.7, first part: laws of the increments
@@ -13,30 +14,15 @@ intervals.
 set_option autoImplicit false
 noncomputable section
 
-open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc MoT.Pf.S19_N7o
+open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc
 open scoped NNReal ENNReal Real Classical
 
 namespace MoT.Pf.S19_N7
-
-/-- The pair of increments between the times `s` and `t`. -/
-def D (γ : ℝ) (h : PlaneField) (c : Contour) (s t : ℝ) : ℝ × ℝ :=
-  (increment γ h c .left s t, increment γ h c .right s t)
-
-theorem coord_D (γ : ℝ) (h : PlaneField) (c : Contour) (i : Side) (s t : ℝ) :
-    coord i (D γ h c s t) = increment γ h c i s t := by
-  cases i <;> rfl
 
 instance isProb_halfLaw (γ : ℝ) : IsProbabilityMeasure (halfLaw γ) :=
   (Measure.isProbabilityMeasure_map_iff (measurable_beads γ 1).aemeasurable).2 inferInstance
 
 variable {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure Ω} {h : Ω → PlaneField} {ξ : Ω → Contour}
-
-/-- The curve of the setting. -/
-abbrev eta (γ : ℝ) (h : Ω → PlaneField) (ξ : Ω → Contour) (x : Ω) : Contour := quantumCurve γ (h x) (ξ x)
-
-/-- The increments of the setting. -/
-abbrev Dx (γ : ℝ) (h : Ω → PlaneField) (ξ : Ω → Contour) (s t : ℝ) (x : Ω) : ℝ × ℝ :=
-  D γ (h x) (eta γ h ξ x) s t
 
 /-- `g` reads the increments over the time `u` of the side `e`, in every setting and at every time. -/
 def Reads (γ : ℝ) (e : Side) (u : ℝ) (g : Chain (DBead γ 1) → ℝ × ℝ) : Prop :=
@@ -55,7 +41,7 @@ theorem halves (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (a : ℝ) :
       IndepFun (B .left) (B .right) P ∧
       ∀ e u g, Reads γ e u g → ∀ᵐ x ∂P, g (B e x) = Dx γ h ξ a (a + e.sign * u) x := by
   have := hC.prob
-  obtain ⟨r, hr, hhalf, hlaw⟩ := prop19_1 γ hγ P h ξ hC a
+  obtain ⟨r, hr, hhalf, hlaw⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ P h ξ hC a
   set B : Side → Ω → Chain (DBead γ 1) := fun e x => beads γ (r e x) with hB
   have hBm : ∀ e, AEMeasurable (B e) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hr e)
   have hpair : AEMeasurable (fun x => (B .left x, B .right x)) P := (hBm _).prodMk (hBm _)

@@ -1,5 +1,6 @@
 import MoT.Pf.S23_T10c
 import MoT.Pf.S19_N5a
+import MoT.Pf.S18_main
 
 /-!
 # 23.T10: each half is read from its own increments, by one function
@@ -26,7 +27,7 @@ theorem ae_increment_add (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {Ω : Type} [
     ∀ᵐ x ∂P, ∀ i, increment γ (h x) (quantumCurve γ (h x) (ξ x)) i s u
       = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i s t
         + increment γ (h x) (quantumCurve γ (h x) (ξ x)) i t u := by
-  have h1 := (lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun n => if n = 0 then s else if n = 1 then t else u) 0).1
+  have h1 := (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun n => if n = 0 then s else if n = 1 then t else u) 0).1
   filter_upwards [h1] with x hx i
   obtain ⟨_, hw⟩ := hx.exists
   exact MoT.Pf.S19_N5a.increment_add hw (Or.inl (Or.inr ⟨0, by simp⟩)) (Or.inl (Or.inr ⟨1, by simp⟩))
