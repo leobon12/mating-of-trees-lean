@@ -185,10 +185,42 @@ abbrev Rec (γ : ℝ) : Type := Chain (Bead γ) × Forests γ
 def SameRec (γ : ℝ) (R R' : Rec γ) : Prop :=
   ∃ r r' : RawChain HField, plainBeads γ r = R.1 ∧ plainBeads γ r' = R'.1 ∧ SameBeaded γ (glued γ r R.2) (glued γ r' R'.2)
 
-/-- **Forested surfaces**, contour and time forgotten. The σ-algebra consists of the invariant events of records. -/
-def FSurf (γ : ℝ) : Type := Quot (SameRec γ)
+/-- **Proper forests**, the forests of the text: a good path (right continuous with left limits, and the properties of 27.F3), jumps in every
+interval of times, and for each jump a disk whose boundary length has the size of the jump as total mass, no atoms and full support. -/
+structure Proper (F : Forest γ s) : Prop where
+  path : Lev.IsGoodPath F.path
+  dense : ∀ u w : ℝ≥0, u < w → ∃ v ∈ Lev.jumps F.path, u ≤ v ∧ v < w
+  mass : ∀ v ∈ Lev.jumps F.path, rootLen γ (F.disk v).rep univ = ENNReal.ofReal (Lev.jump F.path v)
+  diffuse : ∀ v ∈ Lev.jumps F.path, diffuseSupport univ (rootLen γ (F.disk v).rep)
 
-instance (γ : ℝ) : MeasurableSpace (FSurf γ) := MeasurableSpace.map (Quot.mk (SameRec γ)) inferInstance
+/-- **Proper chains** of beads: the boundary length of every bead follows the dilations of its chart, has no atoms and full support; the labels
+are distinct; on both banks the length up to every point is finite, and the total length is infinite. -/
+structure ProperChain (γ : ℝ) (r : RawChain HField) : Prop where
+  chart : ∀ i, (r i).isSome → ∀ a : ℝ, 0 < a → ∀ B : Set ℝ, B ⊆ {0}ᶜ → MeasurableSet B →
+    qLen γ (chg γ hWin (mulChart (a : ℂ)) (fieldAt r i)) B = qLen γ (fieldAt r i) ((fun x => a * x) '' B)
+  diffuse : ∀ i, (r i).isSome → diffuseSupport {0}ᶜ (qLen γ (fieldAt r i))
+  labels : ∀ i j, (r i).isSome → (r j).isSome → lab r i = lab r j → i = j
+  finite : ∀ e i, (r i).isSome → ∀ x, bankPos γ r e i x < ⊤
+  infinite : ∀ e (y : ℝ), ∃ i, (r i).isSome ∧ ∃ x, ENNReal.ofReal y < bankPos γ r e i x
+
+/-- **Well-formed records**: proper forests on no background (the bare line) or on a proper chain. Almost every record of a forested line, of a
+forested wedge and of a doubly forested wedge is one (24 December: part of `Sk27.n27_O1b`, `n27_O2b`). -/
+structure WellFormed (R : Rec γ) : Prop where
+  forest : ∀ e G, R.2 e = some G → Proper G
+  chain : R.1 = default ∨ ∃ r, plainBeads γ r = R.1 ∧ ProperChain γ r
+
+/-- Two well-formed records with the same beaded surface.
+
+The restriction to well-formed records is needed. A record may have ANY function as its path, and a measurable set of records sees a path which is not
+right continuous at countably many times only. If such records are identified too, one can pass, by steps which either keep the surface or are
+invisible to a given measurable function, from one typical forest to another one with a different surface; so nothing about a typical forest would be
+a measurable function of its surface, and Lemma 27.4 would be false (proved in Lean: `S27OD.no_line`, `S27OD.no_wedge`). -/
+def SameSurf (γ : ℝ) (R R' : Rec γ) : Prop := WellFormed R ∧ WellFormed R' ∧ SameRec γ R R'
+
+/-- **Forested surfaces**, contour and time forgotten. The σ-algebra consists of the invariant events of records. -/
+def FSurf (γ : ℝ) : Type := Quot (SameSurf γ)
+
+instance (γ : ℝ) : MeasurableSpace (FSurf γ) := MeasurableSpace.map (Quot.mk (SameSurf γ)) inferInstance
 
 def FSurf.mk (R : Rec γ) : FSurf γ := Quot.mk _ R
 

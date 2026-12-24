@@ -42,7 +42,7 @@ theorem index_range (hγ : γ ∈ Ioo (√2) 2) : 1 < 4 / γ ^ 2 ∧ 4 / γ ^ 2 
   · rw [div_lt_iff₀ (by positivity)]; linarith
 
 /-- Almost every forested line is good, in particular its time is its generalized boundary length. It follows from `path_isPosStable`
-and the statements of `LevOpen.lean`. -/
+and the statements of LEV. -/
 theorem ae_good (hγ : γ ∈ Ioo (√2) 2) : ∀ᵐ F ∂forestLaw γ s, F.Good := by
   have hp := index_range hγ
   filter_upwards [Lev.ae_isGoodPath hp one_pos (path_isPosStable (s := s) hγ), Lev.jumpClock hp (path_isPosStable (s := s) hγ)]
@@ -52,12 +52,13 @@ theorem ae_good (hγ : γ ∈ Ioo (√2) 2) : ∀ᵐ F ∂forestLaw γ s, F.Good
 /-! ## 2. The length of a rooted disk -/
 
 /-- The length of the disk of perimeter `l` exists on the whole line, also at the forgotten mark `0`; it has mass `l`, is diffuse with
-full support, and follows the affine charts. So `bdryPt` runs once around the boundary. -/
-theorem ae_rootLen (hγ : γ ∈ Ioo 0 2) {l : ℝ} (hl : 0 < l) :
+full support, and follows the affine charts. So `bdryPt` runs once around the boundary. (Range `√2 < γ < 2`, that of the text and of every use; before 24
+December the range was `0 < γ < 2`.) -/
+theorem ae_rootLen (hγ : γ ∈ Ioo (√2) 2) {l : ℝ} (hl : 0 < l) :
     ∀ᵐ h ∂diskAt γ 2 l, QuantumZipper.IsVagueLimitOnR univ (lenSeq γ h) (rootLen γ h) ∧ rootLen γ h univ = ENNReal.ofReal l ∧
       diffuseSupport univ (rootLen γ h) ∧ rootLen γ h = qLen γ h := by sorry
 
-theorem rootLen_chart (hγ : γ ∈ Ioo 0 2) {l : ℝ} (hl : 0 < l) :
+theorem rootLen_chart (hγ : γ ∈ Ioo (√2) 2) {l : ℝ} (hl : 0 < l) :
     ∀ᵐ h ∂diskAt γ 2 l, ∀ a b : ℝ, 0 < a → ∀ v,
       bdryPt γ h v = atInfinity (affChart a b) (bdryPt γ (chg γ hWin (affChart a b) h) v) := by sorry
 
