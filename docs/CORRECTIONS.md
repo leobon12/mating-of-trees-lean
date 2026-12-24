@@ -128,3 +128,17 @@ The half of 25.1 inside the half-plane (the reversed filling is the critical cho
 proved in Lean from nodes 48.5, 49.4, 51.3 and 68.3 as a test. 25.3 and the visits to a bank are used by nothing. 25.4 and the
 estimate at the end of the excursion in Section 26 can be replaced by shorter arguments (report, part 2), **not yet read
 by a second person**; the text is the fallback.
+
+## Sections 21 and 22 (group L, 24 December)
+
+All statements and the running text are true, for all k in (0,4). Nine gaps, all repaired (report, table 1.1). The
+largest: facts about the intrinsic half are proved only inside the proof of 21.2, but Sections 22, 24 to 28 and 33 use
+them; they need statements of their own. In 21.1 the bound N = ⌈k/(2(4−k))⌉ suffices; later only "finite" is used.
+22.2 needs neither 21.1 nor 21.2.
+
+## Sections 29 to 35 (group L, 24 December)
+
+All 11 statements are true as written, for 2 < k < 4. Seven small gaps, all repaired (report, 1.3). The most important:
+32.1 uses 2.2, which is stated only for continuous paths without marks; 2.2 has to be stated for paths with jumps.
+A new proof of 31.1 by unique welding makes 29.2 and Section 30 unnecessary, and 33.1 follows from the stable process
+alone (report, 2.1 and 2.2); **both not yet read by a second person**, the text is the fallback.

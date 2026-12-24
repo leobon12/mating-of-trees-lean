@@ -20,13 +20,20 @@ Last change: 2026-12-24, by group L.
 | What | State |
 |---|---|
 | Map of the proof and proposal for an even division | done: `docs/MAP.md`, `docs/DIVISION.md`. The division was changed on 24 December (23.4 to 23.6 left out, Section 1 to Half 2) and waits for the agreement of group A |
-| Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | in work since 24 December, twelve readers. Done: Sections 1 to 20, 23 and 25 to 28 (`docs/reading/`, `docs/CORRECTIONS.md`) |
+| Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | in work since 24 December, twelve readers. Done: all except Section 24 (`docs/reading/`, `docs/CORRECTIONS.md`) |
 | Which classical theorems, and which parts of the quantum zipper library, are there, need a bridge or are missing | done: `docs/LIBRARY-LQG.md` and `docs/LIBRARY-CLASSICAL.md` |
-| First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December. Ready for reading: Section 1 with items 1.6 to 1.8 (`drafts/`) |
+| First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December. Ready for reading in `drafts/`: Section 1 with items 1.6 to 1.8; the probabilistic part with item 1.13 |
 | The same for items 1.14 to 1.19 | when the definitions of the surfaces are there |
 
-These are readings, definitions and statements. Nobody of group L proves a statement of the text before the
-division is agreed.
+**Proofs in Half 1, begun on 24 December.** Only pieces which rest on the libraries alone, not on a statement that
+is still to be frozen. The names are those of the reports in `docs/reading/`.
+
+| Sections | Pieces |
+|---|---|
+| 3 to 6 | F1 (models of the free field), A11 and M1 (abstract), L1 (motion conditioned to stay positive), B1 (Bessel clock), M2 (measurable domains), O1 (distortion in a strip), P4 (Harnack) |
+| 7 to 10 | 7.1 (reverse driver), 7.2 (abstract coupling), 7.6 (stationary gap), 8c (contact pairs), 10 (equal lengths on a slit) |
+| 11 to 13 | 11-U and 11-L (abstract), 11-H (size of the hull), 11-G (trivial germ), 12-R1 and 12-R2 (removability), 12-G (geometry of a forced chord) |
+| common tool | Poisson measures: existence, Laplace functional, images, marks, tilt; counting processes with independent increments (`LIBRARY-CLASSICAL.md`, B2) |
 
 ## Group A is working on
 
