@@ -7,7 +7,11 @@ qualifications that the proof in [`paper/`](paper) makes to them. One sentence i
 1.12, on the Euclidean analogue of Holden and Sun, which reports a theorem of another paper (statements 23.4 to 23.6 of
 the proof).
 
-**State: beginning (24 December 2026). First drafts of statements are in [`drafts/`](drafts); nothing is proved yet.**
+**State (24 December 2026).** The folder [`MoT/`](MoT) has the whole proof as one Lean library, with the work of both groups: every
+definition, every numbered statement, and every finished proof. 35 statements have no proof yet; the word `sorry` stands only there.
+[`OPEN.md`](OPEN.md) lists them, and says for each numbered statement whether it is proved or on which open statements it rests: 100 of
+153 are proved completely. How to build it: [`MoT/README.md`](MoT/README.md). New files are written in [`drafts/`](drafts) first; a program puts
+them in their places in `MoT/`.
 
 ## The text
 
@@ -28,8 +32,7 @@ These libraries are imported. No file of them is copied here.
 
 The earlier Lean on mating of trees (folder `mating_of_trees` of `leobon12/mating-of-trees`) is not used.
 
-The build files come here when the final commit of *Imaginary Geometry* II to IV is on `main` there: they will name
-that commit. Lean version: see `lean-toolchain`, the same as there.
+The commit of the first library is in `lakefile.lean`, the commit of the others in `check.sh`. Lean version: see `lean-toolchain`, the same as there.
 
 ## Two groups work here
 
