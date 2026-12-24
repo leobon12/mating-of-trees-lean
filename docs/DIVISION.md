@@ -12,6 +12,15 @@
 >
 > The text now has 95 statements to prove. 24 items cross the border: 11.6 no longer does, because only 23.5 used it. If the balance turns out
 > wrong, 32.1 (effort 259) can still move. The rest of this page is the first proposal, with the counts from before the change.
+>
+> **Agreed by both groups on 24 December.**
+>
+> **Additions to the border** (found by group A): Section 5, marked charts and observation (used by 17, 18, 19.1, 23.3, 24.7), to be frozen in
+> step (1); Section 3, comparison of Gaussian fields (17, 20.1, 23.1, 24.8, 24.10), in step (1) with 3.1 to 3.3; Section 2, normalization of the local time (14), with 2.1;
+> Section 19, closed disks on area intervals (35.1), and Section 26, area at given perimeter (35), in step (4).
+>
+> **For the next look at the balance:** the pieces O1 and O2 of the reading of Sections 27 and 28 (1,700 lines) belong to the proof, because the record
+> of a forested line is the definition and "determines" is stated for the surface.
 
 # First proposal
 

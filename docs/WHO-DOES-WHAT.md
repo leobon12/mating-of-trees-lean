@@ -19,11 +19,12 @@ Last change: 2026-12-24, by group L.
 
 | What | State |
 |---|---|
-| Map of the proof and proposal for an even division | done: `docs/MAP.md`, `docs/DIVISION.md`. The division was changed on 24 December (23.4 to 23.6 left out, Section 1 to Half 2) and waits for the agreement of group A |
+| Map of the proof and proposal for an even division | done: `docs/MAP.md`, `docs/DIVISION.md`. The division was changed (23.4 to 23.6 left out, Section 1 to Half 2) and agreed by both groups on 24 December |
 | Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | done on 24 December, all 35 sections (`docs/reading/`, `docs/CORRECTIONS.md`); in 24.7 to 24.10 not every step was compared with the edition. Second readings of the shorter proofs are in work |
 | Which classical theorems, and which parts of the quantum zipper library, are there, need a bridge or are missing | done: `docs/LIBRARY-LQG.md` and `docs/LIBRARY-CLASSICAL.md` |
 | First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December. Ready for reading in `drafts/`: Section 1 with items 1.6 to 1.8; the probabilistic part with item 1.13 |
 | The same for items 1.14 to 1.19 | when the definitions of the surfaces are there |
+| Second reading of the shorter ways in our half: 11.6, Section 13, the critical weight, 15.4, 16.1, 31.1, 33.1 | in work since 24 December |
 
 **Proofs in Half 1, begun on 24 December.** Only pieces which rest on the libraries alone, not on a statement that
 is still to be frozen. The names are those of the reports in `docs/reading/`.
