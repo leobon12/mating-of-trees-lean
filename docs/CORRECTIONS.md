@@ -129,6 +129,10 @@ proved in Lean from nodes 48.5, 49.4, 51.3 and 68.3 as a test. 25.3 and the visi
 estimate at the end of the excursion in Section 26 can be replaced by shorter arguments (report, part 2), **not yet read
 by a second person**; the text is the fallback.
 
+**26.2 in Lean (`Sk26.thm26_2`)** is stated with the control of the encoding near the end of the excursion (`hterm`), which the proof in
+the text uses and which both uses of the lemma have. The finiteness of the visits (`hN`, `hF`) is a hypothesis there too, and is supplied by
+26.F (`S26F.n26_F`).
+
 ## Sections 21 and 22 (group L, 24 December)
 
 All statements and the running text are true, for all k in (0,4). Nine gaps, all repaired (report, table 1.1). The
@@ -141,13 +145,14 @@ them; they need statements of their own. In 21.1 the bound N = ⌈k/(2(4−k))�
 All 11 statements are true as written, for 2 < k < 4. Seven small gaps, all repaired (report, 1.3). The most important:
 32.1 uses 2.2, which is stated only for continuous paths without marks; 2.2 has to be stated for paths with jumps.
 A new proof of 31.1 by unique welding makes 29.2 and Section 30 unnecessary, and 33.1 follows from the stable process
-alone (report, 2.1 and 2.2); **both not yet read by a second person**, the text is the fallback.
+alone (report, 2.1 and 2.2). Both were read by a second person, repaired, and are proved in Lean. The clauses of 29.2 are proved for
+their own sake; 30.1 is left out.
 
 ## Section 24 (group L, 24 December)
 
 24.1 to 24.6 and their running text are true as written; nine gaps, all repaired (report). In 24.7 to 24.10 the reader
 found no error, but did not compare every step with the edition: **these four are read, not certified.** They serve
-only the tightness of the curves in 26.1. The reader replaces them by a deterministic lemma (pieces L1 to L3), **not
-yet read by a second person**; the text is the fallback. With this replacement the estimate at the end of the excursion
+only the tightness of the curves in 26.1. The reader replaces them by a deterministic lemma (pieces L1 to L3), which was read by a
+second person and is proved in Lean; 24.7 to 24.10 are left out. With this replacement the estimate at the end of the excursion
 in Section 26 is needed and must stay, against the proposal in the reading of Sections 25 and 26; a proof of about 250
 lines is given (piece N17).
