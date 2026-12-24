@@ -57,14 +57,15 @@ file in `drafts/MoT/Pf/`, with the name of its section and row.
 
 | Section | In work | Next, taken by group A | Proved |
 |---|---|---|---|
-| 1 | E0 and E2 (absolute continuity of bridge and excursion), A5 (different local minima of Brownian motion), M1 (the quotient is sphere-like), M6 (tame arcs) | E1, E5, E6, M7 (absorbing a crosscut, a first tiling), M9 (copy of a tiling) | E3 (reversal of the excursion): `S01_E3.lean`; E4 (reflection at the running minimum): `S01_E4.lean`; M2 (unicoherence): `S01_M2.lean`; M3 (arc in a path): `S01_M3.lean`; M4 (arcs do not separate, local access, Jordan; crosscuts, theta curves): `S01_M4.lean`, `S01_M4de.lean` |
-| 2 | C0 (planar Brownian tools), C2 (the killed kernel) | C1 (exit from the sector), C4 | Dynkin's formula with time (for C2): `S02_Dynkin.lean` |
-| 17 | N17.1 (facts on the contour) | N17.2 (symmetries of the contour) | |
-| 18 | | N18.2 (arithmetic of the height lattice) | |
+| 1 | D0 and D1 (the relation of a good pair), E1 (the excursion is positive inside), E5 (no common one-sided minimum), M11 (classes with connected complement) | D2 (collapsing the boundary of a rectangle), E6, M5 | A5 (different local minima of Brownian motion): `S01_A5.lean`; E0 and E2 (absolute continuity of bridge and excursion): `S01_E2.lean`, `S01_E2a.lean`, `S01_E2b.lean`, `S01_E2c.lean`; M1 (the quotient is sphere-like): `S01_M1.lean`; E3 (reversal of the excursion): `S01_E3.lean`; E4 (reflection at the running minimum): `S01_E4.lean`; M2 (unicoherence): `S01_M2.lean`; M3 (arc in a path): `S01_M3.lean`; M4 (arcs do not separate, local access, Jordan; crosscuts, theta curves): `S01_M4.lean`, `S01_M4de.lean`; M6 (tame arcs): `S01_M6.lean`; M7 (absorbing a crosscut, a first tiling): `S01_M7.lean`; M9 (copy of a tiling, matching): `S01_M9.lean` |
+| 2 | B1a (what is left of it after `POIA.lean`), B1b (Mecke formula, tilting, conditional marks), C1 (exit from the sector), C2, third part (the kernel is the density of the killed motion), C4 (the ancestor-free set, pathwise), Lap (uniqueness of Laplace transforms) | B2, B4, C3, C5, C8a, then B7 | C0 (planar Brownian tools): `S02_C0.lean`; C2, first two parts (bounds of the kernel series; the test functions): `S02_C2i.lean`, `S02_C2ii.lean`; Dynkin's formula with time (for C2): `S02_Dynkin.lean` |
+| 17 | N17.1 (facts on the contour), N17.2 (symmetries of the contour) | | |
+| 18 | | N18.1 (the local rule at the visits of two walks) | N18.2 (arithmetic of the height lattice): `S18_N2.lean` |
 | 19 | N19.2 (fillings) | | N19.6 (Gaussian law and continuous version): `S19_N6.lean`, `S19_N6a.lean` |
-| 21 | O1 and O2 as one piece (the gap of two passages, order of the visits) | | T1 (totally disconnected sets do not separate): `S21_T1.lean` |
-| 23 | P1 (translations and dyadic dilations), P2 (the joining walk; the same statement as 20.N20.1, written once) | P5a (energies of harmonic parts) | P6 (crossings): `S23_P6.lean` |
-| 27 | | C1 | |
+| 21 | | | O1 and O2 as one piece (the gap of two passages, order of the visits): `S21_O1.lean`, `S21_O2.lean`; T1 (totally disconnected sets do not separate): `S21_T1.lean` |
+| 22 | | G1 (exterior maps), G2 (the two bounds of Lemma 22.1) | |
+| 23 | P1 (translations and dyadic dilations), P2 (the joining walk; the same statement as 20.N20.1, written once), P5a (energies of harmonic parts) | C1 (the exterior map), P3 | P6 (crossings): `S23_P6.lean` |
+| 27 | | C1, F1, F5 | |
 
 ## Changes of statements
 
