@@ -1,5 +1,3 @@
-import MoT.Pf.S17_N7a
-import MoT.Pf.S18_N6a
 import MoT.Pf.S20_N20_3e
 import MoT.Pf.S20_N20_3f
 

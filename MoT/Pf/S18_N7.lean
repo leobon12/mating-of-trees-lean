@@ -1,14 +1,13 @@
 import MoT.Pf.S18_N7a
-import MoT.Pf.S18_N7t
-import MoT.Sec18N6
+import MoT.Pf.S18_N6
 
 /-!
 # 18.N18.7: Lemma 18.1, the conclusions on the walks, from its parts
 
 `goodWalks` is the first conjunct of `MoT.Sfc.lemma18_1`.
 
-It is a REDUCTION. The open inputs are in `MoT.Pf.S18_N7o` (18.N18.4, 18.N18.5, 18.N18.6 as typed, and `Pf.S18_N7t.n18_7t`, contacts
-between deterministic and typical times), and `Pf.S17_N17_3.quantum_clock` (17.N17.3) is used for the continuity of the curve.
+The inputs are 18.N18.4, 18.N18.5, 18.N18.6 and `Pf.S18_N7t.n18_7t` (contacts between deterministic and typical times); the quantum clock
+(17.N17.3) is used for the continuity of the curve.
 
 The parts give the conclusions at the marks, at the deterministic times and at almost every further tuple, except the two
 contact clauses at the deterministic times against each other and against the marks and the tuple. These are obtained here:
@@ -375,8 +374,8 @@ theorem goodWalks {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 
   intro η
   have hT : ∀ᵐ x ∂P, ∀ k, ∀ᵐ a : ℝ, PairNull γ (h x) (η x) (T k) a ∧ PairNull γ (h x) (η x) a (T k) :=
     ae_all_iff.2 fun k => MoT.Pf.S18_N7t.n18_7t γ hγ P h ξ hC (T k)
-  filter_upwards [MoT.JNH.n18_4 γ hγ P h ξ hC z T, n18_5 γ hγ P h ξ hC z (n + 1), n18_6 γ hγ P h ξ hC z T n,
-    n18_6 γ hγ P h ξ hC z T (n + 1), hT, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x h4 h5 h6 h6' hTx hq
+  filter_upwards [MoT.Pf.S18_N4.n18_4 γ hγ P h ξ hC z T, n18_5 γ hγ P h ξ hC z (n + 1), MoT.Pf.S18_N6.n18_6 γ hγ P h ξ hC z T n,
+    MoT.Pf.S18_N6.n18_6 γ hγ P h ξ hC z T (n + 1), hT, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x h4 h5 h6 h6' hTx hq
   have hc : Continuous (η x).η := hq.2.1.1
   have hlen : ∀ᵐ s : Fin n → ℝ, ∀ k, ∀ i, WalkLength γ (h x) (η x) (s k) i :=
     ae_all_iff.2 fun k => (Measure.quasiMeasurePreserving_eval (fun _ : Fin n => (volume : Measure ℝ)) k).ae h4.2

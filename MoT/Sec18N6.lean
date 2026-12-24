@@ -1,4 +1,4 @@
-import MoT.SfcConeDef
+import MoT.SfcLength
 
 /-!
 # 18.N18.6: mergers and order (statement on paper, no proof)
@@ -38,12 +38,5 @@ structure MergeGood (γ : ℝ) (h : PlaneField) (c : Contour) (S : Set ℝ) : Pr
     A.Simple ∧ Disjoint A.openTrace (walk (γ ^ 2) c t i.opp).openTrace
   lowMerge : γ ^ 2 ≤ 2 → ∀ s ∈ S, ∀ t ∈ S, s ≠ t → ∀ i, let A := walk (γ ^ 2) c s i; let B := walk (γ ^ 2) c t i
     Disjoint (A.run '' Ico 0 (A.merger B).1) (B.run '' Ico 0 (A.merger B).2)
-
-/-- **18.N18.6.** -/
-theorem n18_6 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
-    (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (z : ℕ → ℂ) (T : ℕ → ℝ) (n : ℕ) :
-    let η := fun x => quantumCurve γ (h x) (ξ x)
-    ∀ᵐ x ∂P, ∀ᵐ s : Fin n → ℝ, MergeGood γ (h x) (η x) (markTimes (η x) z ∪ range T ∪ range s) := by
-  sorry
 
 end MoT.Sfc

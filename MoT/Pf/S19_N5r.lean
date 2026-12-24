@@ -1,7 +1,7 @@
-import MoT.Pf.S19_N5rb
 import MoT.Pf.S19_N5ro
 import MoT.Pf.S19_N5c
 import MoT.Pf.S19_N5d
+import MoT.Pf.S19_N5l
 
 set_option autoImplicit false
 noncomputable section
@@ -29,7 +29,7 @@ theorem n19_5_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
                   F e i (DBead.mk γ p, filledIn γ (h x) η a e V q) -
                     (prefixLen γ (forget r) (e.select i.opp i) n).toReal) := by
   obtain ⟨A, hA⟩ := MoT.Pf.S19_N5ro.n19_5_arco γ hγ
-  obtain ⟨Λ, hΛ⟩ := MoT.Pf.S19_N5ro.n19_5_lengtho γ hγ
+  obtain ⟨Λ, hΛ⟩ := MoT.Pf.S19_N5l.n19_5_lengtho γ hγ
   -- a parameter of the filling up to which the area is `v`
   let u : Dec hWin 1 → ℝ → ℝ := fun p v =>
     Classical.epsilon fun s => s ∈ unitInterval ∧ (qArea γ p.1 (pt ⁻¹' ((p.2 0).run '' Icc 0 s))).toReal = v

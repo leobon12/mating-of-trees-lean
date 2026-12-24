@@ -17,8 +17,8 @@ Hausdorff, with closed pieces embedded (`S14HS`), and left and right forested we
 contour read from the space (`S27IS`); the whole of 29.2 (`S29AR.lemma29_2`); in 35.1 the rules determine the topology (`S35TP`).
 
 **State (24 December 2026).** The folder [`MoT/`](MoT) has the whole proof as one Lean library, with the work of both groups: every
-definition, every numbered statement, and every finished proof. 14 statements have no proof yet; the word `sorry` stands only there.
-[`OPEN.md`](OPEN.md) lists them, and says for each numbered statement whether it is proved or on which open statements it rests: 114 of
+definition, every numbered statement, and every finished proof. 10 statements have no proof yet; the word `sorry` stands only there.
+[`OPEN.md`](OPEN.md) lists them, and says for each numbered statement whether it is proved or on which open statements it rests: 115 of
 153 are proved completely. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the
 19 items and of all words which their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
 `MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md). New files are written in [`drafts/`](drafts) first; a program puts

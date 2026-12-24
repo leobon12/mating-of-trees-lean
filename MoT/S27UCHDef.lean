@@ -1,5 +1,4 @@
 import IGBlueprint.Lib.N36_3Pair
-import IGBlueprint.Lib.N9_4Redraw
 import MoT.S26TR7F
 
 /-! # Definitions and lemmas for `S27UCH` -/

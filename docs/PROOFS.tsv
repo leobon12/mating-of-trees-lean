@@ -427,12 +427,11 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.Lev.recovery	MoT.Pf.S27_F1.recovery	MoT/Pf/S27_F1e.lean	
 -	MoT.Lev.theorem_2_4	MoT.Sk02x.join2_4	MoT/Sk02xJoin.lean	
 -	MoT.Lev.theorem_2_4_le	MoT.Sk02x.join2_4_le	MoT/Sk02xJoin.lean	
--	MoT.Pf.S18_N7t.n18_4_prod	MoT.JNH.n18_4_prod	MoT/JNHA.lean	
+-	MoT.Pf.S19_N5ro.n19_5_lengtho	MoT.Pf.S19_N5l.n19_5_lengtho	MoT/Pf/S19_N5l.lean	
 -	MoT.Pf.S19_main.coneBeads	MoT.JNH.coneBeads	MoT/JNHH.lean	
 -	MoT.Pf.S19_main.decorationLaw	MoT.JNH.decorationLaw	MoT/JNHD.lean	
 -	MoT.Pf.S19_main.halfFields	MoT.JNH.halfFields	MoT/JNHI.lean	
 -	MoT.Pf.S19_main.halvesMove	MoT.JNH.halvesMove	MoT/JNHJ.lean	
--	MoT.Pf.S19_main.jointWalkLength	MoT.JNH.jointWalkLength	MoT/JNHA.lean	
 -	MoT.S17.n17_6	MoT.SkB.thm17_1	MoT/SkBJoinDef.lean	
 -	MoT.S17.n17_6_flow	MoT.Pf.S17_N17_6.n17_6_flow	MoT/Pf/S17_N17_6.lean	
 -	MoT.S17.n17_6_pair	MoT.Pf.S17_N17_6.n17_6_pair	MoT/Pf/S17_N17_6.lean	
@@ -509,7 +508,7 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.Sfc.lemma18_1	MoT.SkB.lemma18_1	MoT/SkBJoinDef.lean	
 -	MoT.Sfc.lemma19_2	MoT.SkB.lemma19_2	MoT/SkBJoin.lean	
 -	MoT.Sfc.lemma19_2_bead	MoT.SkB.lemma19_2_bead	MoT/SkBJoin.lean	
--	MoT.Sfc.n18_4	MoT.JNH.n18_4	MoT/JNHA.lean	
+-	MoT.Sfc.n18_6	MoT.Pf.S18_N6.n18_6	MoT/Pf/S18_N6.lean	
 -	MoT.Sfc.n18_7t	MoT.Pf.S18_N7t.n18_7t	MoT/Pf/S18_N7t.lean	
 -	MoT.Sfc.n18_8	MoT.Pf.S18_N8.n18_8	MoT/Pf/S18_N8.lean	
 -	MoT.Sfc.n20_2	MoT.Pf.S20_N2.n20_2	MoT/Pf/S20_N2.lean	
@@ -568,7 +567,7 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.SkB.n17_6_curve	MoT.S17BR.n17_6_curve_check	MoT/S17BR.lean	
 -	MoT.SkB.n17_6_meas	MoT.S17BR.n17_6_meas_check	MoT/S17BR.lean	
 -	MoT.SkB.n17_7	MoT.S17BS.n17_7_check	MoT/S17BS.lean	
--	MoT.SkB.n18_7	MoT.Pf.S19_main.lemma18_1	MoT/Pf/S19_mainDef.lean	
+-	MoT.SkB.n18_7	MoT.Pf.S18_main.lemma18_1	MoT/Pf/S18_main.lean	
 -	MoT.SkB.n19_3	MoT.Pf.S19_main.prop19_1	MoT/Pf/S19_main.lean	
 -	MoT.SkB.n19_3_lift	MoT.S19BRA.n19_3_lift	MoT/S19BRA.lean	
 -	MoT.SkB.n19_3_read	MoT.S19BRA.n19_3_read	MoT/S19BRA.lean	

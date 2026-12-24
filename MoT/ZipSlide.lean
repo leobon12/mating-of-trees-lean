@@ -64,7 +64,8 @@ theorem prop34_2 (hγ : Range γ) (H : Setting γ P h c) :
 2. there is one disk for every downward jump, its perimeter is the size, its field and root are the mark;
 3. (slidepass) the disk of the jump `r` is attached with its root to `P(r)` and with the coordinate `z ∈ (0, l_r)` to
    `P(sup {v < r : Y_v < Y_r + z})`;
-4. the contour is continuous and proper, and side = contour + open disks: with 1 to 3 this gives the full topology. -/
+4. the contour is continuous and proper, and side = contour + open disks. That these rules determine the space with its
+topology is a theorem of its own, `MoT.S35TP.full_topology`. -/
 theorem lemma35_1 (hγ : Range γ) (H : Full γ P h c F) :
     ∀ᵐ ω ∂P, ∀ e d, IsExtList γ (h ω, c ω) e d →
       let s := codeOf γ (h ω, c ω) (fun e => F e ω) e

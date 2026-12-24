@@ -25,19 +25,6 @@ theorem n19_5_arco (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
                 ∃ α : Curve, α = A (chartSide e i) (b, u) ∧ α.trace ⊆ closure half ∧ α.map f = B.part 0 m.1 := by
   sorry
 
-theorem n19_5_lengtho (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
-    ∃ Λ : HField → Curve → ℝ≥0∞,
-      ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
-        ∀ a : ℝ, ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
-          ∀ (e : Side) (V : Region) (f : SphereMap) (b : Curve), IsComp (onSphere (win (halfImage η a e))) V →
-            BlockChart (outward η a e) V f b → ∀ i : Side,
-            ∀ᵐ s : ℝ, 0 < s → pt (η.η (a + e.sign * s)) ∈ V →
-              let B := walk (γ ^ 2) η (a + e.sign * s) i
-              let m := B.merger (walk (γ ^ 2) η a i)
-              ∀ α : Curve, α.trace ⊆ closure half → α.map f = B.part 0 m.1 →
-                wallLen γ (h x) B (Icc 0 m.1) = Λ (chg γ hWin (localCoord f) (h x)) α := by
-  sorry
-
 theorem n19_5_banko (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
     ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
       ∀ (a : ℝ) (e : Side), ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)

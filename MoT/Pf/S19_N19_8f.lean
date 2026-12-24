@@ -1,6 +1,7 @@
 import MoT.Pf.S19_N19_8e
 import MoT.Pf.S19_N19_8c
 import MoT.Pf.S19_N19_8d
+import MoT.Pf.S19_N1b
 
 /-!
 # Node 19.N19.8, the clause (E)

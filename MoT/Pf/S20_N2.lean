@@ -1,5 +1,4 @@
 import MoT.Pf.S20_N1
-import MoT.Pf.S18_N6b
 
 /-!
 # 20.N20.2: the landing time

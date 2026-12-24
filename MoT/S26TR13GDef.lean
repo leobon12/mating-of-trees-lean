@@ -1,4 +1,3 @@
-import IGBlueprint.Lib.N9_4Redraw
 import MoT.S26TR13F
 
 /-! # Definitions and lemmas for `S26TR13G` -/

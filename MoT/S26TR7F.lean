@@ -1,7 +1,7 @@
 import MoT.S26TR7E
 import MoT.S26DA
-import MoT.Pf.S24_N11A
 import MoT.S26BA
+import MoT.Pf.S24_N11A
 
 /-!
 # 26.Tr7, part F: the field of the disk of a gap is a Borel function of its area

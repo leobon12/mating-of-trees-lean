@@ -1,4 +1,4 @@
-import MoT.Pf.S19_mainDef
+import MoT.Pf.S18_main
 import MoT.S17BR
 
 /-! # Definitions and lemmas for `SkBJoin` -/
@@ -142,6 +142,6 @@ theorem lemma18_1 : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ �
     (∀ᵐ x ∂P, ∀ᵐ s : Fin n → ℝ, GoodWalks γ (h x) (η x) (markTimes (η x) z ∪ range T ∪ range s)) ∧
       (∀ t i, AEMeasurable (fun x => (walk (γ ^ 2) (η x) t i, wallLen γ (h x) (walk (γ ^ 2) (η x) t i))) P) ∧
       ∀ i, AEMeasurable (fun p : Ω × ℝ =>
-        (walk (γ ^ 2) (η p.1) p.2 i, wallLen γ (h p.1) (walk (γ ^ 2) (η p.1) p.2 i))) (P.prod volume) := MoT.Pf.S19_main.lemma18_1
+        (walk (γ ^ 2) (η p.1) p.2 i, wallLen γ (h p.1) (walk (γ ^ 2) (η p.1) p.2 i))) (P.prod volume) := MoT.Pf.S18_main.lemma18_1
 
 end MoT.SkB

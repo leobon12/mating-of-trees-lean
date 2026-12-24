@@ -68,7 +68,7 @@ theorem ae_clockable (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
 
 theorem ae_goodWalks (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, ∀ᵐ t : ℝ, ∃ S : Set ℝ, (0 : ℝ) ∈ S ∧ t ∈ S ∧ GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x)) S := by
-  have h1 := (MoT.Pf.S19_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
+  have h1 := (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
   have h2 := ((volume_preserving_funUnique (Fin 1) ℝ).symm _).quasiMeasurePreserving
   filter_upwards [h1] with x hx
   filter_upwards [h2.ae hx] with t ht

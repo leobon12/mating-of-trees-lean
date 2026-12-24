@@ -85,6 +85,9 @@ theorem exists_meas {N T : ℝ≥0 → ℝ≥0} (hc : Continuous N) (hN : Strict
 /-- **Lemma 29.2 (the clock)** [all times], the whole statement. `2 < k = γ² < 4`; `h` is the wedge of weight `3k/2 - 2` in its chart and `c` an independent
 chordal `SLE_K` from `0` to `∞` (`Setting`), in capacity time `t`. `B` runs through the components of the complement of the whole chord, `d_B` is the capacity
 time at which `B` is disconnected from `∞`, `|B|_h` its quantum area; `p = 4/k`, `q = p/2`.
+(The chart of `Setting` has the scale of the first zero of the radial part, the text the scale of the last zero. The two differ by a dilation which
+depends on the field only. It multiplies the capacity time by a positive factor and changes neither areas, perimeters nor the law of the chord, so
+the statement is the same in both.)
 There is one constant `C_A > 0`, which depends on `γ` only, such that almost surely there is a measure `m` (the `m_h` of the text) on `[0,∞)` with:
 1. `m[0,t]` is the clock `natClock` at `t`, for all `t`; in particular it is finite;
 2. the counts are finite: by the time `t` only finitely many disks of area above `ε > 0` are disconnected;
