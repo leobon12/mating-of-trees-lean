@@ -65,6 +65,7 @@ file in `drafts/MoT/Pf/`, with the name of its section and row.
 | 21 | | | O1 and O2 as one piece (the gap of two passages, order of the visits): `S21_O1.lean`, `S21_O2.lean`; T1 (totally disconnected sets do not separate): `S21_T1.lean` |
 | 22 | G1 (exterior maps) | G2 (the two bounds of Lemma 22.1) | |
 | 23 | P1 (translations and dyadic dilations), P2 (the joining walk; the same statement as 20.N20.1, written once), P5a (energies of harmonic parts), T7 (the abstract Efron-Stein inequality) | C1 (the exterior map), P3 | P6 (crossings): `S23_P6.lean` |
+| 24 | N6a (tilted Poisson chain with one selected point) | | |
 | 27 | F1 (the jumps of the stable process) | C1, F5 | |
 
 ## Changes of statements
