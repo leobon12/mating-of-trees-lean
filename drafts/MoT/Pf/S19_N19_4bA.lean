@@ -540,24 +540,16 @@ theorem exists_logChart {f : SphereMap} {V : Region} {x y : Sph} (hf : ChordChar
 /-! ## The lifts of the curve -/
 
 open scoped Classical in
-/-- The curve before and after its only visit of `z` has logarithmic lifts, which go to `-∞` at that visit. -/
-theorem exists_lift {b : Curve} {z : ℂ} {u : ℝ} (hb : b.trace = closure half) (hz : pt z ∈ half)
-    (h0 : b.start = pt 0) (h1 : b.finish = pole) (hu : u ∈ unitInterval) (hbu : b.run u = pt z)
-    (once : ∀ s ∈ unitInterval, b.run s = pt z → s = u) :
-    ∃ β β' : ℝ → ℂ, Lift b z (Ico 0 u) β ∧ Lift b z (Ioc u 1) β' ∧
-      Tendsto (fun s => (β s).re) (𝓝[<] u) atBot ∧ Tendsto (fun s => (β' s).re) (𝓝[>] u) atBot := by
+/-- The curve may stay at `z` during an interval of times `[u1, u2]`.  Before and after it has logarithmic lifts, which go
+to `-∞` at the ends of that interval. -/
+theorem exists_lift {b : Curve} {z : ℂ} {u1 u2 : ℝ} (hb : b.trace = closure half) (hz : pt z ∈ half)
+    (u10 : 0 < u1) (u12 : u1 ≤ u2) (u21 : u2 < 1)
+    (stay : ∀ s ∈ unitInterval, b.run s = pt z ↔ s ∈ Icc u1 u2) :
+    ∃ β β' : ℝ → ℂ, Lift b z (Ico 0 u1) β ∧ Lift b z (Ioc u2 1) β' ∧
+      Tendsto (fun s => (β s).re) (𝓝[<] u1) atBot ∧ Tendsto (fun s => (β' s).re) (𝓝[>] u2) atBot := by
   have hzi := im_pos_of_half hz
-  have u0 : 0 < u := by
-    refine lt_of_le_of_ne hu.1 fun e => ?_
-    rw [← e] at hbu
-    have h' : pt 0 = pt z := h0.symm.trans hbu
-    have : (0 : ℂ) = z := OnePoint.coe_injective h'
-    rw [← this] at hzi
-    simp at hzi
-  have u1 : u < 1 := by
-    refine lt_of_le_of_ne hu.2 fun e => ?_
-    rw [e] at hbu
-    exact OnePoint.coe_ne_infty z (hbu.symm.trans h1)
+  have u11 : u1 ≤ 1 := u12.trans u21.le
+  have u20 : 0 ≤ u2 := u10.le.trans u12
   -- the closed disc is homeomorphic to the closed half-plane
   set m : closedBall (0 : ℂ) 1 → closure half := fun a => ⟨unDisc z a, mapsTo_unDisc hzi a.2⟩ with hm
   have mc : Continuous m := ((continuous_unDisc hzi).comp continuous_subtype_val).subtype_mk _
@@ -587,19 +579,20 @@ theorem exists_lift {b : Curve} {z : ℂ} {u : ℝ} (hb : b.trace = closure half
     mem_closedBall_zero_iff.1 (E.symm ⟨b.run (max 0 (min s 1)), run_mem s⟩).2
   have clamp : ∀ s ∈ unitInterval, max 0 (min s 1) = s := fun s hs => by
     rw [min_eq_left hs.2, max_eq_right hs.1]
-  have g0 : ∀ s ∈ unitInterval, s ≠ u → g s ≠ 0 := fun s hs hne e => by
+  have g0 : ∀ s ∈ unitInterval, s ∉ Icc u1 u2 → g s ≠ 0 := fun s hs hne e => by
     have h := gd s
     rw [e, unDisc_zero, clamp s hs] at h
-    exact hne (once s hs h.symm)
-  have gu : g u = 0 := by
+    exact hne ((stay s hs).1 h.symm)
+  have gu : ∀ u ∈ Icc u1 u2, g u = 0 := fun u hu => by
+    have hu' : u ∈ unitInterval := ⟨u10.le.trans hu.1, hu.2.trans u21.le⟩
     apply unDisc_injective hzi
-    rw [gd, unDisc_zero, clamp u hu, hbu]
-  have key : ∀ (J : Set ℝ), Convex ℝ J → J.Nonempty → J ⊆ unitInterval → u ∉ J →
+    rw [gd, unDisc_zero, clamp u hu', (stay u hu').2 hu]
+  have key : ∀ (J : Set ℝ), Convex ℝ J → J.Nonempty → J ⊆ unitInterval → Disjoint J (Icc u1 u2) →
       ∃ β, Lift b z J β ∧ ∀ s ∈ J, (β s).re = Real.log ‖g s‖ := by
-    intro J hJ hne hsub huJ
+    intro J hJ hne hsub hdis
     have : ContractibleSpace J := hJ.contractibleSpace hne
     have : LocallyPathConnectedSpace J := hJ.locallyPathConnectedSpace
-    have nz : ∀ a : J, g a ≠ 0 := fun a => g0 a (hsub a.2) fun e => huJ (e ▸ a.2)
+    have nz : ∀ a : J, g a ≠ 0 := fun a => g0 a (hsub a.2) (disjoint_left.1 hdis a.2)
     obtain ⟨p, hp⟩ := hne
     obtain ⟨F, ⟨-, hF⟩, -⟩ := Complex.isCoveringMap_exp.existsUnique_continuousMap_lifts
       ⟨fun a : J => (⟨g a, nz a⟩ : {w : ℂ // w ≠ 0}), (gc.comp continuous_subtype_val).subtype_mk _⟩ ⟨p, hp⟩
@@ -617,24 +610,26 @@ theorem exists_lift {b : Curve} {z : ℂ} {u : ℝ} (hb : b.trace = closure half
     · rw [bre s hs]
       exact Real.log_nonpos (norm_nonneg _) (gle s)
     · rw [be s hs, gd, clamp s (hsub hs)]
-  obtain ⟨β, hβ, rβ⟩ := key (Ico 0 u) (convex_Ico 0 u) ⟨0, le_rfl, u0⟩
-    (fun s hs => ⟨hs.1, hs.2.le.trans u1.le⟩) (fun h => lt_irrefl _ h.2)
-  obtain ⟨β', hβ', rβ'⟩ := key (Ioc u 1) (convex_Ioc u 1) ⟨1, u1, le_rfl⟩
-    (fun s hs => ⟨u0.le.trans hs.1.le, hs.2⟩) (fun h => lt_irrefl _ h.1)
-  have lim : ∀ T : Set ℝ, (∀ᶠ s in 𝓝[T] u, s ∈ unitInterval ∧ s ≠ u) →
+  obtain ⟨β, hβ, rβ⟩ := key (Ico 0 u1) (convex_Ico 0 u1) ⟨0, le_rfl, u10⟩
+    (fun s hs => ⟨hs.1, hs.2.le.trans u11⟩) (disjoint_left.2 fun _ h h' => (h.2.trans_le h'.1).false)
+  obtain ⟨β', hβ', rβ'⟩ := key (Ioc u2 1) (convex_Ioc u2 1) ⟨1, u21, le_rfl⟩
+    (fun s hs => ⟨u20.trans hs.1.le, hs.2⟩) (disjoint_left.2 fun _ h h' => (h'.2.trans_lt h.1).false)
+  have lim : ∀ (u : ℝ), u ∈ Icc u1 u2 → ∀ T : Set ℝ, (∀ᶠ s in 𝓝[T] u, s ∈ unitInterval ∧ s ∉ Icc u1 u2) →
       Tendsto (fun s => Real.log ‖g s‖) (𝓝[T] u) atBot := by
-    intro T hT
+    intro u hu T hT
     refine Real.tendsto_log_nhdsGT_zero.comp (tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩)
     · have := (gc.norm.tendsto u).mono_left (nhdsWithin_le_nhds (s := T))
-      simpa [gu] using this
+      simpa [gu u hu] using this
     · filter_upwards [hT] with s hs
       exact norm_pos_iff.2 (g0 s hs.1 hs.2)
   refine ⟨β, β', hβ, hβ', ?_, ?_⟩
-  · have h1 : ∀ᶠ s in 𝓝[<] u, s ∈ Ico 0 u := Ico_mem_nhdsLT u0
-    refine (lim (Iio u) (h1.mono fun s hs => ⟨⟨hs.1, hs.2.le.trans u1.le⟩, hs.2.ne⟩)).congr' ?_
+  · have h1 : ∀ᶠ s in 𝓝[<] u1, s ∈ Ico 0 u1 := Ico_mem_nhdsLT u10
+    refine (lim u1 (left_mem_Icc.2 u12) (Iio u1) (h1.mono fun s hs =>
+      ⟨⟨hs.1, hs.2.le.trans u11⟩, fun h => (hs.2.trans_le h.1).false⟩)).congr' ?_
     exact h1.mono fun s hs => (rβ s hs).symm
-  · have h1 : ∀ᶠ s in 𝓝[>] u, s ∈ Ioc u 1 := Ioc_mem_nhdsGT u1
-    refine (lim (Ioi u) (h1.mono fun s hs => ⟨⟨u0.le.trans hs.1.le, hs.2⟩, hs.1.ne'⟩)).congr' ?_
+  · have h1 : ∀ᶠ s in 𝓝[>] u2, s ∈ Ioc u2 1 := Ioc_mem_nhdsGT u21
+    refine (lim u2 (right_mem_Icc.2 u12) (Ioi u2) (h1.mono fun s hs =>
+      ⟨⟨u20.trans hs.1.le, hs.2⟩, fun h => (h.2.trans_lt hs.1).false⟩)).congr' ?_
     exact h1.mono fun s hs => (rβ' s hs).symm
 
 /-! ## The lifted curve in the logarithmic chart -/
