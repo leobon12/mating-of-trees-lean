@@ -5,6 +5,7 @@ and two decorations of one block differ by a dilation (helpers a, b, c).
 -/
 import MoT.Pf.S19_N19_Uc
 import MoT.SfcOpen
+import MoT.Pf.S17_N17_3
 
 set_option autoImplicit false
 noncomputable section
@@ -373,7 +374,7 @@ theorem isHalf_unique (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableS
     ∀ᵐ x ∂P, ∀ r r', IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) t e r →
       IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) t e r' → beads γ r = beads γ r' := by
   have hballs := ae_of_ae_map hC.curve.1 (hC.curve.2.symm ▸ curveLaw_balls γ hγ)
-  filter_upwards [quantum_clock γ hγ P h ξ hC, hballs] with x hx hbx r r' hr hr'
+  filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC, hballs] with x hx hbx r r' hr hr'
   obtain ⟨-, hp, hs, -, -, τ, -, -, hξ⟩ := hx
   refine beads_eq hp hs (fun a b hab => ?_) hr hr'
   obtain ⟨z, ρ, hρ, hsub⟩ := hbx.1 (τ.symm a) (τ.symm b) (τ.symm.strictMono hab)

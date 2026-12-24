@@ -1,4 +1,6 @@
 import MoT.Pf.S17_N7a
+import MoT.Pf.S17_N17_3
+import MoT.Pf.S17_main
 
 /-!
 # 17.N17.7: joint measurability in the sample and the time, and the statement for one time
@@ -422,7 +424,7 @@ variable {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure Ω} {h : Ω �
 theorem ae_good (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) : ∀ᵐ x ∂P, Good γ (h x) (ξ x) := by
   have h1 : ∀ᵐ x ∂P, (ξ x).atArea ∧ (ξ x).centered :=
     ae_of_ae_map hC.curve.1 (by rw [hC.curve.2]; exact curveLaw_good hγ)
-  filter_upwards [h1, quantum_clock γ hγ P h ξ hC] with x hx hq
+  filter_upwards [h1, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x hx hq
   obtain ⟨-, -, -, -, -, τ, hτ, -, -⟩ := hq
   exact ⟨hx.1.1, τ, hτ⟩
 
@@ -486,7 +488,7 @@ theorem n17_7_time {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo
     exact (Iff.of_eq hy).symm
   obtain ⟨N, hNsub, mN, hN0⟩ := exists_measurable_superset_of_null (ae_iff.1 hae)
   have law : ∀ t, AEMeasurable (Y t) P ∧ P.map (Y t) = ν := fun t => by
-    have h17 := thm17_1 γ hγ P h ξ hC t
+    have h17 := MoT.Pf.S17_main.thm17_1 γ hγ P h ξ hC t
     exact ⟨h17.2.1, h17.2.2.symm⟩
   have hYN : ∀ t, ∀ᵐ x ∂P, Y t x ∉ N := fun t => by
     have : ∀ᵐ y ∂(P.map (Y t)), y ∉ N := by

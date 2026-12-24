@@ -2,14 +2,18 @@ import MoT.Pf.S18_N7a
 import MoT.Pf.S18_N7o
 import MoT.Pf.S18_N7w
 import IGBlueprint.Lib.N33_1FinDetFair
+import MoT.Pf.S18_N4
+import MoT.Pf.S18_N7t
+import MoT.Pf.S18_N6
+import MoT.Pf.S17_N17_3
 
 /-!
 # 18.N18.7: Lemma 18.1, the conclusions on the walks, from its parts
 
 `goodWalks` is the first conjunct of `MoT.Sfc.lemma18_1`.
 
-It is a REDUCTION. The open inputs are in `MoT.Pf.S18_N7o` (18.N18.4, 18.N18.5, 18.N18.6 as typed, and `n18_7t`, contacts
-between deterministic and typical times), and `MoT.Sfc.quantum_clock` (17.N17.3) is used for the continuity of the curve.
+The inputs are 18.N18.4, 18.N18.5, 18.N18.6 and `n18_7t` (contacts between deterministic and typical times); the quantum clock
+(17.N17.3) is used for the continuity of the curve.
 
 The parts give the conclusions at the marks, at the deterministic times and at almost every further tuple, except the two
 contact clauses at the deterministic times against each other and against the marks and the tuple. These are obtained here:
@@ -64,9 +68,9 @@ variable {γ : ℝ} {h : PlaneField} {c : Contour}
 
 /-- A point of a walk at a time of `(0, 1)` is finite and lies on the common boundary. -/
 theorem walk_point {u : ℝ} {i : Side} (hW : WalkLength γ h c u i)
-    (hf : cut c u = (walk (γ ^ 2) c u .left).finiteTrace ∪ (walk (γ ^ 2) c u .right).finiteTrace)
+    (hf : MoT.Sfc.cut c u = (walk (γ ^ 2) c u .left).finiteTrace ∪ (walk (γ ^ 2) c u .right).finiteTrace)
     {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) :
-    ∃ p : ℂ, (walk (γ ^ 2) c u i).run a = pt p ∧ p ∈ cut c u := by
+    ∃ p : ℂ, (walk (γ ^ 2) c u i).run a = pt p ∧ p ∈ MoT.Sfc.cut c u := by
   have hne : (walk (γ ^ 2) c u i).run a ≠ pole := by
     intro e
     have h1 : a ∈ (walk (γ ^ 2) c u i).times pole := ⟨Ioo_subset_Icc_self ha, e⟩
@@ -83,8 +87,8 @@ theorem walk_point {u : ℝ} {i : Side} (hW : WalkLength γ h c u i)
 /-- The walks of two times lie in the interval image up to their merger. -/
 theorem walk_sub (hc : Continuous c.η) {s t : ℝ} (hst : s < t) (i : Side)
     (hWs : ∀ i, WalkLength γ h c s i) (hWt : ∀ i, WalkLength γ h c t i)
-    (hfs : cut c s = (walk (γ ^ 2) c s .left).finiteTrace ∪ (walk (γ ^ 2) c s .right).finiteTrace)
-    (hft : cut c t = (walk (γ ^ 2) c t .left).finiteTrace ∪ (walk (γ ^ 2) c t .right).finiteTrace)
+    (hfs : MoT.Sfc.cut c s = (walk (γ ^ 2) c s .left).finiteTrace ∪ (walk (γ ^ 2) c s .right).finiteTrace)
+    (hft : MoT.Sfc.cut c t = (walk (γ ^ 2) c t .left).finiteTrace ∪ (walk (γ ^ 2) c t .right).finiteTrace)
     (hm : IsLeast ((walk (γ ^ 2) c s i).tailPairs (walk (γ ^ 2) c t i))
       ((walk (γ ^ 2) c s i).merger (walk (γ ^ 2) c t i)))
     (hm' : IsLeast ((walk (γ ^ 2) c t i).tailPairs (walk (γ ^ 2) c s i))
@@ -98,8 +102,8 @@ theorem walk_sub (hc : Continuous c.η) {s t : ℝ} (hst : s < t) (i : Side)
   have hsw : B.merger A = (A.merger B).swap := merger_swap hm hm'
   have hK : IsClosed (pt '' c.interval s t : Set Sph) :=
     ((isCompact_Icc.image hc).image OnePoint.continuous_coe).isClosed
-  have split : ∀ u : ℝ, cut c u = (walk (γ ^ 2) c u .left).finiteTrace ∪ (walk (γ ^ 2) c u .right).finiteTrace →
-      ∀ p ∈ cut c u, pt p ∈ (walk (γ ^ 2) c u i).trace ∨ pt p ∈ (walk (γ ^ 2) c u i.opp).trace := by
+  have split : ∀ u : ℝ, MoT.Sfc.cut c u = (walk (γ ^ 2) c u .left).finiteTrace ∪ (walk (γ ^ 2) c u .right).finiteTrace →
+      ∀ p ∈ MoT.Sfc.cut c u, pt p ∈ (walk (γ ^ 2) c u i).trace ∨ pt p ∈ (walk (γ ^ 2) c u i.opp).trace := by
     intro u hu p hp
     rw [hu] at hp
     cases i
@@ -113,7 +117,7 @@ theorem walk_sub (hc : Continuous c.η) {s t : ℝ} (hst : s < t) (i : Side)
     have ha1 : a ∈ Ioo (0 : ℝ) 1 := ⟨ha.1, ha.2.trans hm.1.1.2⟩
     obtain ⟨p, hp, hcut⟩ := walk_point (hWs i) hfs ha1
     have hp' : A.run a = pt p := hp
-    have hnt : p ∉ cut c t := by
+    have hnt : p ∉ MoT.Sfc.cut c t := by
       intro h1
       rcases split t hft p h1 with h2 | h2
       · exact haZ (Or.inl ⟨ha, hp' ▸ h2⟩)
@@ -132,7 +136,7 @@ theorem walk_sub (hc : Continuous c.η) {s t : ℝ} (hst : s < t) (i : Side)
     have hb' : b ∈ Ioo 0 (B.merger A).1 := by rw [hsw]; exact hb
     obtain ⟨p, hp, hcut⟩ := walk_point (hWt i) hft hb1
     have hp' : B.run b = pt p := hp
-    have hns : p ∉ cut c s := by
+    have hns : p ∉ MoT.Sfc.cut c s := by
       intro h1
       rcases split s hfs p h1 with h2 | h2
       · exact hbZ (Or.inl ⟨hb', hp' ▸ h2⟩)
@@ -375,9 +379,9 @@ theorem goodWalks {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 
     ∀ᵐ x ∂P, ∀ᵐ s : Fin n → ℝ, GoodWalks γ (h x) (η x) (markTimes (η x) z ∪ range T ∪ range s) := by
   intro η
   have hT : ∀ᵐ x ∂P, ∀ k, ∀ᵐ a : ℝ, PairNull γ (h x) (η x) (T k) a ∧ PairNull γ (h x) (η x) a (T k) :=
-    ae_all_iff.2 fun k => n18_7t γ hγ P h ξ hC (T k)
-  filter_upwards [n18_4 γ hγ P h ξ hC z T, n18_5 γ hγ P h ξ hC z (n + 1), n18_6 γ hγ P h ξ hC z T n,
-    n18_6 γ hγ P h ξ hC z T (n + 1), hT, quantum_clock γ hγ P h ξ hC] with x h4 h5 h6 h6' hTx hq
+    ae_all_iff.2 fun k => MoT.Pf.S18_N7t.n18_7t γ hγ P h ξ hC (T k)
+  filter_upwards [MoT.Pf.S18_N4.n18_4 γ hγ P h ξ hC z T, n18_5 γ hγ P h ξ hC z (n + 1), MoT.Pf.S18_N6.n18_6 γ hγ P h ξ hC z T n,
+    MoT.Pf.S18_N6.n18_6 γ hγ P h ξ hC z T (n + 1), hT, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x h4 h5 h6 h6' hTx hq
   have hc : Continuous (η x).η := hq.2.1.1
   have hlen : ∀ᵐ s : Fin n → ℝ, ∀ k, ∀ i, WalkLength γ (h x) (η x) (s k) i :=
     ae_all_iff.2 fun k => (Measure.quasiMeasurePreserving_eval (fun _ : Fin n => (volume : Measure ℝ)) k).ae h4.2
