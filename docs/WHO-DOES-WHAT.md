@@ -19,7 +19,7 @@ Last change: 2026-12-24, by group L.
 
 | What | State |
 |---|---|
-| Map of the proof: every numbered statement, what it needs, the length of its proof, what the *Imaginary Geometry* library gives; from it a proposal for an even division | in work since 24 December |
+| Map of the proof: every numbered statement, what it needs, the length of its proof; from it a proposal for an even division | in work since 24 December. What the *Imaginary Geometry* library gives to the text is **not** part of it: group A has done that (issue 1) |
 | Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | in work since 24 December, twelve readers |
 | Which classical theorems, and which parts of the quantum zipper library, are there, need a bridge or are missing | in work since 24 December |
 | First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December |
