@@ -156,3 +156,15 @@ only the tightness of the curves in 26.1. The reader replaces them by a determin
 second person and is proved in Lean; 24.7 to 24.10 are left out. With this replacement the estimate at the end of the excursion
 in Section 26 is needed and must stay, against the proposal in the reading of Sections 25 and 26; a proof of about 250
 lines is given (piece N17).
+
+## Four places added to the text (24 December)
+
+A later reading of the whole text found four places which say less than they use. Nothing is wrong there, and the
+Lean proof is complete at all four. The sentences are now in `paper/proof.tex`; no line number has moved.
+
+| Place (line) | What the text did not say | Added |
+|---|---|---|
+| `R^{v,d}` for d >= 0 (1589) | at d = 0 the conditioning is on a null event | the process is the Markov process with the transition density given below; at d = 0 it is the limit of the motion conditioned to stay positive up to time t |
+| Excursion law (1880) | the disintegration over the maximum is identified for almost every m only | "given H = m" means this version, for every m; the integral over m >= r gives the formula for every r |
+| Labels of the beads (1977) | why all labels are recovered simultaneously | labels are distinct; the strong law along geometric sequences of cutoffs with ratio close to one, monotonicity and continuity of the limit give uniform convergence on compact intervals |
+| Records (2236) | which carrier the Borel version lives on | the record is a formula in Borel normal forms of the beads which are unchanged by dilations, so it is a Borel function of the chain itself |

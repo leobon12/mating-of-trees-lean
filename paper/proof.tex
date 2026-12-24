@@ -1586,8 +1586,8 @@ that are needed at an insertion follow below by radial estimates.
 
 Write $P^d$ for Brownian motion of variance rate $v>0$ and
 drift $d$, and, for $d\ge0$, $R^{v,d}$ for this motion conditioned
-to stay positive, with entrance at zero. We give the relevant
-construction and the last-passage facts, including the critical
+to stay positive, with entrance at zero. For every $d\ge0$ this means the Markov process with transition density $p^d_t(x,y)\,s(y)/s(x)$ given below; equivalently, the norm of a three-dimensional Brownian motion of coordinate variance $v$ with a drift vector of length $d$. For $d>0$ it is the conditioned motion in the usual sense; for $d=0$ it is the limit, as $t\to\infty$, of the motion conditioned to stay positive up to time $t$.
+We give the relevant construction and the last-passage facts, including the critical
 case. They will also give the lifetime-marked driving reversals.
 
 For $x,y>0$ let $p_t^d(x,y)$ be the density killed at zero,
@@ -1877,7 +1877,7 @@ with the entire preceding half retained. Its law is fixed
 as $\eps$ varies, so compact path convergence suffices. The
 limit has a unique maximum, and all clocks are measurable
 functions of the paths. This proves the stated version for
-the maximum disintegration.
+the maximum disintegration. From now on ``given $H=m$'' means this version, for every $m$; it is continuous in $m$ in law. Since \eqref{eq:excursion} given $H\ge r$ is the integral of the disintegration over $m\ge r$, the almost-everywhere identification gives it for every $r$.
 
 When $0<\delta_-<2$ this really is the intensity of excursions
 of the recurrent process from zero, up to local time normalization.
@@ -1974,8 +1974,8 @@ including limits which are not endpoints. We call them pinches.
 There is no spacing left to specify. For example, the label of
 every bead itself is recovered simultaneously by counting earlier
 beads with $D>\eps$ and dividing by $K_D\eps^{-c/\lambda_D}$,
-then taking $\eps\downarrow0$. This follows locally uniformly
-in the label as in \eqref{eq:gapclock}. The transformation
+then taking $\eps\downarrow0$. Almost surely no two beads have the same label, since the intensity $ds$ has no atom. The strong law for the Poisson counts along geometric sequences of cutoffs with ratio close to one, monotonicity in the cutoff and in the label, and continuity of the limit $s$ give the convergence as $\varepsilon\downarrow0$ uniformly for $s$ in compact intervals; so it may be evaluated at the label of every bead.
+The transformation
 \begin{equation}\label{eq:poisaction}
         (s,m)\longmapsto(e^{cb}s,S_b m)
 \end{equation}
@@ -2233,7 +2233,7 @@ bounded label intervals at each lower bound on area, length or
 radial maximum. These lists at a sequence of cutoffs determine
 one another by the count formula and by exhaustion. The chain
 law includes the pointwise identification of the two copies of
-each pinch as in \S\ref{s:beads}.
+each pinch as in \S\ref{s:beads}. Each bead has a Borel normal form which is unchanged by dilations: take the embedding in which half of its area lies in the unit disk (area one for the single infinite bead of the thick case), and define it on all data by averaging over dilations. The record is a formula in these normal forms and the prefix sums which does not depend on the enumeration of the beads; hence it is a Borel function of the chain itself.
 
 All records can thus be kept in countable products of standard
 Borel spaces. When a rule is specified on a full-measure set by
