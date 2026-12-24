@@ -15,7 +15,7 @@ noncomputable section
 
 open MeasureTheory ProbabilityTheory Set Filter Topology InteractingSLE MoT.Lev MoT.Sec2 MoT.Sec2C8b
 open scoped NNReal ENNReal Real
-open MoT.Pf.S02_B7 (CadPath toD gapMarkC)
+open MoT.Lev (CadPath toD gapMarkC)
 
 namespace MoT.Pf.S02_C8b3
 

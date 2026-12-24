@@ -17,6 +17,8 @@ its imports. When both groups agree to a statement, it moves out of this folder.
 | `MoT/Anc_11*`, `Anc_12*`, `Anc_13*` (words `Anc11Def`, `Anc11Slit`, `Anc12Def`, `Anc12Weld`, `Anc13Def`) | exact statements of 11.1 to 11.4, 11.6, 12.1, 12.2, 13.1 to 13.4; border statements 11.1, 11.6, 12.1. In place of 13.2: the fan in one half-plane wedge | |
 | `MoT/AncAdd.lean` | two additions to 13.3 and to the kernel of Section 16, asked for by group A | |
 | `MoT/Sec22G8*.lean`, `Sec02C9.lean` (words `S02C9Def`), `Sec02C8b.lean` | exact statements of 22.G8 and 2.C9 (both proved), and what 2.C9 uses of 2.C8b | |
+| `MoT/SkB.lean`, `SkBa`, `SkBb`, `SkBc` (words `SkBDef`) | first exact forms of the pieces of Sections 17 to 21 and 23 which our proofs use; rows of group A, whose own forms may replace them. All bodies open | |
+| `MoT/Sk24.lean`, `Sk24b`, `Sk24t`, `Sk24ta` (words `Sk24Def`, `Sk24tDef`, `Sk04bDef`, `S33P1M`), `Sk25.lean`, `Sk25a` (words `Sk25Def`), words `Sk22Def` | exact statements of the pieces of Sections 24 and 25, among them those of group A (24.N3, N4, N8, N14; 25.Fl2). The proofs of ours are not here yet | |
 | `MoT/Anc_15*`, `Anc_16*` (words `Anc15Def`, `Anc16Def`, `AncLen`) | exact statements of 15.1 (first half), 15.4, 16.1, 16.2 and of the passages which other sections use. `AncItems.lean` proves items 1.2, 1.4, 1.5 from them | |
 
 ## The words for the surfaces: how the text was read
