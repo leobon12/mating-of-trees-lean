@@ -23,6 +23,8 @@ open MeasureTheory Set Filter Topology IGBlueprint MoT MoT.Sfc IGBlueprint.Lib.N
 
 namespace MoT.Pf.S19_N19_8fill
 
+open MoT.Pf.S19_N19_8f
+
 /-! ### The words of the statement -/
 
 /-- `b` is the filling of the component `V` in the chart `f`, read from the curve `A`: a curve in the closed half-plane from
