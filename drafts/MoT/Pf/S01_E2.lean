@@ -216,6 +216,41 @@ lemma radial_ac {W : Fin 3 → ℝ≥0 → Ω → ℝ} (hW : ∀ i, IsPreBrownia
   rw [L, R] at key
   exact key
 
+/-- An excursion and the norm of the bridge have the same law at countably many times. -/
+lemma map_path_eq {T : ℝ} {X : ℝ → Ω → ℝ} {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
+    [IsProbabilityMeasure P'] {B : Fin 3 → ℝ≥0 → Ω' → ℝ}
+    (hlaw : ∀ I : Finset (Icc (0 : ℝ) T), IdentDistrib (fun ω (t : I) => X t.1.1 ω)
+      (fun ω (t : I) => MoT.Top.bridgeNorm T B t.1.1 ω) P P')
+    {J : Type*} [Countable J] (u : J → Icc (0 : ℝ) T) :
+    AEMeasurable (fun ω j => X (u j).1 ω) P ∧
+      AEMeasurable (fun ω j => MoT.Top.bridgeNorm T B (u j).1 ω) P' ∧
+      P.map (fun ω j => X (u j).1 ω) = P'.map (fun ω j => MoT.Top.bridgeNorm T B (u j).1 ω) := by
+  classical
+  set XJ : Ω → J → ℝ := fun ω j => X (u j).1 ω with hXJ
+  set YJ : Ω' → J → ℝ := fun ω j => MoT.Top.bridgeNorm T B (u j).1 ω with hYJ
+  have mXJ : AEMeasurable XJ P := .of_eval fun j =>
+    (measurable_pi_apply (⟨u j, Finset.mem_singleton_self _⟩ : ({u j} : Finset _))).comp_aemeasurable
+      (hlaw {u j}).aemeasurable_fst
+  have mYJ : AEMeasurable YJ P' := .of_eval fun j =>
+    (measurable_pi_apply (⟨u j, Finset.mem_singleton_self _⟩ : ({u j} : Finset _))).comp_aemeasurable
+      (hlaw {u j}).aemeasurable_snd
+  have : IsProbabilityMeasure P := by
+    constructor
+    have h := congrArg (fun μ => μ univ) (hlaw ∅).map_eq
+    rw [Measure.map_apply_of_aemeasurable (hlaw ∅).aemeasurable_fst .univ,
+      Measure.map_apply_of_aemeasurable (hlaw ∅).aemeasurable_snd .univ, preimage_univ, preimage_univ] at h
+    exact h.trans measure_univ
+  refine ⟨mXJ, mYJ, IsProjectiveLimit.unique (P := fun I : Finset J => (P.map XJ).map I.restrict)
+    (fun I => rfl) fun I => ?_⟩
+  set g : (↥(I.image u) → ℝ) → (I → ℝ) :=
+    fun r i => r ⟨u i.1, Finset.mem_image_of_mem u i.2⟩ with hg
+  have mg : Measurable g := measurable_pi_iff.2 fun i => measurable_pi_apply _
+  have h := ((hlaw (I.image u)).comp mg).map_eq
+  dsimp only
+  rw [AEMeasurable.map_map_of_aemeasurable (Finset.measurable_restrict I).aemeasurable mXJ,
+    AEMeasurable.map_map_of_aemeasurable (Finset.measurable_restrict I).aemeasurable mYJ]
+  exact h.symm
+
 /-- **E2.** On `[a,b] ⊂ (0,T)` the path of an excursion is absolutely continuous with respect to a
 Brownian motion with a random starting point. -/
 theorem excursion_ac {T : ℝ} {X : ℝ → Ω → ℝ} {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb : b < T)
@@ -237,31 +272,8 @@ theorem excursion_ac {T : ℝ} {X : ℝ → Ω → ℝ} {a b : ℝ} (ha : 0 < a)
   set u : J → Icc (0 : ℝ) T := fun j => ⟨j.1.1, (hpos j).le, j.1.2.2.trans hb.le⟩ with hu
   set XJ : Ω → J → ℝ := fun ω j => X j.1.1 ω with hXJ
   set YJ : Ω' → J → ℝ := fun ω j => MoT.Top.bridgeNorm T B j.1.1 ω with hYJ
-  have mXJ : AEMeasurable XJ P := .of_eval fun j =>
-    (measurable_pi_apply (⟨u j, Finset.mem_singleton_self _⟩ : ({u j} : Finset _))).comp_aemeasurable
-      (hlaw {u j}).aemeasurable_fst
-  have mYJ : AEMeasurable YJ P' := .of_eval fun j =>
-    (measurable_pi_apply (⟨u j, Finset.mem_singleton_self _⟩ : ({u j} : Finset _))).comp_aemeasurable
-      (hlaw {u j}).aemeasurable_snd
-  have : IsProbabilityMeasure P := by
-    constructor
-    have h := congrArg (fun μ => μ univ) (hlaw ∅).map_eq
-    rw [Measure.map_apply_of_aemeasurable (hlaw ∅).aemeasurable_fst .univ,
-      Measure.map_apply_of_aemeasurable (hlaw ∅).aemeasurable_snd .univ, preimage_univ, preimage_univ] at h
-    exact h.trans measure_univ
-  -- the two paths on `J` have the same law
-  have hlawJ : P.map XJ = P'.map YJ := by
-    classical
-    refine IsProjectiveLimit.unique (P := fun I : Finset J => (P.map XJ).map I.restrict)
-      (fun I => rfl) fun I => ?_
-    set g : (↥(I.image u) → ℝ) → (I → ℝ) :=
-      fun r i => r ⟨u i.1, Finset.mem_image_of_mem u i.2⟩ with hg
-    have mg : Measurable g := measurable_pi_iff.2 fun i => measurable_pi_apply _
-    have h := ((hlaw (I.image u)).comp mg).map_eq
-    dsimp only
-    rw [AEMeasurable.map_map_of_aemeasurable (Finset.measurable_restrict I).aemeasurable mXJ,
-      AEMeasurable.map_map_of_aemeasurable (Finset.measurable_restrict I).aemeasurable mYJ]
-    exact h.symm
+  obtain ⟨mXJ, mYJ, hlawJ⟩ : AEMeasurable XJ P ∧ AEMeasurable YJ P' ∧ P.map XJ = P'.map YJ :=
+    map_path_eq hlaw u
   suffices h : P'.map YJ E' = 0 by
     rw [← hlawJ, Measure.map_apply_of_aemeasurable mXJ mE', measure_eq_zero_iff_ae_notMem] at h
     exact h
