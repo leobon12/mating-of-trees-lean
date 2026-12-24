@@ -24,6 +24,8 @@ set_option autoImplicit false
 
 open MeasureTheory ProbabilityTheory Set IGBlueprint MoT MoT.Sec23 MoT.Sfc
 
+namespace MoT.Sec23I1
+
 theorem i23_1_read {Ω ι : Type} [MeasurableSpace Ω] [Countable ι] (q : ι → ℝ) (γ : ℝ)
     (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
     (hC : Coupled γ P h ξ) (a b c : ℝ) (e : Side) (hab : a < b) (he : e.select (b ≤ c) (c ≤ a)) :
@@ -51,3 +53,5 @@ theorem i23_1 {Ω ι : Type} [MeasurableSpace Ω] [Countable ι] (q : ι → ℝ
     (hB : ∀ m, c ≤ (B m).1 ∧ (B m).1 < (B m).2) :
     IndepFun (fun x m => xRec q (A m).1 (A m).2 (η x) (Z x))
       (fun x m => xRec q (B m).1 (B m).2 (η x) (Z x)) P := sorry
+
+end MoT.Sec23I1

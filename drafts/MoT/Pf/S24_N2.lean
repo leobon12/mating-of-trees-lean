@@ -155,7 +155,7 @@ lemma exists_core (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) (hZ : IsPlanarBM σ �
   obtain ⟨hreg, hindex⟩ := MoT.Pf.S24_N1.simMin_regen hσ hρ hZ h𝓕
   have hidx := hindex β ℓ hβ hℓ
   have hβ1 : β < 1 := by rw [hidx]; linarith [(expo_bounds hρ).1]
-  obtain ⟨m, hm, hm0, htail, -, -, hpois⟩ := lemma_2_2_cadlagPath hreg hβ.1 hβ1 hℓ
+  obtain ⟨m, hm, hm0, htail, -, -, hpois⟩ := MoT.Pf.S02_B7.lemma_2_2_cadlagPath hreg hβ.1 hβ1 hℓ
   -- the filtration and the version
   have hnull : ∀ {t : ℝ≥0} {f g : Ω → ℝ × ℝ}, f =ᵐ[P] g → Measurable g → Measurable[𝓕 t] f → Measurable[𝓕 t] g := by
     intro t f g hfg hg hf s hs
