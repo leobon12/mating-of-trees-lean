@@ -1,5 +1,6 @@
 import MoT.POIAI
 import MoT.Pf.S27_F1e
+import MoT.Sec27
 
 /-!
 # 27.F1: the marked jumps of the stable process, and its large jumps as stopping times
@@ -17,27 +18,10 @@ open scoped NNReal ENNReal Real Classical
 namespace MoT.Pf.S27_F1
 
 open MoT.Lev
+open MoT.Sec27 (levyUp HasMarks bigJump)
 
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {p : ℝ} {X : ℝ≥0 → Ω → ℝ}
 variable {𝓓 : Type*} [MeasurableSpace 𝓓] [StandardBorelSpace 𝓓] {K : Kernel ℝ 𝓓} [IsMarkovKernel K] {D : ℝ≥0 → Ω → 𝓓}
-
-/-! ## Words of the statements -/
-
-/-- The jump measure `c_p z^{-1-p} dz` on `z > 0`. -/
-def levyUp (p : ℝ) : Measure ℝ := (volume.restrict (Ioi (0 : ℝ))).withDensity fun z => ENNReal.ofReal (cStable p * z ^ (-1 - p))
-
-instance (p : ℝ) : SFinite (levyUp p) := by unfold levyUp; infer_instance
-
-/-- The marks `D r` at the jump times of `X` are, given the path, independent with the laws `K (ΔX_r)`. -/
-def HasMarks (K : Kernel ℝ 𝓓) (X : ℝ≥0 → Ω → ℝ) (D : ℝ≥0 → Ω → 𝓓) (P : Measure Ω) : Prop :=
-  Measurable (fun q : ℝ≥0 × Ω => D q.1 q.2) ∧
-    CondIndepMarks P (MeasurableSpace.comap (path X) MeasurableSpace.pi) (fun ω => jumps (path X ω)) D
-      (fun r ω => K (jump (path X ω) r))
-
-/-- The time of the `n`-th (from `0`) jump of size larger than `ε`. -/
-def bigJump (x : ℝ≥0 → ℝ) (ε : ℝ) : ℕ → ℝ≥0
-  | 0 => sInf {r | r ∈ jumps x ∧ ε < jump x r}
-  | n + 1 => sInf {r | bigJump x ε n < r ∧ r ∈ jumps x ∧ ε < jump x r}
 
 /-! ## Infinitely many large jumps -/
 
