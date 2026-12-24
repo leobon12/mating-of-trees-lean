@@ -1,7 +1,7 @@
 # Dividing the proof between the two groups
 
 > **Change of 24 December.** The last sentence of Remark 1.12 (the Euclidean analogue of Holden and Sun) is **left out of the
-> project** by decision of the user of group L. With it go **23.4, 23.5 and 23.6** and the text between them; nothing
+> project** (changed again later that day, see below). With it go **23.4, 23.5 and 23.6** and the text between them; nothing
 > else in the proof uses them. To keep the halves even, **Section 1 moves to Half 2**.
 >
 > | | Half 1: §§3–16, 28–35 | Half 2: §§1, 2, 17–27 without 23.4–23.6 |
@@ -26,6 +26,9 @@
 >
 > **For the next look at the balance:** the pieces O1 and O2 of the reading of Sections 27 and 28 (1,700 lines) belong to the proof, because the record
 > of a forested line is the definition and "determines" is stated for the surface.
+>
+> **Later on 24 December.** All 98 numbered statements are to be proved, also those which the proof here does not use: 23.4 to 23.6 and the last sentence of
+> Remark 1.12 are in work again, and 18.2, 24.7 to 24.10, 25.3, 25.4 were taken by group L. The state is in [`SCOPE.md`](SCOPE.md).
 
 # First proposal
 

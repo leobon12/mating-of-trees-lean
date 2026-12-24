@@ -125,7 +125,7 @@ none changes a statement that is used later. Two of them ask other sections for 
 | Section 22 | the decomposition into beads at all rational times at once |
 
 The half of 25.1 inside the half-plane (the reversed filling is the critical chord with independent fillings put in) was
-proved in Lean from nodes 48.5, 49.4, 51.3 and 68.3 as a test. 25.3 and the visits to a bank are used by nothing. 25.4 and the
+proved in Lean from nodes 48.5, 49.4, 51.3 and 68.3 as a test. 25.3 and the visits to a bank are used by nothing (25.3 and 25.4 are proved in Lean for their own sake, `MoT/Num/`). 25.4 and the
 estimate at the end of the excursion in Section 26 can be replaced by shorter arguments (report, part 2), **not yet read
 by a second person**; the text is the fallback.
 
@@ -153,7 +153,8 @@ their own sake; 30.1 is left out.
 24.1 to 24.6 and their running text are true as written; nine gaps, all repaired (report). In 24.7 to 24.10 the reader
 found no error, but did not compare every step with the edition: **these four are read, not certified.** They serve
 only the tightness of the curves in 26.1. The reader replaces them by a deterministic lemma (pieces L1 to L3), which was read by a
-second person and is proved in Lean; 24.7 to 24.10 are left out. With this replacement the estimate at the end of the excursion
+second person and is proved in Lean; 24.7 to 24.10 are left out of the main proof. 24.7 is proved in Lean for its own sake (`MoT/Num/N24_7.lean`), 24.8 to 24.10 are typed
+and open (`MoTNum/`). With this replacement the estimate at the end of the excursion
 in Section 26 is needed and must stay, against the proposal in the reading of Sections 25 and 26; a proof of about 250
 lines is given (piece N17).
 

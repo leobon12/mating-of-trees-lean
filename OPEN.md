@@ -3,10 +3,13 @@
 This list is written by a program. In this tree the word `sorry` stands only at the statements of this list, once at each. Everything
 else is proved from them.
 
-**0 open statements.** Of 157 numbered statements 157 are proved completely, 0 rest on open ones.
+**0 open statements.** Of 161 numbered statements 161 are proved completely, 0 rest on open ones.
 
 "Id" is the number of the piece in the table of the whole proof (`docs/map.tsv`), or the number in the text. "Above" is the number of the
 numbered statements which rest on the open one (a numbered statement which is open itself counts too).
+
+This list is about the tree `MoT/`. Three more statements of the text, 24.8, 24.9 and 24.10, are typed and open in the separate folder
+[`MoTNum/`](MoTNum/README.md); nothing in `MoT/` imports that folder.
 
 | Above | Id | Lean name | File | What it says |
 |---|---|---|---|---|
@@ -122,6 +125,7 @@ numbered statements which rest on the open one (a numbered statement which is op
 | `MoT.Anc.anc_16_2` | `MoT/Anc_16_2.lean` | proved |
 | `MoT.Sfc.thm17_1` | `MoT/SfcCone.lean` | proved |
 | `MoT.Sfc.lemma18_1` | `MoT/SfcCone.lean` | proved |
+| `MoT.Num.n18_2` | `MoT/Num/N18_2.lean` | proved |
 | `MoT.Sfc.prop19_1` | `MoT/SfcCone.lean` | proved |
 | `MoT.Sfc.lemma19_2` | `MoT/SfcCone.lean` | proved |
 | `MoT.Sfc.lemma19_2_bead` | `MoT/SfcCone.lean` | proved |
@@ -140,8 +144,11 @@ numbered statements which rest on the open one (a numbered statement which is op
 | `MoT.Sk24t.thm24_4` | `MoT/Sk24tJoin.lean` | proved |
 | `MoT.S33P1.prop24_5` | `MoT/S33P1N245.lean` | proved |
 | `MoT.Sk24t.thm24_6` | `MoT/Sk24tJoin.lean` | proved |
+| `MoT.Num.n24_7` | `MoT/Num/N24_7.lean` | proved |
 | `MoT.Sk25.thm25_1` | `MoT/Sk25Join.lean` | proved |
 | `MoT.Sk25.thm25_2` | `MoT/Sk25JoinB.lean` | proved |
+| `MoT.Num.n25_3` | `MoT/Num/N25_3.lean` | proved |
+| `MoT.Num.n25_4` | `MoT/Num/N25_4.lean` | proved |
 | `MoT.Sk26t.thm26_1` | `MoT/Sk26tJoin.lean` | proved |
 | `MoT.Sk26.thm26_2` | `MoT/Sk26Join.lean` | proved |
 | `MoT.Lev.lemma_27_1` | `MoT/LevTree.lean` | proved |

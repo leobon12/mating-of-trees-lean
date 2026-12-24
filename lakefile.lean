@@ -20,3 +20,7 @@ lean_lib MoT where
 @[default_target]
 lean_lib MoTWeld where
   globs := #[.submodules `MoTWeld]
+
+/-- The numbered statements which are typed and not yet proved. Not built by default: `lake build MoTNum`. -/
+lean_lib MoTNum where
+  globs := #[.submodules `MoTNum]
