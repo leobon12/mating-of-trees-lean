@@ -9,14 +9,13 @@ import MoT.Pf.S17_RerootAC
 /-!
 # 18.N18.4: what the proof uses
 
-Five statements. Four are proved, from the anchor statements of Sections 3, 4 and 16; `walks_at_marks` is **not proved**.
-Besides them, the proof of `n18_4` uses `MoT.Sfc.quantum_clock` and `MoT.Anc.anc_16_1` (through `anc_16_1_outward`).
+Four statements, proved from the anchor statements of Sections 3, 4 and 16. Besides them, the proof of `n18_4` uses `MoT.Sfc.quantum_clock` and
+`MoT.Anc.anc_16_1` (through `anc_16_1_outward`).
 
 * `slit_chart_length`, `slit_chart_edge`: the cut law 16.2 (1) read in the shore charts of the flow line which cuts the cone.
 * `rerooting`: Theorem 17.1 as an invariance of the pair (field, contour), with the dilation measurable in the time and the
   pair together.
 * `reroot_ac`: the contour re-rooted at a fixed quantum time and put back into area time has no new null sets.
-* `walks_at_marks`: the two clauses for the walks from the first visits of deterministic points.
 -/
 
 set_option autoImplicit false
@@ -67,12 +66,5 @@ theorem reroot_ac {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 
     (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (t : ℝ) (p : Contour → Prop) (hp : ∀ᵐ c ∂curveLaw γ, p c) :
     ∀ᵐ x ∂P, p (clocked volume (reroot (quantumCurve γ (h x) (ξ x)) t)) :=
   MoT.Pf.S17_RerootAC.reroot_ac γ hγ P h ξ hC t p hp
-
-/-- The walks from the first visits of deterministic points. -/
-theorem walks_at_marks {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
-    (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (z : ℕ → ℂ) :
-    let η := fun x => quantumCurve γ (h x) (ξ x)
-    ∀ᵐ x ∂P, ∀ n i, WalkLength γ (h x) (η x) ((η x).through (z n)) i ∧ WalkEdge γ (h x) (η x) ((η x).through (z n)) i := by
-  sorry
 
 end MoT.Pf.S18_N4

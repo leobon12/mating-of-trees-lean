@@ -4,6 +4,7 @@ import MoT.Pf.S18_N7m
 import MoT.Pf.S17_N17W
 import IGBlueprint.Lib.ExtWangWuLevelContact
 import IGBlueprint.Lib.CurveMeasBase
+import MoT.Pf.S18_N4
 
 /-!
 # 18.N18.7t: the walks at a deterministic time
@@ -15,8 +16,8 @@ is the old time `τ_a(t)`, the walks are the old walks at that time, and their l
 passes `{f > 0}` between `0` and `t`, then `τ_a(t)` moves with `a` at a speed bounded below, so for almost every `a` it is a
 typical time. Absolute continuity of the law of the field (17.N17.W) brings this back to `a = 0`.
 
-The statement is the typed one (18.N18.7t). Inputs which are not proved here: `n18_4`, `n18_5` (in `S18_N7o`) and
-`n18_4_prod` below, all typed; under 17.N17.W and the field also the resampling anchors (`MoT.Anc`, `exists_latC`) and
+The statement is the typed one (18.N18.7t). Inputs: `n18_4`, `n18_5` (`S18_N4`, `S18_N5`);
+under 17.N17.W and the field also the resampling anchors (`MoT.Anc`, `exists_latC`) and
 `ae_cone_area`.
 -/
 
@@ -29,12 +30,13 @@ open IGBlueprint MoT MoT.Sfc MoT.Pf.S18_N7
 
 namespace MoT.Pf.S18_N7t
 
-/-- **18.N18.4 on the product of the sample and the time**, open: the length part of the typed `n18_4_prod`. -/
+/-- **18.N18.4 on the product of the sample and the time**: the length part of `MoT.Pf.S18_N4.n18_4_prod`. -/
 theorem n18_4_prod {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
     (ξ : Ω → Contour) (hC : Coupled γ P h ξ) :
     let η := fun x => quantumCurve γ (h x) (ξ x)
     ∀ᵐ p ∂P.prod (volume : Measure ℝ), ∀ i, WalkLength γ (h p.1) (η p.1) p.2 i := by
-  sorry
+  intro η
+  filter_upwards [MoT.Pf.S18_N4.n18_4_prod γ hγ P h ξ hC] with p hp i using (hp i).1
 
 /-! ### The null condition is measurable -/
 
@@ -146,12 +148,12 @@ theorem good_meas {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 
   have := hC.prob
   set η := fun x => quantumCurve γ (h x) (ξ x) with hη
   have h4t : ∀ᵐ x ∂P, ∀ i, WalkLength γ (h x) (η x) t i := by
-    filter_upwards [n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => t)] with x hx i
+    filter_upwards [MoT.Pf.S18_N4.n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => t)] with x hx i
     exact hx.1 t (Or.inr ⟨0, rfl⟩) i
   have h4p := n18_4_prod γ hγ P h ξ hC
   have hL : MoT.Pf.S18_N7m.WalkCommonLength γ P h ξ := by
     refine ⟨fun s i => ?_, fun i => ?_⟩
-    · filter_upwards [n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => s)] with x hx
+    · filter_upwards [MoT.Pf.S18_N4.n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => s)] with x hx
       exact has_of (hx.1 s (Or.inr ⟨0, rfl⟩) i)
     · filter_upwards [h4p] with p hp
       exact has_of (hp i)
@@ -640,7 +642,7 @@ theorem pair_of_five {S : Set ℝ} {c : Contour}
 theorem ae_fine {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
     (ξ : Ω → Contour) (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, ∀ᵐ s : ℝ, ∀ᵐ s' : ℝ, Fine γ (h x) (quantumCurve γ (h x) (ξ x)) s s' := by
-  filter_upwards [n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0), n18_5 γ hγ P h ξ hC (fun _ => 0) 2] with x h4 h5
+  filter_upwards [MoT.Pf.S18_N4.n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0), n18_5 γ hγ P h ξ hC (fun _ => 0) 2] with x h4 h5
   refine Measure.ae_ae_of_ae_prod (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
     (p := fun p : ℝ × ℝ => Fine γ (h x) (quantumCurve γ (h x) (ξ x)) p.1 p.2) ?_
   have h5' : ∀ᵐ p : ℝ × ℝ, PairNull γ (h x) (quantumCurve γ (h x) (ξ x)) p.1 p.2 ∧
@@ -658,7 +660,7 @@ theorem ae_fine {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 
 theorem common {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
     (ξ : Ω → Contour) (hC : Coupled γ P h ξ) : MoT.Pf.S18_N7m.WalkCommonLength γ P h ξ := by
   refine ⟨fun s i => ?_, fun i => ?_⟩
-  · filter_upwards [n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => s)] with x hx
+  · filter_upwards [MoT.Pf.S18_N4.n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => s)] with x hx
     exact has_of (hx.1 s (Or.inr ⟨0, rfl⟩) i)
   · filter_upwards [n18_4_prod γ hγ P h ξ hC] with p hp
     exact has_of (hp i)
@@ -685,7 +687,7 @@ theorem seen_meas {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 
       exact MeasurableSet.empty.nullMeasurableSet
   have hst : ∀ᵐ x ∂P, ∀ q : ℚ, (W q x).start = pt ((quantumCurve γ (h x) (ξ x)).η q) := by
     refine ae_all_iff.2 fun q => ?_
-    filter_upwards [n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => (q : ℝ))] with x hx
+    filter_upwards [MoT.Pf.S18_N4.n18_4 γ hγ P h ξ hC (fun _ => 0) (fun _ => (q : ℝ))] with x hx
     exact (hx.1 q (Or.inr ⟨0, rfl⟩) .left).1.1
   refine hEm.congr ?_
   filter_upwards [hst, ae_sample γ hγ P h ξ hC] with x hx S

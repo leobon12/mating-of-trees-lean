@@ -1,18 +1,18 @@
 import MoT.Sec18N4
-import MoT.Sec18N5
+import MoT.Pf.S18_N5
 import MoT.Sec18N6
 import MoT.Sec18N7t
 
 /-!
-# 18.N18.7, open inputs
+# 18.N18.7, words and inputs
 
-The statements which `MoT.Pf.S18_N7.goodWalks` uses and which are not proved here, under the names it uses: `n18_4`, `n18_5`,
-`n18_6` and `n18_7t`, from the statement modules.
+The words of 18.N18.4, 18.N18.6 and 18.N18.7 and the proved node 18.N18.5, under the names which `MoT.Pf.S18_N7.goodWalks` and
+`MoT.Pf.S18_N7t` use.
 -/
 
 namespace MoT.Pf.S18_N7
 
-export MoT.Sfc (WalkLength n18_4 MergeGood n18_6 PairNull n18_7t)
+export MoT.Sfc (WalkLength MergeGood PairNull)
 export MoT (n18_5)
 
 end MoT.Pf.S18_N7
