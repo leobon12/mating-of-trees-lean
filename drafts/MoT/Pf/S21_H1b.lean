@@ -143,6 +143,17 @@ lemma halfSame_comm {c : Contour} {a : ℝ} {e : Side} {u v : ℝ} (h : halfSame
 lemma sign_mul_sign (e : Side) (x : ℝ) : e.sign * (e.sign * x) = x := by
   cases e <;> simp [Side.sign]
 
+/-- `halfSame` with the common landing point in a chart `f` of the block `V` with `Q V f`. -/
+def halfSameIn (c : Contour) (a : ℝ) (e : Side) (Q : Region → SphereMap → Prop) (u v : ℝ) : Prop :=
+  u = v ∨ ∃ (V : Region) (f : SphereMap) (b : Curve), Q V f ∧ IsComp (onSphere (win (halfImage c a e))) V ∧
+    BlockChart (outward c a e) V f b ∧ ∃ w, (w, u) ∈ landing c a e f ∧ (w, v) ∈ landing c a e f
+
+lemma halfSameIn_comm {c : Contour} {a : ℝ} {e : Side} {Q : Region → SphereMap → Prop} {u v : ℝ}
+    (h : halfSameIn c a e Q u v) : halfSameIn c a e Q v u := by
+  rcases h with h | ⟨V, f, b, h0, h1, h2, w, h3, h4⟩
+  · exact Or.inl h.symm
+  · exact Or.inr ⟨V, f, b, h0, h1, h2, w, h4, h3⟩
+
 /-! ### The levels argument -/
 
 theorem core {γ : ℝ} {h : PlaneField} {η : Contour} {S : Set ℝ} {mk : ℕ → ℂ} {z : Side → ℝ → ℝ}
@@ -155,14 +166,15 @@ theorem core {γ : ℝ} {h : PlaneField} {η : Contour} {S : Set ℝ} {mk : ℕ 
     (hcomp : ∀ u k : ℝ, k < z i u → ∃ p q : ℝ, u ∈ Ioo p q ∧ connectedComponentIn {v | k < z i v} u = Ioo p q ∧
       z i p = k ∧ z i q = k ∧ (p, q) ∈ treeRel (z i))
     {a : ℝ} (haS : a ∈ S) (e : Side) (hfix : ∀ t, t ≠ a → sInf (z i '' uIcc a t) < z i a)
-    (hchart : ∀ U, IsComp (onSphere (win (halfImage η a e))) U → ∃ f b, BlockChart (outward η a e) U f b)
+    {Q : Region → SphereMap → Prop}
+    (hchart : ∀ U, IsComp (onSphere (win (halfImage η a e))) U → ∃ f b, Q U f ∧ BlockChart (outward η a e) U f b)
     (hblock : ∀ U, IsComp (onSphere (win (halfImage η a e))) U → ∀ s₁ s₂ : ℝ,
       0 < s₁ → pt (η.η (a + e.sign * s₁)) ∈ U → 0 < s₂ → pt (η.η (a + e.sign * s₂)) ∈ U →
       ∀ s ∈ Icc s₁ s₂, pt (η.η (a + e.sign * s)) ∈ closure U)
     (hae : volume {s : ℝ | 0 < s ∧ ∀ U, IsComp (onSphere (win (halfImage η a e))) U →
       pt (η.η (a + e.sign * s)) ∉ U} = 0)
     {σ τ : ℝ} (hστ : σ < τ) (hσ : 0 ≤ e.sign * (σ - a)) (hτ : 0 ≤ e.sign * (τ - a))
-    (hr : (σ, τ) ∈ treeRel (z i)) : halfSame η a e (e.sign * (σ - a)) (e.sign * (τ - a)) := by
+    (hr : (σ, τ) ∈ treeRel (z i)) : halfSameIn η a e Q (e.sign * (σ - a)) (e.sign * (τ - a)) := by
   have hzc : Continuous (z i) := (h20 i).cont
   set k := z i σ with hk
   have hzτ : z i τ = k := hr.1.symm
@@ -223,7 +235,7 @@ theorem core {γ : ℝ} {h : PlaneField} {η : Contour} {S : Set ℝ} {mk : ℕ 
     rw [e', sub_self, mul_zero] at this
     exact lt_irrefl _ this
   -- the chart of that block
-  obtain ⟨f, b, hfb⟩ := hchart U hU
+  obtain ⟨f, b, hQ, hfb⟩ := hchart U hU
   have hfU : BijOn f half U := by
     obtain ⟨⟨_, _, hc⟩, -⟩ := hfb
     exact hc.1.1.2.2.1
@@ -318,12 +330,12 @@ theorem core {γ : ℝ} {h : PlaneField} {η : Contour} {S : Set ℝ} {mk : ℕ 
   -- the limit
   have hfin : ∀ (p q : ℕ → ℝ) (w : ℕ → Sph) (F : Ultrafilter ℕ),
       (∀ n, (w n, e.sign * (p n - a)) ∈ L0 ∧ (w n, e.sign * (q n - a)) ∈ L0) →
-      Tendsto p F (𝓝 σ) → Tendsto q F (𝓝 τ) → halfSame η a e (e.sign * (σ - a)) (e.sign * (τ - a)) := by
+      Tendsto p F (𝓝 σ) → Tendsto q F (𝓝 τ) → halfSameIn η a e Q (e.sign * (σ - a)) (e.sign * (τ - a)) := by
     intro p q w F hw hp hq
     obtain ⟨w0, -, hw0⟩ := isCompact_univ.ultrafilter_le_nhds (F.map w) (by simp)
     have hw0' : Tendsto w F (𝓝 w0) := hw0
     have hc : ∀ t : ℝ, Continuous fun s : ℝ => e.sign * (s - a) := fun _ => by fun_prop
-    refine Or.inr ⟨U, f, b, hU, hfb, w0, ?_, ?_⟩
+    refine Or.inr ⟨U, f, b, hQ, hU, hfb, w0, ?_, ?_⟩
     · exact mem_closure_of_tendsto (hw0'.prodMk_nhds (((hc 0).tendsto σ).comp hp))
         (Eventually.of_forall fun n => (hw n).1)
     · exact mem_closure_of_tendsto (hw0'.prodMk_nhds (((hc 0).tendsto τ).comp hq))
