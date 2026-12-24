@@ -316,7 +316,6 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 27.G4b	MoT.Glue.g4_borel	MoT.S27GD.g4_borel	MoT/S27GD.lean	
 27.G4v	MoT.Glue.g4_visits	MoT.S27GE.g4_visits	MoT/S27GE.lean	
 27.O1	MoT.Sk27.n27_O1	MoT.S27OA.n27_O1	MoT/S27OA.lean	
-27.O2	MoT.Sk27.n27_O2	MoT.S27OC.n27_O2	MoT/S27OC.lean	
 27.U1	MoT.Sk27.n27_U1	MoT.S27UA.n27_U1	MoT/S27UA.lean	
 27.U2	MoT.Sk27.n27_U2	MoT.S27UB.n27_U2	MoT/S27UB.lean	
 27.U3a	MoT.Sk27.n27_U3a	MoT.S27UC.n27_U3a	MoT/S27UC.lean	
@@ -428,9 +427,16 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.Lev.recovery	MoT.Pf.S27_F1.recovery	MoT/Pf/S27_F1e.lean	
 -	MoT.Lev.theorem_2_4	MoT.Sk02x.join2_4	MoT/Sk02xJoin.lean	
 -	MoT.Lev.theorem_2_4_le	MoT.Sk02x.join2_4_le	MoT/Sk02xJoin.lean	
+-	MoT.Pf.S18_N7t.n18_4_prod	MoT.JNH.n18_4_prod	MoT/JNHA.lean	
+-	MoT.Pf.S19_main.coneBeads	MoT.JNH.coneBeads	MoT/JNHH.lean	
+-	MoT.Pf.S19_main.decorationLaw	MoT.JNH.decorationLaw	MoT/JNHD.lean	
+-	MoT.Pf.S19_main.halfFields	MoT.JNH.halfFields	MoT/JNHI.lean	
+-	MoT.Pf.S19_main.halvesMove	MoT.JNH.halvesMove	MoT/JNHJ.lean	
+-	MoT.Pf.S19_main.jointWalkLength	MoT.JNH.jointWalkLength	MoT/JNHA.lean	
 -	MoT.S17.n17_6	MoT.SkB.thm17_1	MoT/SkBJoinDef.lean	
 -	MoT.S17.n17_6_flow	MoT.Pf.S17_N17_6.n17_6_flow	MoT/Pf/S17_N17_6.lean	
 -	MoT.S17.n17_6_pair	MoT.Pf.S17_N17_6.n17_6_pair	MoT/Pf/S17_N17_6.lean	
+-	MoT.S19.n19_3_blocks	MoT.JNH.n19_3_blocks	MoT/JNHB.lean	
 -	MoT.S19.n19_5_reading	MoT.Pf.S19_N5r.n19_5_reading	MoT/Pf/S19_N5r.lean	
 -	MoT.S31B1.crit_half	MoT.S31CH.crit_half	MoT/S31CH.lean	
 -	MoT.S33P1.prop24_5	MoT.Sk24t.thm24_5	MoT/Sk24tJoin.lean	
@@ -455,6 +461,7 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.Sec21H.h21_2_onto	MoT.Pf.S21_H2.h21_2_onto	MoT/Pf/S21_H2.lean	
 -	MoT.Sec21H.h21_2_record	MoT.Pf.S21_H2.h21_2_record	MoT/Pf/S21_H2.lean	
 -	MoT.Sec23I1.i23_1	i23_1	MoT/Pf/S23_I1.lean	
+-	MoT.Sec24N8.n8_bead	MoT.JnH2.n8_bead	MoT/JnH2.lean	
 -	MoT.Sec24N8.n8_rooted	MoT.S24N8A.n8_rooted	MoT/S24N8A.lean	
 -	MoT.Sec24N8.n8_rootedField	MoT.S24N8B.n8_rootedField	MoT/S24N8B.lean	
 -	MoT.Sec26Q.area_borel	MoT.S26QA.area_borel	MoT/S26QA.lean	
@@ -490,6 +497,7 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.Sec2C7.isClosed_simMin	MoT.Pf.S02_C7.isClosed_simMin	MoT/Pf/S02_C7.lean	
 -	MoT.Sec3F3.f1_translate	MoT.S03TW.f1_translate	MoT/S03TW.lean	
 -	MoT.Sec3F3.f3_split	MoT.S03TW.f3_split	MoT/S03TW.lean	
+-	MoT.Sfc.T10_half_decoder	MoT.JNH.T10_half_decoder	MoT/JNHF.lean	
 -	MoT.Sfc.curveLaw_balls	MoT.Pf.S17_N1.n17_1_balls	MoT/Pf/S17_N1.lean	
 -	MoT.Sfc.curveLaw_dilate	MoT.Pf.S17_N17_2.curveLaw_dilate	MoT/Pf/S17_N17_2.lean	
 -	MoT.Sfc.curveLaw_mark	MoT.Pf.S17_N17_2.curveLaw_mark	MoT/Pf/S17_N17_2.lean	
@@ -501,16 +509,19 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.Sfc.lemma18_1	MoT.SkB.lemma18_1	MoT/SkBJoinDef.lean	
 -	MoT.Sfc.lemma19_2	MoT.SkB.lemma19_2	MoT/SkBJoin.lean	
 -	MoT.Sfc.lemma19_2_bead	MoT.SkB.lemma19_2_bead	MoT/SkBJoin.lean	
+-	MoT.Sfc.n18_4	MoT.JNH.n18_4	MoT/JNHA.lean	
 -	MoT.Sfc.n18_7t	MoT.Pf.S18_N7t.n18_7t	MoT/Pf/S18_N7t.lean	
 -	MoT.Sfc.n18_8	MoT.Pf.S18_N8.n18_8	MoT/Pf/S18_N8.lean	
 -	MoT.Sfc.n20_2	MoT.Pf.S20_N2.n20_2	MoT/Pf/S20_N2.lean	
 -	MoT.Sfc.n20_3	MoT.Pf.S20_N20_3.n20_3	MoT/Pf/S20_N20_3.lean	
 -	MoT.Sfc.n20_4	MoT.Pf.S20_N20_4c.n20_4	MoT/Pf/S20_N20_4c.lean	
+-	MoT.Sfc.n20_5	MoT.JNH.n20_5	MoT/JNHC.lean	
 -	MoT.Sfc.n21_O3	MoT.Pf.S21_O3.n21_O3	MoT/Pf/S21_O3.lean	
--	MoT.Sfc.prop19_1	MoT.SkB.prop19_1	MoT/SkBJoinDef.lean	
+-	MoT.Sfc.prop19_1	MoT.SkB.prop19_1	MoT/SkBJoinBase.lean	
 -	MoT.Sfc.quantum_clock	MoT.Pf.S17_N17_3.quantum_clock	MoT/Pf/S17_N17_3.lean	
 -	MoT.Sfc.thm17_1	MoT.SkB.thm17_1	MoT/SkBJoinDef.lean	
 -	MoT.Sfc.thm19_3	MoT.Sfc.thm19_3	MoT/SfcConeDef.lean	open
+-	MoT.Sfc.thm20_1	MoT.JNH.thm20_1	MoT/JNHC.lean	
 -	MoT.Sk02x.n2_C8b_x	MoT.S02BS.n2_C8b_x	MoT/S02BS.lean	
 -	MoT.Sk03.n3_A2a	MoT.Sk03.A2a_of	MoT/Sk03Bridge.lean	
 -	MoT.Sk03.n3_A2b	MoT.Sk03.A2b_of	MoT/Sk03Bridge.lean	
@@ -557,7 +568,7 @@ row	statement in drafts/	theorem with its proof in MoT/	file	state
 -	MoT.SkB.n17_6_curve	MoT.S17BR.n17_6_curve_check	MoT/S17BR.lean	
 -	MoT.SkB.n17_6_meas	MoT.S17BR.n17_6_meas_check	MoT/S17BR.lean	
 -	MoT.SkB.n17_7	MoT.S17BS.n17_7_check	MoT/S17BS.lean	
--	MoT.SkB.n18_7	MoT.Pf.S19_main.lemma18_1	MoT/Pf/S19_main.lean	
+-	MoT.SkB.n18_7	MoT.Pf.S19_main.lemma18_1	MoT/Pf/S19_mainDef.lean	
 -	MoT.SkB.n19_3	MoT.Pf.S19_main.prop19_1	MoT/Pf/S19_main.lean	
 -	MoT.SkB.n19_3_lift	MoT.S19BRA.n19_3_lift	MoT/S19BRA.lean	
 -	MoT.SkB.n19_3_read	MoT.S19BRA.n19_3_read	MoT/S19BRA.lean	

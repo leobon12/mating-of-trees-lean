@@ -1,4 +1,4 @@
-import MoT.Sec23
+import MoT.JNHF
 import MoT.S27UB
 import MoT.S27UC
 
@@ -45,7 +45,7 @@ theorem chain_of_pair (hγ : γ ∈ Ioo (√2) 2) (hS : Sample γ σ P h ξ ℓ)
         ∀ r, IsHalf γ (h x) η 0 .right r →
           beads γ (Sk25.chorded r) = D (halfPair γ κ (h x) η (path ℓ x), fillings γ κ (h x) η (path ℓ x)) := by
   obtain ⟨Ψ, hΨ, h1⟩ := MoT.S27UB.n27_U2 hγ hS hκ
-  obtain ⟨E, hE, h2⟩ := T10_half_decoder γ (range_pos hγ)
+  obtain ⟨E, hE, h2⟩ := MoT.JNH.T10_half_decoder γ (range_pos hγ)
   obtain ⟨R, hR, -, -, h3⟩ := MoT.S25BRB.n25_Fl2_read hγ
   refine ⟨fun q => R (E .right (ext (Ψ q))), hR.comp ((hE _).comp (measurable_ext.comp hΨ)), ?_⟩
   filter_upwards [h1, h2 P h ξ hS.coupled 0 .right, h3 P h ξ hS.coupled 0] with x k1 k2 k3

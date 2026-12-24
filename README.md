@@ -11,13 +11,13 @@ Thirteen numbered statements of the text have no Lean statement, because nothing
 most of them a shorter argument stands in their place): 11.5, 11.7, 14.1 to 14.4, 24.7 to 24.10, 25.3, 25.4 and 30.1. The table of the whole proof,
 [`docs/map.tsv`](docs/map.tsv), has a note on each.
 
-From a second reading of the statements, some clauses are being added as further theorems: in 1.14, that the glued space is the
-quotient of the text (Hausdorff, closed pieces embedded), and that left and right forested wedges are told apart almost surely and
-exchanged by a reflection; in 25.1, the link of the time intervals with the components of the plane; in 27.4 and 27.5, line and roots read
-from the space; in 29.2, the count by areas and the full mass of the interior visits; in 35.1, that the rules determine the topology.
+Clauses of the text which stand in further theorems, not in the numbered ones: in 1.14 the glued space is the quotient of the text,
+Hausdorff, with closed pieces embedded (`S14HS`), and left and right forested wedges are told apart almost surely and exchanged by a reflection
+(`S14LR`, comes with the next version); in 25.1 the link of the time intervals with the components of the plane (`S25LK`); in 27.4 and 27.5 line, roots and
+contour read from the space (`S27IS`); the whole of 29.2 (`S29AR.lemma29_2`); in 35.1 the rules determine the topology (`S35TP`).
 
 **State (24 December 2026).** The folder [`MoT/`](MoT) has the whole proof as one Lean library, with the work of both groups: every
-definition, every numbered statement, and every finished proof. 16 statements have no proof yet; the word `sorry` stands only there.
+definition, every numbered statement, and every finished proof. 14 statements have no proof yet; the word `sorry` stands only there.
 [`OPEN.md`](OPEN.md) lists them, and says for each numbered statement whether it is proved or on which open statements it rests: 114 of
 153 are proved completely. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the
 19 items and of all words which their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to

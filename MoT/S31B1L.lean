@@ -28,7 +28,7 @@ theorem restart_ae (hγ : Zip.Range γ) : ∃ (β : ℝ≥0 → ℝ) (κ : ℝ�
       Restart γ (β u) κ B R u h η block emb mark z ℓ T := by
   have hγ' := range_mem hγ
   obtain ⟨C, κ, hC, hκ, hlaw, H⟩ := MoT.S31CH.crit_half hγ
-  obtain ⟨G, hG, hT10⟩ := T10_half_decoder γ hγ'
+  obtain ⟨G, hG, hT10⟩ := MoT.JNH.T10_half_decoder γ hγ'
   obtain ⟨B, hB, hch⟩ := chain_ae hγ
   obtain ⟨σ, ρ, hσ, hρ, hpair⟩ := exists_pair hγ
   let R : Pth → Chain (DBead γ 1) := fun w => C (G .right (ext w))

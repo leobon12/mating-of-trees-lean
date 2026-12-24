@@ -1,6 +1,6 @@
 import MoT.S19BRAA
 import MoT.S22C1D
-import MoT.SkBJoinDef
+import MoT.SkBJoinBase
 
 /-!
 # S19BRA, part C: what the law of a half says of every list of it

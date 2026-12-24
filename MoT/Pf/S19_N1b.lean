@@ -207,4 +207,19 @@ lemma existsUnique_half {μ : Measure ℂ} {c : Contour} (hm : MeasureTime μ c)
     subst this
     exact disjoint_left.1 (disjoint_interior_past hm hc e) (heint hzV) (interior_subset h'')
 
+/-- The complement of the two root walks in the plane is the complement of the cut. -/
+lemma diff_walks {γ : ℝ} {h : PlaneField} {c : Contour} {S : Set ℝ} (hG : GoodWalks γ h c S)
+    (h0 : (0 : ℝ) ∈ S) :
+    planeRegion \ ((walk (γ ^ 2) c 0 .left).trace ∪ (walk (γ ^ 2) c 0 .right).trace)
+      = pt '' (MoT.Sfc.cut c 0)ᶜ := by
+  rw [hG.frontier 0 h0]
+  unfold planeRegion Curve.finiteTrace
+  rw [← preimage_union, image_univ]
+  ext p
+  constructor
+  · rintro ⟨⟨z, rfl⟩, hz⟩
+    exact ⟨z, hz, rfl⟩
+  · rintro ⟨z, hz, rfl⟩
+    exact ⟨mem_range_self _, hz⟩
+
 end MoT.Pf.S19_N1

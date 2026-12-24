@@ -1,7 +1,7 @@
 import MoT.S25BRBA
 import MoT.S25FL3C
 import MoT.Sk25Test
-import MoT.SkBJoinDef
+import MoT.SkBJoinBase
 
 /-!
 # 25.Fl2, `_transfer` and `_read`, part B: the chain and the actual half

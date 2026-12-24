@@ -1,0 +1,273 @@
+import MoT.Pf.S18_N7
+import MoT.Pf.S19_N19_3
+import MoT.Pf.S19_N1
+import MoT.Sk15JoinDef
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter MeasureTheory ProbabilityTheory IGBlueprint
+open scoped Real ENNReal NNReal Topology unitInterval
+
+namespace MoT.Pf.S19_main
+
+open MoT MoT.Sfc MoT.Anc MoT.S19
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+/-! # Definitions and lemmas for `Pf.S19_main` -/
+
+theorem loop_dilate {c : Contour} (hc : c.proper) {a : ℂ} (ha : a ≠ 0) :
+    loop (dilate a⁻¹ c) = (loop c).map (atInfinity (mulChart a⁻¹)) := by
+  have hg : Continuous (atInfinity (mulChart a⁻¹)) := by
+    have e : atInfinity (mulChart a⁻¹) =
+        (Homeomorph.onePointCongr (Homeomorph.mulLeft₀ a⁻¹ (inv_ne_zero ha)) : Sph → Sph) := by
+      funext z
+      rfl
+    rw [e]
+    exact Homeomorph.continuous _
+  have hF : ContinuousOn (fun u : ℝ => if u ∈ Ioo (0 : ℝ) 1 then pt (c.η (Real.log (u / (1 - u)))) else pole)
+      unitInterval := by
+    rw [continuousOn_iff_continuous_restrict]
+    exact (MoT.Pf.S19_N19_3.loopRaw c hc).continuous
+  unfold loop
+  rw [IGBlueprint.Lib.N5_2.map_ofFun hF hg]
+  refine congrArg Curve.ofFun (funext fun u => ?_)
+  simp only [Function.comp_apply]
+  split_ifs with hu
+  · rfl
+  · rfl
+
+theorem thm17_1 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
+    (hC : Coupled γ P h ξ) (t : ℝ) :
+    let η := fun x => quantumCurve γ (h x) (ξ x)
+    let X := fun x => onSphere₁ γ (h x) (η x)
+    let Y := fun x => onSphere₁ γ (rerootField γ (h x) (η x) t) (reroot (η x) t)
+    AEMeasurable X P ∧ AEMeasurable Y P ∧ P.map X = P.map Y := by
+  intro η X Y
+  obtain ⟨hZm, hZ⟩ := MoT.Pf.S17_N17_6.Z_law hγ hC
+  have hinv := MoT.Pf.S17_N17_6.invariance hγ hC t
+  set μ := (MoT.Pf.S17_N17_6a.pairLaw γ).map (MoT.Pf.S17_N17_6.qp γ) with hμ
+  set Z := fun x => (h x, η x) with hZdef
+  change AEMeasurable Z P at hZm
+  change P.map Z = μ at hZ
+  have hclock := MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC
+  have hprop : ∀ᵐ x ∂P, (η x).proper ∧ Function.Surjective (η x).η := by
+    filter_upwards [hclock] with x hx
+    exact ⟨hx.2.1, hx.2.2.1⟩
+  have hprμ : ∀ᵐ p ∂μ, p.2.proper := by
+    have h1 : ∀ᵐ p ∂μ, p.2 ∈ IGBlueprint.Lib.N32_3Fin.Gd := by
+      rw [← hZ, ae_map_iff hZm (p := fun p => p.2 ∈ IGBlueprint.Lib.N32_3Fin.Gd)
+        (measurable_snd IGBlueprint.Lib.N32_3Fin.meas_gd)]
+      exact hprop
+    exact h1.mono fun p hp => hp.1
+  set F : PlaneField × Contour → DSphere γ 1 := fun p => DSphere.mk γ (p.1, fun _ => loop p.2) with hFdef
+  have hloop : AEMeasurable (fun p : PlaneField × Contour => loop p.2) μ := by
+    refine IGBlueprint.Lib.N25_6.aemeasurable_curve_ofFun (P := μ)
+      (f := fun p u => if u ∈ Ioo (0 : ℝ) 1 then pt (p.2.η (Real.log (u / (1 - u)))) else pole) ?_ ?_
+    · filter_upwards [hprμ] with p hp
+      exact (MoT.Pf.S19_N19_3.loopRaw p.2 hp).continuous
+    · intro u
+      by_cases hu : (u : ℝ) ∈ Ioo (0 : ℝ) 1
+      · simp only [if_pos hu]
+        exact (OnePoint.continuous_coe.measurable.comp
+          ((IGBlueprint.Lib.N32_2Fin.meas_eval _).comp measurable_snd)).aemeasurable
+      · simp only [if_neg hu]
+        exact aemeasurable_const
+  have hF : AEMeasurable F μ := by
+    refine (DSphere.measurable_mk γ 1).comp_aemeasurable (measurable_fst.aemeasurable.prodMk ?_)
+    exact AEMeasurable.of_eval fun _ => hloop
+  have hXF : X = F ∘ Z := rfl
+  have hX : AEMeasurable X P := by
+    rw [hXF]
+    exact (hZ ▸ hF).comp_aemeasurable hZm
+  have hΦ : MeasurePreserving (MoT.Pf.S17_N17_6.Phi γ t) μ μ := hinv
+  have hFΦ : AEMeasurable (F ∘ MoT.Pf.S17_N17_6.Phi γ t) μ :=
+    AEMeasurable.comp_aemeasurable (by rw [hΦ.map_eq]; exact hF) hΦ.measurable.aemeasurable
+  have hY0 : Y =ᵐ[P] (F ∘ MoT.Pf.S17_N17_6.Phi γ t) ∘ Z := by
+    filter_upwards [hprop] with x hx
+    have hr : (reroot (η x) t).proper := MoT.Pf.S19_N19_3.proper_reroot hx.1 t
+    have he := MoT.Pf.S17_N17_6.reroot_eq γ t (Z x)
+    set a : ℂ := (Real.exp (MoT.Pf.S17_N17_6.sig γ t (Z x)) : ℂ) with ha
+    have ha0 : a ≠ 0 := by
+      rw [ha]
+      exact_mod_cast (Real.exp_pos _).ne'
+    show Y x = F (MoT.Pf.S17_N17_6.Phi γ t (Z x))
+    rw [← he]
+    refine (DSphere.mk_eq_iff γ _ _).2 ⟨a, ha0, ?_⟩
+    refine Prod.ext rfl (funext fun _ => ?_)
+    exact loop_dilate hr ha0
+  have hY : AEMeasurable Y P := by
+    refine AEMeasurable.congr ?_ hY0.symm
+    exact (hZ ▸ hFΦ).comp_aemeasurable hZm
+  have hF' : AEMeasurable F (P.map Z) := by rw [hZ]; exact hF
+  have hFΦ' : AEMeasurable (F ∘ MoT.Pf.S17_N17_6.Phi γ t) (P.map Z) := by rw [hZ]; exact hFΦ
+  refine ⟨hX, hY, ?_⟩
+  rw [Measure.map_congr hY0, hXF, ← AEMeasurable.map_map_of_aemeasurable hFΦ' hZm,
+    ← AEMeasurable.map_map_of_aemeasurable hF' hZm, hZ,
+    ← AEMeasurable.map_map_of_aemeasurable (by rw [hΦ.map_eq]; exact hF) hΦ.measurable.aemeasurable,
+    hΦ.map_eq]
+
+/-! ### Lemma 18.1 -/
+
+theorem hasWalkLength_of {γ : ℝ} {h : PlaneField} {c : Contour} {S : Set ℝ} (hG : GoodWalks γ h c S) {t : ℝ}
+    (ht : t ∈ S) (i : Side) : MoT.Pf.S18_N7m.HasWalkLength γ h c t i :=
+  ⟨(hG.ends t ht i).2.1, _, (hG.common t ht i).1⟩
+
+theorem lemma18_1 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
+    (hC : Coupled γ P h ξ) (z : ℕ → ℂ) (T : ℕ → ℝ) (n : ℕ) :
+    let η := fun x => quantumCurve γ (h x) (ξ x)
+    (∀ᵐ x ∂P, ∀ᵐ s : Fin n → ℝ, GoodWalks γ (h x) (η x) (markTimes (η x) z ∪ range T ∪ range s)) ∧
+      (∀ t i, AEMeasurable (fun x => (walk (γ^2) (η x) t i, wallLen γ (h x) (walk (γ^2) (η x) t i))) P) ∧
+      ∀ i, AEMeasurable (fun p : Ω × ℝ =>
+        (walk (γ^2) (η p.1) p.2 i, wallLen γ (h p.1) (walk (γ^2) (η p.1) p.2 i))) (P.prod volume) := by
+  intro η
+  refine ⟨MoT.Pf.S18_N7.goodWalks γ hγ P h ξ hC z T n,
+    MoT.Pf.S18_N7m.n18_7m_of γ hγ P h ξ hC ⟨fun t i => ?_, MoT.JNH.jointWalkLength γ hγ P h ξ hC⟩⟩
+  filter_upwards [MoT.Pf.S18_N7.goodWalks γ hγ P h ξ hC (fun _ => 0) (fun _ => t) 0] with x hx
+  have : NeZero (volume : Measure (Fin 0 → ℝ)) := by
+    rw [volume_pi, Measure.pi_of_empty (fun _ : Fin 0 => (volume : Measure ℝ)) (fun a => a.elim0)]
+    exact ⟨Measure.dirac_ne_zero⟩
+  obtain ⟨s, hs⟩ := hx.exists
+  exact hasWalkLength_of hs (Or.inl (Or.inr ⟨0, rfl⟩)) i
+
+/-! ### Proposition 19.1 -/
+
+/-- The outward curve from the time `0` does not depend on the clock. -/
+theorem outward_retime {c : Contour} (hc : c.proper) {τ : ℝ ≃o ℝ} (h0 : τ 0 = 0) (e : Side) :
+    outward (retime c τ) 0 e = outward c 0 e := by
+  have hc' : (retime c τ).proper := MoT.Pf.S19_N19_3.proper_retime hc τ
+  set tf : ℝ → ℝ := fun s => e.sign * τ (e.sign * s) with htf
+  set tg : ℝ → ℝ := fun s => e.sign * τ.symm (e.sign * s) with htg
+  have hsq : ∀ z : ℝ, e.sign * (e.sign * z) = z := fun z => by cases e <;> simp [Side.sign]
+  have hfg : ∀ s, tf (tg s) = s := fun s => by simp only [htf, htg, hsq, τ.apply_symm_apply]
+  have hgf : ∀ s, tg (tf s) = s := fun s => by simp only [htf, htg, hsq, τ.symm_apply_apply]
+  have hmono : StrictMono tf := by
+    intro a b hab
+    cases e
+    · have := τ.strictMono (show -b < -a by linarith)
+      simp only [htf, Side.sign, neg_one_mul]
+      linarith
+    · simpa [htf, Side.sign] using τ.strictMono hab
+  have htf0 : tf 0 = 0 := by simp [htf, h0]
+  have htg0 : tg 0 = 0 := by
+    have := hgf 0
+    rwa [htf0] at this
+  have htgmono : ∀ a b, a ≤ b → tg a ≤ tg b := fun a b hab => by
+    rw [← hmono.le_iff_le, hfg, hfg]
+    exact hab
+  have htfnn : ∀ s, 0 ≤ s → 0 ≤ tf s := fun s hs => htf0 ▸ hmono.monotone hs
+  have htgnn : ∀ s, 0 ≤ s → 0 ≤ tg s := fun s hs => htg0 ▸ htgmono 0 s hs
+  have hdiv : ∀ u : I, (u : ℝ) < 1 → (0 : ℝ) ≤ (u : ℝ) / (1 - u) := fun u hu =>
+    div_nonneg u.2.1 (by linarith)
+  have hpar1 : ∀ s : ℝ, 0 ≤ s → (MoT.Pf.S19_N19_3.par s : ℝ) < 1 := fun s hs => by
+    rw [MoT.Pf.S19_N19_3.par_coe hs, div_lt_one (by linarith)]
+    linarith
+  have hparm : ∀ a b : ℝ, 0 ≤ a → a ≤ b → MoT.Pf.S19_N19_3.par a ≤ MoT.Pf.S19_N19_3.par b := by
+    intro a b ha hab
+    show (MoT.Pf.S19_N19_3.par a : ℝ) ≤ MoT.Pf.S19_N19_3.par b
+    rw [MoT.Pf.S19_N19_3.par_coe ha, MoT.Pf.S19_N19_3.par_coe (ha.trans hab),
+      div_le_div_iff₀ (by linarith) (by linarith [ha.trans hab])]
+    nlinarith
+  set ψ : I → I := fun u => if (u : ℝ) < 1 then MoT.Pf.S19_N19_3.par (tf ((u : ℝ) / (1 - u))) else 1 with hψ
+  have hψm : Monotone ψ := by
+    intro u v huv
+    have huv' : (u : ℝ) ≤ v := huv
+    by_cases hv : (v : ℝ) < 1
+    · have hu : (u : ℝ) < 1 := huv'.trans_lt hv
+      simp only [hψ, if_pos hu, if_pos hv]
+      refine hparm _ _ (htfnn _ (hdiv u hu)) (hmono.monotone ?_)
+      rw [div_le_div_iff₀ (by linarith) (by linarith)]
+      nlinarith
+    · simp only [hψ, if_neg hv]
+      exact unitInterval.le_one'
+  have hψs : Function.Surjective ψ := by
+    intro w
+    by_cases hw : (w : ℝ) < 1
+    · set s' : ℝ := (w : ℝ) / (1 - w) with hs'
+      have hs0 : 0 ≤ s' := hdiv w hw
+      have hs := htgnn s' hs0
+      refine ⟨MoT.Pf.S19_N19_3.par (tg s'), ?_⟩
+      have hu := hpar1 _ hs
+      have hq : (MoT.Pf.S19_N19_3.par (tg s') : ℝ) / (1 - MoT.Pf.S19_N19_3.par (tg s')) = tg s' := by
+        rw [MoT.Pf.S19_N19_3.par_coe hs]
+        have : (1 : ℝ) + tg s' ≠ 0 := by linarith
+        field_simp
+        ring
+      simp only [hψ, if_pos hu, hq, hfg]
+      refine Subtype.ext ?_
+      rw [MoT.Pf.S19_N19_3.par_coe hs0, hs']
+      have : (1 : ℝ) - w ≠ 0 := by linarith
+      field_simp
+      ring
+    · have hw1 : w = 1 := Subtype.ext (le_antisymm w.2.2 (not_lt.1 hw))
+      exact ⟨1, by simp [hψ, hw1]⟩
+  have hψc : Continuous ψ := hψm.continuous_of_surjective hψs
+  rw [MoT.Pf.S19_N19_3.outward_eq hc', MoT.Pf.S19_N19_3.outward_eq hc]
+  refine IGBlueprint.Lib.N6_3.ofRaw_comp_mono hψc hψm ?_ ?_ ?_
+  · have h00 : ((0 : I) : ℝ) < 1 := by norm_num
+    simp only [hψ, if_pos h00]
+    refine Subtype.ext ?_
+    have e0 : ((0 : I) : ℝ) / (1 - ((0 : I) : ℝ)) = 0 := by norm_num
+    rw [e0, htf0, MoT.Pf.S19_N19_3.par_coe le_rfl]
+    norm_num
+  · simp [hψ]
+  · intro u
+    by_cases hu : (u : ℝ) < 1
+    · have hs := htfnn _ (hdiv u hu)
+      simp only [hψ, if_pos hu]
+      rw [MoT.Pf.S19_N19_3.outRaw_lt hc' 0 e hu, MoT.Pf.S19_N19_3.outRaw_par hc 0 e hs]
+      simp only [zero_add, retime, Function.comp_apply, htf, hsq]
+    · have hu1 : u = 1 := Subtype.ext (le_antisymm u.2.2 (not_lt.1 hu))
+      subst hu1
+      have h11 : ¬((1 : I) : ℝ) < 1 := by norm_num
+      simp only [hψ, if_neg h11]
+      show MoT.Pf.S19_N19_U.outFun (retime c τ) 0 e ((1 : I) : ℝ) = MoT.Pf.S19_N19_U.outFun c 0 e ((1 : I) : ℝ)
+      simp [MoT.Pf.S19_N19_U.outFun]
+
+theorem isHalf_retime {γ : ℝ} {h : PlaneField} {c : Contour} (hc : c.proper) {τ : ℝ ≃o ℝ} (h0 : τ 0 = 0) {e : Side}
+    {r : RawChain (Dec hWin 1)} : IsHalf γ h (retime c τ) 0 e r ↔ IsHalf γ h c 0 e r := by
+  have hhalf : halfImage (retime c τ) 0 e = halfImage c 0 e := by
+    cases e
+    · show (c.η ∘ τ) '' Iic 0 = c.η '' Iic 0
+      rw [image_comp, τ.image_Iic, h0]
+    · show (c.η ∘ τ) '' Ici 0 = c.η '' Ici 0
+      rw [image_comp, τ.image_Ici, h0]
+  unfold IsHalf
+  rw [hhalf, outward_retime hc h0]
+
+theorem thm154 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : MoT.Pf.S19_N1.Thm154 γ := by
+  have hW : 0 < 2 - γ ^ 2 / 2 := by nlinarith [hγ.1, hγ.2]
+  exact ⟨(MoT.Sk15.join_15_4 γ _ _ hγ hW hW).1, fun P _ X c hX hc => (MoT.Sk15.join_15_text_kernel γ _ _ hγ hW hW P X c hX hc).1⟩
+
+/-! ### Lemma 19.2 -/
+
+/-- One bead of a half can be replaced by any other chart of it. -/
+theorem isHalf_update {γ : ℝ} {h : PlaneField} {c : Contour} {t : ℝ} {e : Side} {r : RawChain (Dec hWin 1)}
+    (hr : IsHalf γ h c t e r) {V : Region} (hV : IsComp (onSphere (win (halfImage c t e))) V) {p : Dec hWin 1}
+    (hp : IsBlock γ h (outward c t e) V p) :
+    ∃ (n : ℕ) (r' : RawChain (Dec hWin 1)), IsHalf γ h c t e r' ∧ r' n = some ((outward c t e).firstIn V, p) := by
+  obtain ⟨W, h1, h2⟩ := hr
+  obtain ⟨n, ⟨hn, hWn⟩, -⟩ := h2 V hV
+  set r' := Function.update r n (some ((outward c t e).firstIn V, p)) with hr'
+  have hsome : ∀ m, (r' m).isSome = (r m).isSome := by
+    intro m
+    by_cases hm : m = n
+    · subst hm
+      simp only [hr', Function.update_self, Option.isSome_some, hn]
+    · simp only [hr', Function.update_of_ne hm]
+  refine ⟨n, r', ⟨W, ?_, ?_⟩, by simp [hr']⟩
+  · intro m l q hm
+    by_cases hmn : m = n
+    · subst hmn
+      simp only [hr', Function.update_self, Option.some.injEq, Prod.mk.injEq] at hm
+      obtain ⟨rfl, rfl⟩ := hm
+      rw [hWn]
+      exact ⟨hV, rfl, hp⟩
+    · simp only [hr', Function.update_of_ne hmn] at hm
+      exact h1 m l q hm
+  · intro U hU
+    simp only [hsome]
+    exact h2 U hU
+
+end MoT.Pf.S19_main

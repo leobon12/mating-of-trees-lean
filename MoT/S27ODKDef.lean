@@ -1,6 +1,6 @@
 import MoT.S27ODJDef
 import MoT.ForTest
-import MoT.S27OCDef
+import MoT.S27OC
 import MoT.S27ODI
 
 /-! # Definitions and lemmas for `S27ODK` -/
