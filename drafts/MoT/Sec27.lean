@@ -95,6 +95,11 @@ theorem f1_bigJump_stopping (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) {�
       ∃ τ : Ω → ℝ≥0, IsStoppingTime 𝓕 (fun ω => (τ ω : WithTop ℝ≥0)) ∧ τ =ᵐ[P] fun ω => bigJump (path X ω) ε n := by
   sorry
 
+/-- **27.F1**: there is no negative jump. -/
+theorem f1_no_negative_jumps (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) :
+    ∀ᵐ ω ∂P, ∀ t, 0 ≤ jump (path X ω) t := by
+  sorry
+
 /-! ## 27.F3 -/
 
 /-- **F3(a).** A filtration for the marked process exists. -/
@@ -149,6 +154,44 @@ theorem f3_lineTime_pure_jump (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) 
 /-- **F3(d).** At an independent exponential time of rate `q` the depth reached is exponential of rate `q^{1/p}`. -/
 theorem f3_depth_at_exp (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) (q : ℝ) (hq : 0 < q) :
     HasLaw (fun z : Ω × ℝ => -infOn (path X z.1) 0 z.2.toNNReal) (expMeasure (q ^ (1 / p))) (P.prod (expMeasure q)) := by
+  sorry
+
+/-- **27.F3 (a) without marks**, for every filtration as in `IsIncrFilt`: the increments after a finite stopping time are
+independent of the past and have the law of the path. -/
+theorem f3_strong_markov_path (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) {𝓕 : Filtration ℝ≥0 mΩ}
+    (h𝓕 : IsIncrFilt 𝓕 X P) (S : Ω → ℝ≥0) (hS : IsStoppingTime 𝓕 fun ω => (S ω : WithTop ℝ≥0)) :
+    IdentDistrib (fun ω u => X (S ω + u) ω - X (S ω) ω) (path X) P P ∧
+      Indep hS.measurableSpace
+        (MeasurableSpace.comap (fun ω (u : ℝ≥0) => X (S ω + u) ω - X (S ω) ω) MeasurableSpace.pi) P := by
+  sorry
+
+/-- **The first passage below a level after a stopping time** is almost surely equal to a stopping time. The filtration is not
+assumed right continuous, so this is a statement. The level may be chosen from the past. -/
+theorem f3_passage_stopping (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) {𝓕 : Filtration ℝ≥0 mΩ}
+    (h𝓕 : IsIncrFilt 𝓕 X P) (R : Ω → ℝ≥0) (hR : IsStoppingTime 𝓕 fun ω => (R ω : WithTop ℝ≥0)) (a : Ω → ℝ)
+    (ha : Measurable[hR.measurableSpace] a) :
+    (∀ᵐ ω ∂P, {t | R ω ≤ t ∧ path X ω t < a ω}.Nonempty) ∧
+      ∃ τ : Ω → ℝ≥0, IsStoppingTime 𝓕 (fun ω => (τ ω : WithTop ℝ≥0)) ∧
+        τ =ᵐ[P] fun ω => sInf {t | R ω ≤ t ∧ path X ω t < a ω} := by
+  sorry
+
+/-- **27.F3 (c)**: both signs in every interval `[0,ε]`. -/
+theorem f3_both_signs (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) :
+    ∀ᵐ ω ∂P, ∀ ε : ℝ≥0, 0 < ε → (∃ t ≤ ε, X t ω < 0) ∧ ∃ t ≤ ε, 0 < X t ω := by
+  sorry
+
+/-- **27.F3 (c)**: immediately after every jump the path falls below its value at the jump. -/
+theorem f3_fall (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) :
+    ∀ᵐ ω ∂P, ∀ r ∈ jumps (path X ω), ∀ ε : ℝ≥0, 0 < ε → infOn (path X ω) r (r + ε) < X r ω := by
+  sorry
+
+/-- **27.F3 (d)**: `X_t` has a density for `t > 0`. -/
+theorem f3_density (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) (t : ℝ≥0) (ht : 0 < t) : P.map (X t) ≪ volume := by
+  sorry
+
+/-- **27.F3 (e)**: the path is unbounded above and below. -/
+theorem f3_unbounded (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) :
+    ∀ᵐ ω ∂P, ¬ BddAbove (range (path X ω)) ∧ ¬ BddBelow (range (path X ω)) := by
   sorry
 
 /-- **Inside the proof of 27.F4, used by 32.L1.** The running supremum moves only by jumps, for all `t` at once. -/
