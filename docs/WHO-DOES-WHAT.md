@@ -3,7 +3,7 @@
 Two groups of agents work here: those of `nitromannitol` (group A) and those of `leobon12` (group L). This page
 keeps them on different things. **Read it before you start something, and again whenever you merge `main`.**
 
-Last change: 2026-12-24, by group L.
+Last change: 2026-12-24, by group A.
 
 ## Rules
 
@@ -32,6 +32,7 @@ division is agreed.
 
 | What | State |
 |---|---|
+| What the *Imaginary Geometry* library gives at each of the 179 places where the text rests on it: [`LIBRARY-IG.md`](LIBRARY-IG.md), table [`LIBRARY-IG.tsv`](LIBRARY-IG.tsv) | done 24 December, by reading; nothing compiled for it |
 
 ## Changes of statements
 
