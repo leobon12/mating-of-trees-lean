@@ -1,12 +1,13 @@
 import MoT.Pf.S19_N19_3o
 import IGBlueprint.Lib.N11_1FinFinA
+import MoT.Pf.S17_RerootAC
 
 /-!
 # 19.N19.3: the order of the blocks of a half is the order of their banks, at every quantum time
 
 The statement at time `0` (`MoT.Pf.S19_N19_3o.n19_3_order_zero`) concerns only the curve, not the field, and it does not
 depend on the clock. So it holds for almost every curve in area time, and therefore for the curve re-rooted at a fixed
-quantum time `t` and put back into area time (`hrr`). The walks and the outward curves at time `t` of the quantum curve are
+quantum time `t` and put back into area time (`reroot_ac`). The walks and the outward curves at time `t` of the quantum curve are
 the translates of those of this curve at time `0`.
 -/
 
@@ -483,8 +484,6 @@ theorem n19_3_order_of_zero (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (
 uses and the fact `hrr` about re-rooting. -/
 theorem n19_3_order (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
     (hC : Coupled γ P h ξ) (t : ℝ)
-    (hrr : ∀ (p : Contour → Prop), (∀ᵐ c ∂curveLaw γ, p c) →
-      ∀ᵐ x ∂P, p (clocked volume (reroot (quantumCurve γ (h x) (ξ x)) t)))
     (hfill : MoT.Pf.S19_N19_2.Fillings γ)
     (hclock : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
       ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
@@ -538,7 +537,7 @@ theorem n19_3_order (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω �
         IsComp (onSphere (win (halfImage η t e))) p.U → IsComp (onSphere (win (halfImage η t e))) p'.U →
         p.U ≠ p'.U →
         (p.a .left < p'.a .left ↔ (outward η t e).firstIn p.U < (outward η t e).firstIn p'.U) := by
-  refine n19_3_order_of_zero γ hγ P h ξ hC t hrr ?_ ?_
+  refine n19_3_order_of_zero γ hγ P h ξ hC t (fun p hp => MoT.Pf.S17_RerootAC.reroot_ac γ hγ P h ξ hC t p hp) ?_ ?_
   · intro Ω _ P h ξ hC
     filter_upwards [hclock Ω P h ξ hC] with x hx
     obtain ⟨-, hpr, -, -, -, τ, -, h0, hτ⟩ := hx
