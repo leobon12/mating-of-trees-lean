@@ -100,7 +100,7 @@ Smaller remarks. (a) 05:314: Kahane is used for concave powers 0 < p < 1; the li
 - `InteractingSLE.Bessel.*` (`IsBesselPath`, `ae_isBesselPath`, `ae_eq_besselProc_of_isBesselPath`): dimension δ = 1+2c > 1 through collisions; replaces edition 550–581.
 - `InteractingSLE.Coupling.exists_subseq_tendsto_of_marginals` ✓ would do the weak limit of 6.3, but P8 makes it superfluous.
 - `IGBlueprint.Curve` and its σ-algebra replace the parametrization by truncated variation (07:32–49).
-- Not found in the allowed libraries: Poisson processes of marks (a `GMCTilings.IsPoissonLaw` exists in `lean-research-gst`, which is not on the list of our rules.md: ask), lateral Ornstein–Uhlenbeck modes, fields on strip or cylinder, recovery of the field from its area, uniform test estimate.
+- Not found in the allowed libraries: Poisson processes of marks (one exists in a library which this project does not use), lateral Ornstein–Uhlenbeck modes, fields on strip or cylinder, recovery of the field from its area, uniform test estimate.
 
 **2.3 What can be left out for the 19 items**
 05:28–38 (γ = 0), 05:54–67 (prime ends by nested sets), 06:244–254 and 06:404–431 (comments on DMS), 07:9–17 (H^{−3}: use Mathlib distributions with the cylinder σ-algebra), 07:32–49, 07:121–127 if section nullity is proved first (it is, by A8, for all fields in question), lifetime T among the masses D in (4.12).

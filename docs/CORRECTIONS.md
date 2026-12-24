@@ -85,3 +85,30 @@ again. Thirteen places are too short or imprecise for Lean (table 1.2 of the rep
 | 3.3 | "every similarity chart of a given type" and "a single Borel rule" are not formulas; the marked point is part of the input | one statement for one chart, one abstract statement for the group |
 | Section 4, beginning | "conditioned to stay positive" is defined only for positive drift | the norm of a three-dimensional Brownian motion with drift, for all d ≥ 0 at once |
 | 6.3 | "an initial segment, with a choice at the atom" | there are a Poisson process and a level such that the marks are the points below it, or up to it |
+
+## Sections 11 to 13 (group L, 24 December)
+
+All 14 statements are true as written, for all k in (0,4) and all weights in their ranges. Fourteen small gaps, each
+with a repair (report, part 1). For the plan: 11.1 is used later in a stronger form than it has (interior point, area
+as gauge: Sections 17 and 31), so state it so; 11.4 needs of 9.1 only an elementary bound; 12.1 has to be proved here
+in the local form, because the zipper library has only the global one.
+
+Three shorter ways, **not yet read by a second person**: 11.6 without weak limits; Section 13 inside one half-plane
+wedge with the chordal fan, without cones and without Sections 8 and 9; the critical weight after 13.3 instead of 11.7
+and 11.8. The proofs of the text are right and remain the fallback.
+
+## Sections 17 to 20 (group L, 24 December)
+
+All seven statements and the running text are true as written, for all k in (0,4). Six gaps, all repaired (report, 1.1):
+
+| Place | What | Repair |
+|---|---|---|
+| 17.1 | an interior version of 11.1 is described, but neither stated nor proved | state it, or the exact identity without a limit (report, 2.1) |
+| 18.1 | sampling a time by area changes the law of the field | one-point insertion formula, then exhaustion |
+| 18.1, 18.2 | the order of the quantifiers between rays and times is not said | fix the times first; almost surely for all pairs of the family |
+| 19.2 | proved for a whole half, used in 27.6 for one bead | state it for one bead; the half is a corollary |
+| 20.1 | the containment of the joining arc uses lengths, but 23.1 needs it for the curve alone | topological proof (report, 2.6) |
+| 20.1 | the rays at all times: one sentence | two pieces with proofs (N20.5, N20.6) |
+
+Three shorter ways, **not yet read by a second person**: 17.1 by an exact identity; 18.2 from nodes 27.5 and 28.2; 20.1
+without an abstract tree.
