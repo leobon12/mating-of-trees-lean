@@ -68,7 +68,7 @@ file in `drafts/MoT/Pf/`, with the name of its section and row.
 | 23 | P1 (translations and dyadic dilations), P2 (the joining walk; the same statement as 20.N20.1, written once), P5a (energies of harmonic parts), C1 (the exterior map) | P3 | P6 (crossings): `S23_P6.lean`; T7 (the abstract Efron-Stein inequality): `S23_T7.lean` |
 | 24 | L2 (conformal maps of disks with shrinking holes), N7 (the lifted radial bead measure), N10 (the median chart of a rooted disk) | | N6a (tilted Poisson chain with one selected point): `S24_N6a.lean`; L1 (interior points of the approximating disk curves): `S24_L1.lean` |
 | 25 | Fl1 (the paired filling in the half-plane is the critical chord with rooted fillings) | | Fl5 (a disk filling is read from its image under the closed-disk map): `S25_Fl5.lean` |
-| 26 | Tr8 (countably many experiments coupled over one sample) | Tr10 (limits of subsequences in a good set) | |
+| 26 | Tr10 (limits of subsequences in a good set) | | Tr8 (countably many experiments coupled over one sample): `S26_Tr8.lean` |
 | 27 | F1 (the jumps of the stable process) | C1, F5 | |
 
 ## Changes of statements
