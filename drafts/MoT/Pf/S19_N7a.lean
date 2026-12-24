@@ -1,5 +1,6 @@
 import MoT.Pf.S19_N7o
 import MoT.Pf.S19_N6
+import MoT.Pf.S19_N5
 
 /-!
 # 19.N19.7, first part: laws of the increments
@@ -45,7 +46,7 @@ def Reads (γ : ℝ) (e : Side) (u : ℝ) (g : Chain (DBead γ 1) → ℝ × ℝ
 
 theorem exists_reads (hγ : γ ∈ Ioo 0 2) (e : Side) (u : ℝ) (hu : 0 ≤ u) :
     ∃ g, Measurable g ∧ Reads γ e u g :=
-  n19_7_read γ hγ e u hu
+  MoT.Pf.S19_N5.lemma19_2_one γ hγ e u hu
 
 /-- The two halves at the time `a`, as random chains: each has the law of a half, they are independent, and they give the
 increments from `a`. -/

@@ -1,16 +1,17 @@
-import MoT.Pf.S23_T11
-import MoT.SrfGroup
+import MoT.Pf.S23_T10
+import MoT.Pf.S19_N5
 
 /-!
-# Theorem 23.3 from 23.T9 and 23.T10
+# Theorem 23.3 from 23.T9
 
-A **reduction**. It rests on three statements, taken as hypotheses:
+A **reduction**. It rests on two statements, taken as hypotheses:
 
 * 23.T9, part (i) (`MoT.Pf.S23_T11.T9`): curve and field, turned by the argument of `η(1)`, are a Borel function of `Z`;
-* 23.T9, part (ii) (`T9cap`): the same after the dilation which gives `η[-1,1]` capacity one;
-* 23.T10 (`T10`): each intrinsic half is a Borel function of its own increments, one function for each side.
+* 23.T9, part (ii) (`T9cap`): the same after the dilation which gives `η[-1,1]` capacity one.
 
-Each of the three clauses of `MoT.Sfc.thm23_3` comes from one of them, so no clause is left without a piece.
+23.T10 (`T10`: each intrinsic half is a Borel function of its own increments, one function for each side) follows from part
+(i) by `MoT.Pf.S23_T10.T10_half_decoder` and the reader of the increments, `MoT.Pf.S19_N5.lemma19_2_one` (19.N19.5).
+Each of the three clauses of `MoT.Sfc.thm23_3` comes from one of these, so no clause is left without a piece.
 -/
 
 set_option autoImplicit false
@@ -22,6 +23,7 @@ open IGBlueprint
 namespace MoT.Pf.S23_main
 
 open MoT.Sfc
+open MoT.Pf.S23_T10 (similar_similar undo)
 
 /-- 23.T9, part (ii). -/
 def T9cap : Prop :=
@@ -44,42 +46,12 @@ def T10 : Prop :=
         ∀ (a : ℝ) (e : Side), ∀ᵐ x ∂P, ∀ r, IsHalf γ (h x) (η x) a e r →
           beads γ r = G e (fun u => if 0 ≤ u then Z x (a + e.sign * u) - Z x a else 0)
 
-private theorem similar_similar (γ : ℝ) {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) (p : PlaneField × Contour) :
-    similar γ a (similar γ b p) = similar γ (b * a) p := by
-  refine Prod.ext ?_ ?_
-  · show chg γ ⊤ (mulChart a⁻¹) (chg γ ⊤ (mulChart b⁻¹) p.1) = chg γ ⊤ (mulChart (b * a)⁻¹) p.1
-    rw [chg_comp γ (conf_mul_plane (inv_ne_zero hb)) (conf_mul_plane (inv_ne_zero ha))]
-    congr 1
-    funext z
-    show b⁻¹ * (a⁻¹ * z) = (b * a)⁻¹ * z
-    rw [mul_inv, mul_assoc]
-  · show dilate a (dilate b p.2) = dilate (b * a) p.2
-    simp [dilate, mul_assoc, mul_comm]
+/-- 23.T10 holds, given 23.T9, part (i). -/
+theorem t10_of (h9 : MoT.Pf.S23_T11.T9) : T10 := fun γ hγ =>
+  MoT.Pf.S23_T10.T10_half_decoder γ hγ h9 fun e u hu => MoT.Pf.S19_N5.lemma19_2_one γ hγ e u hu
 
-private theorem similar_one (γ : ℝ) (p : PlaneField × Contour) : similar γ 1 p = p := by
-  refine Prod.ext ?_ ?_
-  · show chg γ ⊤ (fun z => (1 : ℂ)⁻¹ * z) p.1 = p.1
-    have : (fun z : ℂ => (1 : ℂ)⁻¹ * z) = id := by funext z; simp
-    rw [this, chg_id]
-  · show dilate 1 p.2 = p.2
-    simp [dilate]
-
-/-- A turn which is known is undone by a rotation. -/
-private theorem undo (γ : ℝ) {v : ℂ} (hv : v ≠ 0) {p q : PlaneField × Contour}
-    (h : similar γ ((starRingEnd ℂ) v / (‖v‖ : ℂ)) p = q) : ∃ θ : ℝ, p = similar γ (cis θ) q := by
-  set u : ℂ := (starRingEnd ℂ) v / (‖v‖ : ℂ) with hu
-  have hn : ‖u‖ = 1 := by
-    rw [hu, norm_div, RCLike.norm_conj, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.2 hv)]
-  have h0 : u ≠ 0 := norm_ne_zero_iff.1 (by rw [hn]; exact one_ne_zero)
-  have hc : cis u⁻¹.arg = u⁻¹ := by
-    have := Complex.norm_mul_exp_arg_mul_I u⁻¹
-    rw [norm_inv, hn, inv_one, Complex.ofReal_one, one_mul] at this
-    simpa [cis] using this
-  refine ⟨u⁻¹.arg, ?_⟩
-  rw [hc, ← h, similar_similar γ (inv_ne_zero h0) h0, mul_inv_cancel₀ h0, similar_one]
-
-/-- **Theorem 23.3** from 23.T9 and 23.T10. -/
-theorem thm23_3_of (h9 : MoT.Pf.S23_T11.T9) (h9c : T9cap) (h10 : T10) {Ω : Type} [MeasurableSpace Ω]
+/-- **Theorem 23.3** from 23.T9. -/
+theorem thm23_3_of (h9 : MoT.Pf.S23_T11.T9) (h9c : T9cap) {Ω : Type} [MeasurableSpace Ω]
     (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
     (hC : Coupled γ P h ξ) :
     let η := fun x => quantumCurve γ (h x) (ξ x)
@@ -105,7 +77,7 @@ theorem thm23_3_of (h9 : MoT.Pf.S23_T11.T9) (h9c : T9cap) (h10 : T10) {Ω : Type
       div_ne_zero ((map_ne_zero _).2 hx.1) (Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 hx.1))
     rw [similar_similar γ h0 hr0]
     exact e
-  · obtain ⟨G, hG, H'⟩ := h10 γ hγ
+  · obtain ⟨G, hG, H'⟩ := t10_of h9 γ hγ
     exact ⟨G e, hG e, H' P h ξ hC a e⟩
 
 end MoT.Pf.S23_main

@@ -1,4 +1,6 @@
 import MoT.Pf.S19_N7c
+import MoT.Pf.S17_N17W
+import MoT.Pf.S17_N17_3
 
 /-!
 # 19.N19.7, fourth part: the two colours are not perfectly correlated
@@ -156,7 +158,7 @@ theorem ac_bump (hγ : γ ∈ Ioo 0 2) {j : ℕ × ℕ} (hj : Inside j) :
     show tsupport (fb j) ⊆ _
     rw [tsupport_fb]
     exact fun z hz => ⟨(hj hz).1, (hj hz).2.ne⟩
-  refine ac_shift γ _ hγ hW f hf fun r _ => ?_
+  refine MoT.Pf.S17_N17W.ac_shift γ _ hγ hW f hf fun r _ => ?_
   have h0 : 0 ≤ ∫ θ in (0 : ℝ)..2 * π, -(fb j (circleMap 0 r θ)) :=
     intervalIntegral.integral_nonneg Real.two_pi_pos.le fun θ _ => neg_nonneg.2 (fb_nonpos j _)
   rw [intervalIntegral.integral_neg] at h0
@@ -171,11 +173,11 @@ theorem rel_shift {a b : ℝ} {j : ℕ × ℕ} {h : PlaneField} {ξ : Contour} (
     ∀ᵐ u : ℝ, Rel γ a b (shiftBy j h) (quantumCurve γ h ξ) u := by
   obtain ⟨hmt, hpr, τ, hτ0, hτ⟩ := hq
   set η := quantumCurve γ h ξ with hη
-  obtain ⟨τ', h0, hsymm, hclock⟩ := clock_withDensity γ (planeArea γ h) η τ hτ0 hpr.1 hmt (fb j) (cont_fb j)
+  obtain ⟨τ', h0, hsymm, hclock⟩ := MoT.Pf.S17_N17W.clock_withDensity γ (planeArea γ h) η τ hτ0 hpr.1 hmt (fb j) (cont_fb j)
     (compact_fb j)
   have hη' : quantumCurve γ (shiftBy j h) ξ = retime η τ' := by
     show clocked (planeArea γ (h + regular ⊤ (fb j))) ξ = _
-    rw [planeArea_add γ h hA (fb j) (cont_fb j) (compact_fb j)]
+    rw [MoT.Pf.S17_N17W.planeArea_add γ h hA (fb j) (cont_fb j) (compact_fb j)]
     rw [← hclock, ← hτ]
   have e1 : η = retime ξ τ.symm := by
     conv_rhs => rw [hτ]
@@ -441,7 +443,7 @@ theorem degenerate_false (hγ : γ ∈ Ioo 0 2) {a b : ℝ} (hab : a ≠ 0 ∨ b
       exact (ae_cone_area hγ hW).mono fun c hc => hc.1
     exact ae_of_ae_map hC.field.1 h1
   obtain ⟨y, h1, h2, h3, h4, h5, h6⟩ := (hH.and (hatArea.and (harea.and
-    ((quantum_clock γ hγ (P0 γ) Prod.fst Prod.snd hC).and ((ae_good_ae hγ hC).and H))))).exists
+    ((MoT.Pf.S17_N17_3.quantum_clock γ hγ (P0 γ) Prod.fst Prod.snd hC).and ((ae_good_ae hγ hC).and H))))).exists
   obtain ⟨hmt, hpr, -, -, h00, τ, -, hτ0, hτ⟩ := h4
   simp only [eta] at h5
   set c := quantumCurve γ y.1 y.2 with hc

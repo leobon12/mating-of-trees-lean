@@ -3,9 +3,9 @@ import MoT.Pf.S17_N17_2
 import MoT.Pf.S19_N5a
 
 /-!
-# 19.N19.7, second part: independence, stationarity, reversal
+# 19.N19.7, second part: independence, stationarity, the reversed setting
 
-The increments satisfy the hypotheses of 19.N19.6, and the two colours have the same variance, by reversing time.
+The increments satisfy the hypotheses of 19.N19.6. Reversal of time keeps the coupled setting.
 -/
 
 set_option autoImplicit false
@@ -176,44 +176,5 @@ theorem clocked_rev (μ : Measure ℂ) (c : Contour) (τ : ℝ ≃o ℝ) (hτ : 
   unfold clocked
   rw [h1, h2]
   simp only [retime, Function.comp_def, neg_neg]
-
-theorem ae_Dx_rev (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (u : ℝ) :
-    ∀ᵐ x ∂P, Dx γ h (fun x => retime (ξ x) fun t => -t) 0 u x = (Dx γ h ξ 0 (-u) x).swap := by
-  filter_upwards [quantum_clock γ hγ P h ξ hC, n19_7_rev γ hγ P h ξ hC (-u),
-    n19_7_rev γ hγ P h ξ hC 0] with x hq h1 h2
-  obtain ⟨-, -, -, -, -, τ, hτ, h0, -⟩ := hq
-  have e : quantumCurve γ (h x) (retime (ξ x) fun t => -t)
-      = retime (quantumCurve γ (h x) (ξ x)) fun t => -t := clocked_rev _ _ τ hτ h0
-  simp only [neg_neg] at h1
-  simp only [neg_zero] at h2
-  have key : ∀ i, increment γ (h x) (retime (quantumCurve γ (h x) (ξ x)) fun t => -t) i 0 u
-      = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i.opp 0 (-u) := by
-    intro i
-    unfold increment
-    rw [h1 i, h2 i]
-  show D γ (h x) (quantumCurve γ (h x) (retime (ξ x) fun t => -t)) 0 u
-    = (D γ (h x) (quantumCurve γ (h x) (ξ x)) 0 (-u)).swap
-  rw [e]
-  exact Prod.ext (key .left) (key .right)
-
-/-- The two colours have the same variance. -/
-theorem var_eq (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
-    ∫ x, (Dx γ h ξ 0 1 x).1 ^ 2 ∂P = ∫ x, (Dx γ h ξ 0 1 x).2 ^ 2 ∂P := by
-  have hC' := coupled_rev hγ hC
-  have h1 := (identDistrib_Dx hγ hC' hC (s := 0) (t := 1) (s' := 0) (t' := 1) zero_le_one rfl).comp
-    (u := fun p : ℝ × ℝ => p.1 ^ 2) (by fun_prop)
-  have h2 := (identDistrib_Dx hγ hC hC (s := -1) (t := 0) (s' := 0) (t' := 1) (by norm_num) (by norm_num)).comp
-    (u := fun p : ℝ × ℝ => p.2 ^ 2) (by fun_prop)
-  have i1 := h1.integral_eq
-  have i2 := h2.integral_eq
-  simp only [Function.comp_apply] at i1 i2
-  rw [← i1, ← i2]
-  refine integral_congr_ae ?_
-  filter_upwards [ae_Dx_rev hγ hC 1, ae_add hγ hC (-1) 0 (-1)] with x hx ha
-  have h0 : Dx γ h ξ (-1) (-1) x = 0 := by
-    simp [Dx, D, increment_self, Prod.ext_iff]
-  rw [h0] at ha
-  have h3 : Dx γ h ξ 0 (-1) x = -Dx γ h ξ (-1) 0 x := eq_neg_of_add_eq_zero_right ha.symm
-  simp only [hx, Prod.fst_swap, h3, Prod.snd_neg, neg_sq]
 
 end MoT.Pf.S19_N7
