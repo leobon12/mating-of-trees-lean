@@ -19,8 +19,14 @@ Last change: 2026-12-24, by group L.
 
 | What | State |
 |---|---|
-| Map of the proof: every numbered statement, what it needs, the length of its proof, what the libraries already give; from it a proposal for an even division | in work since 24 December |
-| First draft of the definitions and of the 19 statements in Lean, for reading by group A before they are frozen | next, when the map says which definitions the libraries have |
+| Map of the proof: every numbered statement, what it needs, the length of its proof, what the *Imaginary Geometry* library gives; from it a proposal for an even division | in work since 24 December |
+| Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | in work since 24 December, twelve readers |
+| Which classical theorems, and which parts of the quantum zipper library, are there, need a bridge or are missing | in work since 24 December |
+| First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December |
+| The same for items 1.14 to 1.19 | when the definitions of the surfaces are there |
+
+These are readings, definitions and statements. Nobody of group L proves a statement of the text before the
+division is agreed.
 
 ## Group A is working on
 
