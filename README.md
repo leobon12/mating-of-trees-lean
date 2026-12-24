@@ -6,17 +6,16 @@ is the same thing as two random continuum trees glued along their branches, a "m
 of correlated Brownian motions, and this pair determines both the surface and the curve. On the way they show how such
 surfaces can be cut along SLE curves and welded back together.
 The 19 numbered items of Section 1 of the paper are proved here, in Lean 4, all but the last sentence of Remark 1.12. The
-proof has 98 numbered statements of its own; 78 of them are covered so far, 17 are in work and 3 are open,
-to be decided.
+proof has 98 numbered statements of its own; 78 of them are covered so far and 20 are in work.
 
 This repository is for a formalization in Lean 4 of Section 1 of Bertrand Duplantier, Jason Miller and
 Scott Sheffield, *Liouville quantum gravity as a mating of trees*
 ([arXiv:1409.7055v4](https://arxiv.org/abs/1409.7055v4)): all 19 numbered items, with the corrections and
 qualifications that the proof in [`paper/`](paper) makes to them. The last sentence of Remark 1.12, on the Euclidean analogue of
-Holden and Sun (statements 23.4 to 23.6 of the proof), is open, to be decided.
+Holden and Sun (statements 23.4 to 23.6 of the proof), is in work.
 
-**State (24 December 2026):** 157 Lean statements proved; 78 of 98 numbered statements covered, 17 in work and 3 open, to be decided.
-The goal is that nothing is assumed beyond Mathlib. The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
+**State (24 December 2026):** 157 Lean statements proved; 78 of 98 numbered statements covered, 20 in work. The goal is
+that nothing is assumed beyond Mathlib. The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
 groups. [`OPEN.md`](OPEN.md) lists the 157 statements: 22 for the 19 items, 94 for numbered statements of the proof, and
 41 for statements in its running text. There is no `sorry`, and the only axioms are Lean's three standard ones. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
 their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
@@ -37,7 +36,7 @@ The names are in the namespace `MoT.Items`. All are proved with no axiom beyond 
 | 1.9 | cone and space-filling curve: Brownian motion | [`item_1_9`](MoT/ItemsB.lean) |
 | 1.10 | the covariance for all κ′ > 4 | [`item_1_10`](MoT/ItemsB.lean) |
 | 1.11 | the pair of lengths determines everything; each half; the scale | [`item_1_11`](MoT/ItemsB.lean), [`item_1_11_halves`](MoT/ItemsB.lean), [`item_1_11_scale`](MoT/ItemsB.lean) |
-| 1.12 | observations on a mesh; last sentence open, to be decided | [`item_1_12`](MoT/ItemsB.lean) |
+| 1.12 | observations on a mesh; last sentence in work | [`item_1_12`](MoT/ItemsB.lean) |
 | 1.13 | ancestor free times: stable processes, and the Brownian case | [`item_1_13`](MoT/ItemsB.lean), [`item_1_13_brownian`](MoT/ItemsB.lean) |
 | 1.14 | forested wedges; the glued space; left and right | [`item_1_14`](MoT/ItemsC.lean), [`item_1_14_quotient`](MoT/ItemsC.lean), [`item_1_14_sides`](MoT/ItemsC.lean) |
 | 1.15 | two forested lines make a wedge | [`item_1_15`](MoT/ItemsC.lean) |
@@ -46,9 +45,9 @@ The names are in the namespace `MoT.Items`. All are proved with no axiom beyond 
 | 1.18 | the quantum zipper for SLE_κ′ | [`item_1_18`](MoT/ItemsD.lean) |
 | 1.19 | the changes of the lengths | [`item_1_19`](MoT/ItemsD.lean) |
 
-## In work, and open
+## In work
 
-The numbered statements of the proof which are in work, and those which are open, to be decided:
+The numbered statements of the proof which are in work:
 
 - 11.5: convergence of the slit charts, in work
 - 11.7: SLE tends to critical curve, in work
@@ -60,9 +59,9 @@ The numbered statements of the proof which are in work, and those which are open
 - 15.2: law of chain along arm, in work
 - 15.3: chain along arm, second limit, in work
 - 18.2: heights where flow lines meet, in work
-- 23.4: reconstruction in the Euclidean setting, open, to be decided
-- 23.5: chaos on the chord's content, open, to be decided
-- 23.6: Minkowski lengths determine the curve, open, to be decided
+- 23.4: reconstruction in the Euclidean setting, in work
+- 23.5: chaos on the chord's content, in work
+- 23.6: Minkowski lengths determine the curve, in work
 - 24.7: common cap after bank record, in work
 - 24.8: two disk rays agreeing locally, in work
 - 24.9: interval images determined by field, in work
@@ -82,7 +81,7 @@ The comment above each item says it in full. In short:
 - **1.9** a half is cut open along its banks; the curve in the past half is read backwards.
 - **1.10** the whole range, also κ′ > 8.
 - **1.11** the scale of the embedding is fixed (`item_1_11_scale`); `item_1_11_halves` is an addition.
-- **1.12** the last sentence, on a theorem of another paper, is open, to be decided.
+- **1.12** the last sentence, on a theorem of another paper, is in work.
 - **1.13** the range of γ is that of Section 1.4.2 of the paper.
 - **1.14** two clauses are added which show that the definition does not depend on auxiliary data; the gluing is
   constructed, and the weight in the left and right statement is positive.
@@ -127,7 +126,7 @@ Earlier Lean on mating of trees is not used.
 
 The commit of the first library is in `lakefile.lean`, the commit of the others in `check.sh`. Lean version: see `lean-toolchain`, the same as there.
 
-What is in work or open, and where clauses of the text stand in further theorems, is in [`docs/SCOPE.md`](docs/SCOPE.md).
+What is in work, and where clauses of the text stand in further theorems, is in [`docs/SCOPE.md`](docs/SCOPE.md).
 Who does what is in [`docs/TWO-GROUPS.md`](docs/TWO-GROUPS.md).
 
 ## License

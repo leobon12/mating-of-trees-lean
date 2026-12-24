@@ -1,6 +1,6 @@
 # Scope
 
-157 Lean statements proved; 78 of 98 numbered statements covered, 17 in work and 3 open, to be decided:
+157 Lean statements proved; 78 of 98 numbered statements covered, 20 in work:
 
 - 11.5: convergence of the slit charts, in work
 - 11.7: SLE tends to critical curve, in work
@@ -12,9 +12,9 @@
 - 15.2: law of chain along arm, in work
 - 15.3: chain along arm, second limit, in work
 - 18.2: heights where flow lines meet, in work
-- 23.4: reconstruction in the Euclidean setting, open, to be decided
-- 23.5: chaos on the chord's content, open, to be decided
-- 23.6: Minkowski lengths determine the curve, open, to be decided
+- 23.4: reconstruction in the Euclidean setting, in work
+- 23.5: chaos on the chord's content, in work
+- 23.6: Minkowski lengths determine the curve, in work
 - 24.7: common cap after bank record, in work
 - 24.8: two disk rays agreeing locally, in work
 - 24.9: interval images determined by field, in work
