@@ -1,11 +1,13 @@
 import MoT.Pf.S18_N4c
 import MoT.Anc3Def
 import MoT.SrfFan
+import MoT.Pf.S17_N17_6
+import MoT.Pf.S17_RerootAC
 
 /-!
 # 18.N18.4: what the proof uses and does not prove
 
-Five statements, stated here and **not proved**. Besides them, the proof of `n18_4` uses `MoT.Sfc.quantum_clock` and
+Five statements. `rerooting` and `reroot_ac` are proved, the other three are **not proved**. Besides them, the proof of `n18_4` uses `MoT.Sfc.quantum_clock` and
 `MoT.Anc.anc_16_1` (through
 `anc_16_1_outward`), which are stated in their own files.
 
@@ -55,13 +57,15 @@ theorem rerooting {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 
       (∀ t, MeasurePreserving (fun p => shiftPair γ (a t p) p t) (P.map Z) (P.map Z)) ∧
       AEMeasurable (fun w : ℝ × (PlaneField × Contour) => shiftPair γ (a w.1 w.2) w.2 w.1)
         (volume.prod (P.map Z)) := by
-  sorry
+  intro Z
+  obtain ⟨hZ, a, ha, hT, hm⟩ := MoT.Pf.S17_N17_6.n17_6_flow γ hγ P h ξ hC
+  exact ⟨hZ, a, ha, fun t => (hT t).2, hm⟩
 
 /-- For a fixed quantum time `t`, what holds for almost every area-time contour holds for the contour re-rooted at `t`. -/
 theorem reroot_ac {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
     (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (t : ℝ) (p : Contour → Prop) (hp : ∀ᵐ c ∂curveLaw γ, p c) :
-    ∀ᵐ x ∂P, p (clocked volume (reroot (quantumCurve γ (h x) (ξ x)) t)) := by
-  sorry
+    ∀ᵐ x ∂P, p (clocked volume (reroot (quantumCurve γ (h x) (ξ x)) t)) :=
+  MoT.Pf.S17_RerootAC.reroot_ac γ hγ P h ξ hC t p hp
 
 /-- The walks from the first visits of deterministic points. -/
 theorem walks_at_marks {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
