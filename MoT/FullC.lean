@@ -1,6 +1,4 @@
-import MoT.SfcItems
-import MoT.SfcInverse
-import MoT.SkBJoin
+import MoT.Sk22Join
 
 /-!
 # Items 1.9, 1.11, 1.12 and the numbers 19.2, 19.3, 23.3 of the text: all times at once, the clock, one map for all couplings
@@ -91,7 +89,7 @@ theorem item1_11 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
       ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
         let η := fun x => quantumCurve γ (h x) (ξ x)
         ∀ᵐ x ∂P, ∃ θ : ℝ, (h x, η x) = similar γ (cis θ) (G (lengthPair γ (h x) (η x))) := by
-  obtain ⟨G, hG, H⟩ := Sfc.item1_11 γ hγ _ _ _ (coupled_prod hγ)
+  obtain ⟨G, hG, H⟩ := MoT.Pf.SfcItem9.item1_11 γ hγ _ _ _ (coupled_prod hγ)
   exact ⟨G, hG, fun P h ξ hC => every_coupling hC H⟩
 
 /-- **Item 1.12**: for every bounded Borel test `f` the functions `g n` of the observations at the times `j/n` are chosen before the coupling. -/
@@ -102,9 +100,9 @@ theorem item1_12_mesh (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (f : DSphere γ 1 → �
         let Z := fun x => lengthPair γ (h x) (η x)
         Tendsto (fun n : ℕ => eLpNorm (fun x => f (onSphere₁ γ (h x) (η x)) - g n fun j => Z x (j / n)) 2 P) atTop (𝓝 0) := by
   have h0 := coupled_prod hγ
-  obtain ⟨g, hg, H⟩ := Sfc.item1_12_mesh γ hγ _ _ _ h0 f hf hb
+  obtain ⟨g, hg, H⟩ := MoT.Pf.SfcItem12.item1_12_mesh γ hγ _ _ _ h0 f hf hb
   refine ⟨g, hg, fun P h ξ hC => ?_⟩
-  obtain ⟨σ, r, -, -, H3⟩ := Sfc.thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H3⟩ := MoT.SkB.thm19_3 γ hγ
   refine H.congr fun n => ?_
   let D : PlaneField × Contour → ℝ := fun y => f (onSphere₁ γ y.1 (quantumCurve γ y.1 y.2)) -
     g n fun j => lengthPair γ y.1 (quantumCurve γ y.1 y.2) (j / n)
@@ -132,7 +130,7 @@ theorem thm19_3_half (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (a : ℝ) (e : Side) :
         let η := fun x => quantumCurve γ (h x) (ξ x)
         let Z := fun x => lengthPair γ (h x) (η x)
         ∀ᵐ x ∂P, ∀ r, IsHalf γ (h x) (η x) a e r → ∀ u, 0 ≤ u → g (beads γ r) u = Z x (a + e.sign * u) - Z x a := by
-  obtain ⟨σ, r, -, -, H⟩ := Sfc.thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H⟩ := MoT.SkB.thm19_3 γ hγ
   obtain ⟨g, hg, H⟩ := (H _ _ _ (coupled_prod hγ)).2.2.2 a e
   exact ⟨g, hg, fun P h ξ hC => every_coupling hC H⟩
 
@@ -155,7 +153,7 @@ theorem thm23_3 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
         let Z := fun x => lengthPair γ (h x) (η x)
         ∀ᵐ x ∂P, ∀ r, IsHalf γ (h x) (η x) a e r →
           beads γ r = G (fun u => if 0 ≤ u then Z x (a + e.sign * u) - Z x a else 0) := by
-  obtain ⟨⟨G, hG, H⟩, ⟨G', hG', H'⟩, H''⟩ := Sfc.thm23_3 γ hγ _ _ _ (coupled_prod hγ)
+  obtain ⟨⟨G, hG, H⟩, ⟨G', hG', H'⟩, H''⟩ := MoT.Pf.S23_3.thm23_3 γ hγ _ _ _ (coupled_prod hγ)
   refine ⟨⟨G, hG, fun P h ξ hC => every_coupling hC H⟩, ⟨G', hG', fun P h ξ hC => every_coupling hC H'⟩, fun a e => ?_⟩
   obtain ⟨g, hg, H⟩ := H'' a e
   exact ⟨g, hg, fun P h ξ hC => every_coupling hC H⟩

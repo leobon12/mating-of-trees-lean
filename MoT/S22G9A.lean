@@ -1,8 +1,6 @@
 import MoT.Sk22Test
-import MoT.S03S2A
 import MoT.Pf.S22_G1l
 import MoT.Sec22G8Def
-import MoT.SrfGroup
 
 /-!
 # 22.G9, part A: the first piece normalized to diameter one (`31-comparison.tex` 1-43, 121-127)

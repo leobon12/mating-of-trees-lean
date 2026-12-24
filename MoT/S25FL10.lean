@@ -47,7 +47,7 @@ theorem n25_Fl10 : ∀ {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] (hγ : γ ∈
           ∀ u v : ℝ≥0, o ≤ u → u < v → v ≤ e → (θ u = θ v ↔ ∃ c d, IsGap A c d ∧ c ≤ u ∧ v ≤ d) := by
   intro γ Ω _ hγ P h ξ hC a
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
-  obtain ⟨σ, r, -, -, h19⟩ := thm19_3 γ hγ'
+  obtain ⟨σ, r, -, -, h19⟩ := MoT.SkB.thm19_3 γ hγ'
   filter_upwards [MoT.S25BRC.n25_Fl2_beads hγ P h ξ hC a, MoT.S25J.n25_J1 hγ P h ξ hC a, MoT.S25FL7.n25_Fl7 hγ P h ξ hC a, MoT.S25FL9.n25_Fl9 hγ P h ξ hC a, MoT.S25J.n25_J2 hγ P h ξ hC a,
     beads_disjoint hγ' P h ξ hC a, (h19 P h ξ hC).2.1] with x hF2 hJ1 hF7 hF9 hJ2 hdis hZ
   intro η A D p F o e β hb

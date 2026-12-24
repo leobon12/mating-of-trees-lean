@@ -1,5 +1,6 @@
 import MoT.Pf.S20_N20_3e
 import MoT.Pf.S20_N20_3f
+import MoT.SkBJoin
 
 /-!
 # Node 20.N20.3: no jump at the merger
@@ -166,7 +167,7 @@ theorem n20_3 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2)
   -- almost sure facts of the pair
   have hgood : ∀ᵐ c ∂lam, c.atArea ∧ c.centered := curveLaw_good hγ
   have hatc : ∀ᵐ p ∂μ, p.2.atArea ∧ p.2.centered := Measure.quasiMeasurePreserving_snd.ae hgood
-  obtain ⟨σ, ρ, -, -, h19⟩ := thm19_3 γ hγ
+  obtain ⟨σ, ρ, -, -, h19⟩ := MoT.SkB.thm19_3 γ hγ
   obtain ⟨hBM, hpair, -, -⟩ := h19 μ Prod.fst Prod.snd hC'
   have hSp : ∀ᵐ p ∂μ, Sample γ p.2 z p.1 := by
     filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ μ Prod.fst Prod.snd hC', hpair,

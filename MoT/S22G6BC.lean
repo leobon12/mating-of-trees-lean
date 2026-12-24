@@ -1,6 +1,4 @@
 import MoT.S22G6BB
-import MoT.SkBDef
-import MoT.Sk04Def
 
 /-!
 # 22.G6b, part C: the bank points and the running minimum, for one sample

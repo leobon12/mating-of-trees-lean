@@ -3,19 +3,13 @@
 This list is written by a program. In this tree the word `sorry` stands only at the statements of this list, once at each. Everything
 else is proved from them.
 
-**6 open statements.** Of 157 numbered statements 120 are proved completely, 37 rest on open ones.
+**0 open statements.** Of 157 numbered statements 157 are proved completely, 0 rest on open ones.
 
 "Id" is the number of the piece in the table of the whole proof (`docs/map.tsv`), or the number in the text. "Above" is the number of the
 numbered statements which rest on the open one (a numbered statement which is open itself counts too).
 
 | Above | Id | Lean name | File | What it says |
 |---|---|---|---|---|
-| 34 | 19.N19.7 | `MoT.Sfc.thm19_3` | `MoT/SfcConeDef.lean` | Theorem 19.3. The increments of length have a continuous version, a two-sided Brownian motion with covariance `σ² ((1, r), (r, 1))`, `σ > 0`, `-1 < r < 1`, where `σ` and `r` depend on `γ` only. |
-| 30 | 21._H2o | `MoT.Sec21H.h21_2_banks` | `MoT/Pf/S21_H2o.lean` | The banks at a time. Every block has a chart; for every choice of charts and both colours, every block is as in `BankChart`, and the banks leave no length of the walk. |
-| 22 | 23.T9 | `MoT.Sec23.t23_9` | `MoT/Sec23T9.lean` | Part (i): the pair turned so that `η(1) > 0` is one Borel function of the pair of lengths. |
-| 1 | item 1.11 | `MoT.Sfc.item1_11` | `MoT/SfcItems.lean` | Item 1.11 (Theorem): in the setting of 1.9 the pair `(L, R)` determines the curve and the field up to a rotation about the origin, when the scale of the embedding is fixed. |
-| 1 | item 1.12 | `MoT.Sfc.item1_12_mesh` | `MoT/SfcItems.lean` | Item 1.12 (Remark), without its last sentence on the Euclidean analogue: the observations of `(L, R)` at the times `j/n` are enough in the limit. |
-| 1 | 23.3 | `MoT.Sfc.thm23_3` | `MoT/SfcInverse.lean` | Theorem 23.3, item 1.11 with the convention on the scale. The path `Z` alone determines, by one Borel function, (i) field and curve in the embedding of `coneField`, whose scale is read from the field, up to a rotation; hence in every embedding up to a similarity fixing `0` and `∞`; (ii) the same after the scaling which gives … |
 
 ## The numbered statements
 
@@ -34,18 +28,18 @@ numbered statements which rest on the open one (a numbered statement which is op
 | `MoT.Top.item_1_6` | `MoT/TopStatements.lean` | proved |
 | `MoT.Top.item_1_7` | `MoT/TopStatements.lean` | proved |
 | `MoT.Top.item_1_8` | `MoT/TopStatements.lean` | proved |
-| `MoT.Sfc.item1_9` | `MoT/SfcItems.lean` | rests on 19.N19.7, 21._H2o |
-| `MoT.Sfc.item1_10` | `MoT/SfcItems.lean` | rests on 19.N19.7, 21._H2o |
-| `MoT.Sfc.item1_11` | `MoT/SfcItems.lean` | open itself |
-| `MoT.Sfc.item1_11_scale` | `MoT/SfcItems.lean` | rests on 19.N19.7, 21._H2o |
-| `MoT.Sfc.item1_12_mesh` | `MoT/SfcItems.lean` | open itself |
+| `MoT.Sfc.item1_9` | `MoT/SfcItemsB.lean` | proved |
+| `MoT.Sfc.item1_10` | `MoT/SfcItemsB.lean` | proved |
+| `MoT.Sfc.item1_11` | `MoT/SfcItems.lean` | proved |
+| `MoT.Sfc.item1_11_scale` | `MoT/SfcItems.lean` | proved |
+| `MoT.Sfc.item1_12_mesh` | `MoT/SfcItems.lean` | proved |
 | `MoT.Lev.item_1_13` | `MoT/LevCone.lean` | proved |
 | `MoT.For.item1_14` | `MoT/ForItems.lean` | proved |
-| `MoT.For.item1_15` | `MoT/ForItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.For.item1_16` | `MoT/ForItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.For.item1_17` | `MoT/ForItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.item1_18` | `MoT/ZipItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.item1_19` | `MoT/ZipItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
+| `MoT.For.item1_15` | `MoT/ForItems.lean` | proved |
+| `MoT.For.item1_16` | `MoT/ForItems.lean` | proved |
+| `MoT.For.item1_17` | `MoT/ForItems.lean` | proved |
+| `MoT.Zip.item1_18` | `MoT/ZipItems.lean` | proved |
+| `MoT.Zip.item1_19` | `MoT/ZipItems.lean` | proved |
 | `MoT.Lev.lemma_2_1` | `MoT/LevRegen.lean` | proved |
 | `MoT.Lev.lemma_2_2` | `MoT/LevRegen.lean` | proved |
 | `MoT.Lev.lemma_2_2_cadlag` | `MoT/LevGood.lean` | proved |
@@ -129,55 +123,55 @@ numbered statements which rest on the open one (a numbered statement which is op
 | `MoT.Sfc.thm17_1` | `MoT/SfcCone.lean` | proved |
 | `MoT.Sfc.lemma18_1` | `MoT/SfcCone.lean` | proved |
 | `MoT.Sfc.prop19_1` | `MoT/SfcCone.lean` | proved |
-| `MoT.Sfc.lemma19_2` | `MoT/SfcCone.lean` | rests on 19.N19.7, 21._H2o |
+| `MoT.Sfc.lemma19_2` | `MoT/SfcCone.lean` | proved |
 | `MoT.Sfc.lemma19_2_bead` | `MoT/SfcCone.lean` | proved |
-| `MoT.Sfc.thm19_3` | `MoT/SfcConeDef.lean` | open itself |
-| `MoT.Sfc.thm20_1` | `MoT/SfcInverse.lean` | rests on 19.N19.7 |
-| `MoT.Pf.S21_main.thm21_1` | `MoT/Pf/S21_main.lean` | rests on 19.N19.7 |
-| `MoT.Pf.S21_main.thm21_2` | `MoT/Pf/S21_main.lean` | rests on 19.N19.7 |
+| `MoT.Sfc.thm19_3` | `MoT/SfcCone.lean` | proved |
+| `MoT.Sfc.thm20_1` | `MoT/SfcInverse.lean` | proved |
+| `MoT.Pf.S21_main.thm21_1` | `MoT/Pf/S21_main.lean` | proved |
+| `MoT.Pf.S21_main.thm21_2` | `MoT/Pf/S21_main.lean` | proved |
 | `MoT.Sk22.thm22_1` | `MoT/Sk22Join.lean` | proved |
-| `MoT.Sk22.thm22_2` | `MoT/Sk22Join.lean` | rests on 19.N19.7, 21._H2o |
+| `MoT.Sk22.thm22_2` | `MoT/Sk22Join.lean` | proved |
 | `MoT.Pf.S21_main.thm23_1` | `MoT/Pf/S21_main.lean` | proved |
 | `MoT.Pf.S21_main.thm23_2` | `MoT/Pf/S21_main.lean` | proved |
-| `MoT.Sfc.thm23_3` | `MoT/SfcInverse.lean` | open itself |
+| `MoT.Sfc.thm23_3` | `MoT/SfcInverse.lean` | proved |
 | `MoT.Lev.lemma_24_1` | `MoT/LevRecord.lean` | proved |
 | `MoT.Lev.lemma_24_2` | `MoT/LevRecord.lean` | proved |
-| `MoT.Sk24.thm24_3` | `MoT/Sk24Join.lean` | rests on 19.N19.7, 21._H2o |
+| `MoT.Sk24.thm24_3` | `MoT/Sk24Join.lean` | proved |
 | `MoT.Sk24t.thm24_4` | `MoT/Sk24tJoin.lean` | proved |
 | `MoT.S33P1.prop24_5` | `MoT/S33P1N245.lean` | proved |
 | `MoT.Sk24t.thm24_6` | `MoT/Sk24tJoin.lean` | proved |
 | `MoT.Sk25.thm25_1` | `MoT/Sk25Join.lean` | proved |
-| `MoT.Sk25.thm25_2` | `MoT/Sk25JoinB.lean` | rests on 19.N19.7, 21._H2o |
-| `MoT.Sk26t.thm26_1` | `MoT/Sk26tJoin.lean` | rests on 19.N19.7, 21._H2o |
+| `MoT.Sk25.thm25_2` | `MoT/Sk25JoinB.lean` | proved |
+| `MoT.Sk26t.thm26_1` | `MoT/Sk26tJoin.lean` | proved |
 | `MoT.Sk26.thm26_2` | `MoT/Sk26Join.lean` | proved |
 | `MoT.Lev.lemma_27_1` | `MoT/LevTree.lean` | proved |
 | `MoT.Lev.lemma_27_2` | `MoT/LevTree.lean` | proved |
 | `MoT.Lev.lemma_27_2_time` | `MoT/LevTree.lean` | proved |
-| `MoT.For.prop27_3` | `MoT/ForItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
+| `MoT.For.prop27_3` | `MoT/ForItems.lean` | proved |
 | `MoT.For.lemma27_4` | `MoT/ForItems.lean` | proved |
 | `MoT.For.lemma27_4_double` | `MoT/ForItems.lean` | proved |
 | `MoT.For.lemma27_4_wedge` | `MoT/ForItems.lean` | proved |
 | `MoT.For.lemma27_5` | `MoT/ForItems.lean` | proved |
 | `MoT.Lev.lemma_27_5_stable` | `MoT/LevTree.lean` | proved |
-| `MoT.For.thm27_6` | `MoT/ForItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
+| `MoT.For.thm27_6` | `MoT/ForItems.lean` | proved |
 | `MoT.For.thm28_1` | `MoT/ForItems.lean` | proved |
-| `MoT.For.thm28_1_forest` | `MoT/ForItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.For.thm28_2` | `MoT/ForItems.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.lemma29_1` | `MoT/ZipSweep.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.lemma29_2_perimeter` | `MoT/ZipSweep.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.thm31_1` | `MoT/ZipSweep.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.thm31_1_sides` | `MoT/ZipItemsBase.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
+| `MoT.For.thm28_1_forest` | `MoT/ForItems.lean` | proved |
+| `MoT.For.thm28_2` | `MoT/ForItems.lean` | proved |
+| `MoT.Zip.lemma29_1` | `MoT/ZipSweep.lean` | proved |
+| `MoT.Zip.lemma29_2_perimeter` | `MoT/ZipSweep.lean` | proved |
+| `MoT.Zip.thm31_1` | `MoT/ZipSweep.lean` | proved |
+| `MoT.Zip.thm31_1_sides` | `MoT/ZipItemsBase.lean` | proved |
 | `MoT.Lev.lemma_32_1` | `MoT/LevLadder.lean` | proved |
 | `MoT.Zip.lemma33_1` | `MoT/ZipSweep.lean` | proved |
-| `MoT.Zip.prop33_2` | `MoT/ZipSweep.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.lemma34_1` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.lemma34_1_arcs` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.prop34_2` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.lemma35_1` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.thm35_2_law` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.thm35_2_lengths` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.thm35_2_unzip` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
-| `MoT.Zip.thm35_2_zip` | `MoT/ZipSlide.lean` | rests on 19.N19.7, 21._H2o, 23.T9 |
+| `MoT.Zip.prop33_2` | `MoT/ZipSweep.lean` | proved |
+| `MoT.Zip.lemma34_1` | `MoT/ZipSlide.lean` | proved |
+| `MoT.Zip.lemma34_1_arcs` | `MoT/ZipSlide.lean` | proved |
+| `MoT.Zip.prop34_2` | `MoT/ZipSlide.lean` | proved |
+| `MoT.Zip.lemma35_1` | `MoT/ZipSlide.lean` | proved |
+| `MoT.Zip.thm35_2_law` | `MoT/ZipSlide.lean` | proved |
+| `MoT.Zip.thm35_2_lengths` | `MoT/ZipSlide.lean` | proved |
+| `MoT.Zip.thm35_2_unzip` | `MoT/ZipSlide.lean` | proved |
+| `MoT.Zip.thm35_2_zip` | `MoT/ZipSlide.lean` | proved |
 
 ## Further theorems
 
@@ -191,25 +185,25 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.Full.compare_nonvacuous` | `MoT/FullVD.lean` | proved |
 | `MoT.Full.exists_good_dilation` | `MoT/FullVD.lean` | proved |
 | `MoT.Full.exists_normalized` | `MoT/FullVD.lean` | proved |
-| `MoT.Full.item1_10_any` | `MoT/FullEF.lean` | rests on 2 open statements |
-| `MoT.Full.item1_11` | `MoT/FullC.lean` | rests on 1 open statement |
-| `MoT.Full.item1_11_any` | `MoT/FullEJ.lean` | rests on 2 open statements |
-| `MoT.Full.item1_12_any` | `MoT/FullEJ.lean` | rests on 2 open statements |
-| `MoT.Full.item1_12_mesh` | `MoT/FullC.lean` | rests on 2 open statements |
+| `MoT.Full.item1_10_any` | `MoT/FullEF.lean` | proved |
+| `MoT.Full.item1_11` | `MoT/FullC.lean` | proved |
+| `MoT.Full.item1_11_any` | `MoT/FullEJ.lean` | proved |
+| `MoT.Full.item1_12_any` | `MoT/FullEJ.lean` | proved |
+| `MoT.Full.item1_12_mesh` | `MoT/FullC.lean` | proved |
 | `MoT.Full.item1_13` | `MoT/FullD.lean` | proved |
 | `MoT.Full.item1_14` | `MoT/FullE.lean` | proved |
-| `MoT.Full.item1_15_every` | `MoT/FullE.lean` | rests on 3 open statements |
-| `MoT.Full.item1_16` | `MoT/FullE.lean` | rests on 3 open statements |
+| `MoT.Full.item1_15_every` | `MoT/FullE.lean` | proved |
+| `MoT.Full.item1_16` | `MoT/FullE.lean` | proved |
 | `MoT.Full.item1_16_all` | `MoT/FullE.lean` | proved |
-| `MoT.Full.item1_16_any` | `MoT/FullEQ.lean` | rests on 3 open statements |
-| `MoT.Full.item1_16_chain` | `MoT/FullEP.lean` | rests on 3 open statements |
-| `MoT.Full.item1_17` | `MoT/FullE.lean` | rests on 3 open statements |
+| `MoT.Full.item1_16_any` | `MoT/FullEQ.lean` | proved |
+| `MoT.Full.item1_16_chain` | `MoT/FullEP.lean` | proved |
+| `MoT.Full.item1_17` | `MoT/FullE.lean` | proved |
 | `MoT.Full.item1_17_all` | `MoT/FullE.lean` | proved |
-| `MoT.Full.item1_17_any` | `MoT/FullEU.lean` | rests on 3 open statements |
-| `MoT.Full.item1_18` | `MoT/FullZD.lean` | rests on 3 open statements |
-| `MoT.Full.item1_18_any` | `MoT/FullZD.lean` | rests on 3 open statements |
-| `MoT.Full.item1_19` | `MoT/FullZD.lean` | rests on 3 open statements |
-| `MoT.Full.item1_19_any` | `MoT/FullZD.lean` | rests on 3 open statements |
+| `MoT.Full.item1_17_any` | `MoT/FullEU.lean` | proved |
+| `MoT.Full.item1_18` | `MoT/FullZD.lean` | proved |
+| `MoT.Full.item1_18_any` | `MoT/FullZD.lean` | proved |
+| `MoT.Full.item1_19` | `MoT/FullZD.lean` | proved |
+| `MoT.Full.item1_19_any` | `MoT/FullZD.lean` | proved |
 | `MoT.Full.item1_2` | `MoT/FullA.lean` | proved |
 | `MoT.Full.item1_2_every` | `MoT/FullA.lean` | proved |
 | `MoT.Full.item1_3` | `MoT/FullA.lean` | proved |
@@ -217,11 +211,11 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.Full.item1_4_every` | `MoT/FullA.lean` | proved |
 | `MoT.Full.item1_5` | `MoT/FullA.lean` | proved |
 | `MoT.Full.item1_5_every` | `MoT/FullA.lean` | proved |
-| `MoT.Full.item1_9` | `MoT/FullC.lean` | rests on 2 open statements |
-| `MoT.Full.item1_9_all_times` | `MoT/FullC.lean` | rests on 1 open statement |
-| `MoT.Full.item1_9_any` | `MoT/FullEI.lean` | rests on 2 open statements |
+| `MoT.Full.item1_9` | `MoT/FullC.lean` | proved |
+| `MoT.Full.item1_9_all_times` | `MoT/FullC.lean` | proved |
+| `MoT.Full.item1_9_any` | `MoT/FullEI.lean` | proved |
 | `MoT.Full.item1_9_clock` | `MoT/FullC.lean` | proved |
-| `MoT.Full.lemma19_2` | `MoT/FullC.lean` | rests on 2 open statements |
+| `MoT.Full.lemma19_2` | `MoT/FullC.lean` | proved |
 | `MoT.Full.lemma_2_3_whitened` | `MoT/FullP.lean` | proved |
 | `MoT.Full.lemma_32_1_cadlagPath` | `MoT/FullVB.lean` | proved |
 | `MoT.Full.lemma33_1_disks` | `MoT/FullZE.lean` | proved |
@@ -230,13 +224,13 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.Full.measurable_toCode` | `MoT/FullVF.lean` | proved |
 | `MoT.Full.prop24_5_given_disk` | `MoT/FullP.lean` | proved |
 | `MoT.Full.prop24_5_total_length` | `MoT/FullP.lean` | proved |
-| `MoT.Full.prop27_3` | `MoT/FullG.lean` | rests on 2 open statements |
-| `MoT.Full.thm19_3_half` | `MoT/FullC.lean` | rests on 1 open statement |
-| `MoT.Full.thm22_2` | `MoT/FullD.lean` | rests on 2 open statements |
-| `MoT.Full.thm23_3` | `MoT/FullC.lean` | rests on 1 open statement |
+| `MoT.Full.prop27_3` | `MoT/FullG.lean` | proved |
+| `MoT.Full.thm19_3_half` | `MoT/FullC.lean` | proved |
+| `MoT.Full.thm22_2` | `MoT/FullD.lean` | proved |
+| `MoT.Full.thm23_3` | `MoT/FullC.lean` | proved |
 | `MoT.Full.thm25_1` | `MoT/FullF.lean` | proved |
-| `MoT.Full.thm27_6` | `MoT/FullG.lean` | rests on 3 open statements |
-| `MoT.Full.thm35_2_law` | `MoT/FullVF.lean` | rests on 3 open statements |
+| `MoT.Full.thm27_6` | `MoT/FullG.lean` | proved |
+| `MoT.Full.thm35_2_law` | `MoT/FullVF.lean` | proved |
 | `MoT.Full.weldable_dilate` | `MoT/FullVC.lean` | proved |
 | `MoT.S02CL.coneExc_limit` | `MoT/S02CL.lean` | proved |
 | `MoT.S02CL.coneExc_spec` | `MoT/S02CL.lean` | proved |
@@ -255,22 +249,22 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.Items.item_1_6` | `MoT/ItemsA.lean` | proved |
 | `MoT.Items.item_1_7` | `MoT/ItemsA.lean` | proved |
 | `MoT.Items.item_1_8` | `MoT/ItemsA.lean` | proved |
-| `MoT.Items.item_1_9` | `MoT/ItemsB.lean` | rests on 2 open statements |
-| `MoT.Items.item_1_10` | `MoT/ItemsB.lean` | rests on 2 open statements |
-| `MoT.Items.item_1_11` | `MoT/ItemsB.lean` | rests on 2 open statements |
-| `MoT.Items.item_1_11_halves` | `MoT/ItemsB.lean` | rests on 2 open statements |
-| `MoT.Items.item_1_11_scale` | `MoT/ItemsB.lean` | rests on 2 open statements |
-| `MoT.Items.item_1_12` | `MoT/ItemsB.lean` | rests on 2 open statements |
-| `MoT.Items.item_1_13` | `MoT/ItemsB.lean` | rests on 2 open statements |
+| `MoT.Items.item_1_9` | `MoT/ItemsB.lean` | proved |
+| `MoT.Items.item_1_10` | `MoT/ItemsB.lean` | proved |
+| `MoT.Items.item_1_11` | `MoT/ItemsB.lean` | proved |
+| `MoT.Items.item_1_11_halves` | `MoT/ItemsB.lean` | proved |
+| `MoT.Items.item_1_11_scale` | `MoT/ItemsB.lean` | proved |
+| `MoT.Items.item_1_12` | `MoT/ItemsB.lean` | proved |
+| `MoT.Items.item_1_13` | `MoT/ItemsB.lean` | proved |
 | `MoT.Items.item_1_13_brownian` | `MoT/ItemsB.lean` | proved |
 | `MoT.Items.item_1_14` | `MoT/ItemsC.lean` | proved |
 | `MoT.Items.item_1_14_quotient` | `MoT/ItemsC.lean` | proved |
 | `MoT.Items.item_1_14_sides` | `MoT/ItemsC.lean` | proved |
-| `MoT.Items.item_1_15` | `MoT/ItemsC.lean` | rests on 3 open statements |
-| `MoT.Items.item_1_16` | `MoT/ItemsC.lean` | rests on 3 open statements |
-| `MoT.Items.item_1_17` | `MoT/ItemsC.lean` | rests on 3 open statements |
-| `MoT.Items.item_1_18` | `MoT/ItemsD.lean` | rests on 3 open statements |
-| `MoT.Items.item_1_19` | `MoT/ItemsD.lean` | rests on 3 open statements |
+| `MoT.Items.item_1_15` | `MoT/ItemsC.lean` | proved |
+| `MoT.Items.item_1_16` | `MoT/ItemsC.lean` | proved |
+| `MoT.Items.item_1_17` | `MoT/ItemsC.lean` | proved |
+| `MoT.Items.item_1_18` | `MoT/ItemsD.lean` | proved |
+| `MoT.Items.item_1_19` | `MoT/ItemsD.lean` | proved |
 | `MoT.Pf.S01_E3.IsBrownianExcursion.reverse` | `MoT/Pf/S01_E3.lean` | proved |
 | `MoT.Pf.S02_B6b.localTime_perfect` | `MoT/Pf/S02_B6b.lean` | proved |
 | `MoT.Pf.S27_F1.recovery` | `MoT/Pf/S27_F1e.lean` | proved |
@@ -307,24 +301,24 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.S24N8B.n8_rootedField` | `MoT/S24N8B.lean` | proved |
 | `MoT.S25FL6.n25_Fl6` | `MoT/S25FL6A.lean` | proved |
 | `MoT.S25FL6.n25_Fl6_area` | `MoT/S25FL6B.lean` | proved |
-| `MoT.S26F.n26_F` | `MoT/S26F.lean` | rests on 1 open statement |
-| `MoT.S26J2.n26_J2` | `MoT/S26J2.lean` | rests on 1 open statement |
+| `MoT.S26F.n26_F` | `MoT/S26F.lean` | proved |
+| `MoT.S26J2.n26_J2` | `MoT/S26J2.lean` | proved |
 | `MoT.S26QA.area_borel` | `MoT/S26QA.lean` | proved |
-| `MoT.S26QA.area_moment` | `MoT/S26QA.lean` | rests on 2 open statements |
-| `MoT.S26TR16.n26_Tr16` | `MoT/S26TR16.lean` | rests on 2 open statements |
-| `MoT.S26TR16.n26_Tr16b` | `MoT/S26TR16.lean` | rests on 2 open statements |
+| `MoT.S26QA.area_moment` | `MoT/S26QA.lean` | proved |
+| `MoT.S26TR16.n26_Tr16` | `MoT/S26TR16.lean` | proved |
+| `MoT.S26TR16.n26_Tr16b` | `MoT/S26TR16.lean` | proved |
 | `MoT.S26TR2.n26_Tr2` | `MoT/S26TR2.lean` | proved |
 | `MoT.S26TR4.n26_Tr4` | `MoT/S26TR4.lean` | proved |
-| `MoT.S26TRA.n26_Tr1` | `MoT/S26TRA.lean` | rests on 1 open statement |
-| `MoT.S26TRH.n26_TrH` | `MoT/S26TRH.lean` | rests on 2 open statements |
+| `MoT.S26TRA.n26_Tr1` | `MoT/S26TRA.lean` | proved |
+| `MoT.S26TRH.n26_TrH` | `MoT/S26TRH.lean` | proved |
 | `MoT.S27O3.bandJump_bij` | `MoT/S27O3P.lean` | proved |
 | `MoT.S27OA.n27_O1` | `MoT/S27OA.lean` | proved |
-| `MoT.S27UA.n27_U1` | `MoT/S27UA.lean` | rests on 2 open statements |
+| `MoT.S27UA.n27_U1` | `MoT/S27UA.lean` | proved |
 | `MoT.S32L6C.n32_L6c` | `MoT/S32L6C.lean` | proved |
 | `MoT.Sk27.g2_chord` | `MoT/Sk27JoinC.lean` | proved |
 | `MoT.Sk27.rootLen_chart` | `MoT/Sk27JoinD.lean` | proved |
 | `MoT.Sk31.infSet_regen` | `MoT/Sk31Join.lean` | proved |
-| `MoT.S35TP.full_topology` | `MoT/S35TP.lean` | rests on 3 open statements |
+| `MoT.S35TP.full_topology` | `MoT/S35TP.lean` | proved |
 | `MoT.S35TP.determined` | `MoT/S35TP.lean` | proved |
 | `MoT.S14HS.line_quotient` | `MoT/S14HS.lean` | proved |
 | `MoT.S14HS.zero_is_quotient` | `MoT/S14HS.lean` | proved |
@@ -334,11 +328,11 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.S14HS.record_is_quotient` | `MoT/S14HS.lean` | proved |
 | `MoT.S14HS.ae_forestedWedge` | `MoT/S14HS.lean` | proved |
 | `MoT.S14HS.ae_doublyForestedWedge` | `MoT/S14HS.lean` | proved |
-| `MoT.S29AR.lemma29_2` | `MoT/S29AR.lean` | rests on 3 open statements |
-| `MoT.S29AR.lemma29_2_area` | `MoT/S29AR.lean` | rests on 3 open statements |
-| `MoT.S29AR.lemma29_2_interior` | `MoT/S29AR.lean` | rests on 3 open statements |
-| `MoT.S25LK.flats_of_text` | `MoT/S25LK.lean` | rests on 2 open statements |
-| `MoT.S25LK.flats_link` | `MoT/S25LK.lean` | rests on 2 open statements |
+| `MoT.S29AR.lemma29_2` | `MoT/S29AR.lean` | proved |
+| `MoT.S29AR.lemma29_2_area` | `MoT/S29AR.lean` | proved |
+| `MoT.S29AR.lemma29_2_interior` | `MoT/S29AR.lean` | proved |
+| `MoT.S25LK.flats_of_text` | `MoT/S25LK.lean` | proved |
+| `MoT.S25LK.flats_link` | `MoT/S25LK.lean` | proved |
 | `MoT.S25LK.link` | `MoT/S25LKC.lean` | proved |
 | `MoT.S27IS.lemma27_4_line` | `MoT/S27IS.lean` | proved |
 | `MoT.S27IS.lemma27_4_presented` | `MoT/S27IS.lean` | proved |
@@ -351,5 +345,36 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.S14LR.reflection_of_records` | `MoT/S14LR.lean` | proved |
 | `MoT.S14LR.reflection` | `MoT/S14LR.lean` | proved |
 | `MoT.S14LR.reflection_exchanges` | `MoT/S14LR.lean` | proved |
+| `MoT.FullTA.thm21_1_core` | `MoT/FullTA.lean` | proved |
+| `MoT.FullTA.thm21_1_sharp` | `MoT/FullTA.lean` | proved |
+| `MoT.FullTA.bound_eq` | `MoT/FullTA.lean` | proved |
+| `MoT.FullTB.thm23_2_any` | `MoT/FullTB.lean` | proved |
+| `MoT.FullTB.uniform` | `MoT/FullTB.lean` | proved |
+| `MoT.FullTB.capacity_genuine` | `MoT/FullTB.lean` | proved |
+| `MoT.Items.item_1_1_weights` | `MoT/ItemsSupA1.lean` | proved |
+| `MoT.Items.item_1_1_length` | `MoT/ItemsSupA1.lean` | proved |
+| `MoT.Items.item_1_1_disk` | `MoT/ItemsSupA4.lean` | proved |
+| `MoT.Items.item_1_1_sphere` | `MoT/ItemsSupA4.lean` | proved |
+| `MoT.Items.item_1_2_any` | `MoT/ItemsSupA5.lean` | proved |
+| `MoT.Items.item_1_3_any` | `MoT/ItemsSupA5.lean` | proved |
+| `MoT.Items.item_1_4_any` | `MoT/ItemsSupA5.lean` | proved |
+| `MoT.Items.item_1_5_any` | `MoT/ItemsSupA5.lean` | proved |
+| `MoT.Items.item_1_7_classes` | `MoT/ItemsSupA4.lean` | proved |
+| `MoT.Items.item_1_9_genuine` | `MoT/ItemsSupA8.lean` | proved |
+| `MoT.Items.item_1_9_fixed_time` | `MoT/ItemsSupA8.lean` | proved |
+| `MoT.Items.item_1_9_cov` | `MoT/ItemsSupA8.lean` | proved |
+| `MoT.Items.item_1_9_order` | `MoT/ItemsSupA6.lean` | proved |
+| `MoT.Items.item_1_11_any_scale` | `MoT/ItemsSupA7.lean` | proved |
+| `MoT.Items.item_1_11_lastZero` | `MoT/ItemsSupA9.lean` | proved |
+| `MoT.Items.item_1_13_brownian_words` | `MoT/ItemsSupB1.lean` | proved |
+| `MoT.Items.item_1_13_words` | `MoT/ItemsSupB1.lean` | proved |
+| `MoT.Items.item_1_15_unique` | `MoT/ItemsSupB1.lean` | proved |
+| `MoT.Items.item_1_16_full_sides` | `MoT/ItemsSupB3.lean` | proved |
+| `MoT.Items.item_1_16_components` | `MoT/ItemsSupB3.lean` | proved |
+| `MoT.Items.item_1_17_components` | `MoT/ItemsSupB3.lean` | proved |
+| `MoT.Items.item_1_18_setting` | `MoT/ItemsSupB4.lean` | proved |
+| `MoT.Items.item_1_18_pieces` | `MoT/ItemsSupB4.lean` | proved |
+| `MoT.Items.item_1_18_clock` | `MoT/ItemsSupB4.lean` | proved |
+| `MoT.Items.item_1_19_point` | `MoT/ItemsSupB4.lean` | proved |
 
 Left out: `MoT.Anc.anc_4_text_cont` (not needed: its only use, the continuity at the critical weight, is proved directly (13.W)).

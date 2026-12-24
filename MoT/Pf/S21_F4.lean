@@ -273,7 +273,7 @@ theorem n21_F4 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2
     have h1 : 0 < γ ^ 2 := pow_pos hγ.1 2
     have h2 : γ ^ 2 < 4 := by nlinarith [hγ.1, hγ.2]
     exact Nat.ceil_pos.2 (div_pos h1 (by linarith))
-  obtain ⟨σ, r, hσ, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, hσ, -, H⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   have hBM := (H P h ξ hC).1
   set T : ℕ → ℝ := fun n => (((Denumerable.eqv ℚ).symm n : ℚ) : ℝ) with hT
   have hTq : ∀ q : ℚ, (q : ℝ) ∈ range T := fun q => ⟨Denumerable.eqv ℚ q, by simp [hT]⟩
@@ -281,7 +281,7 @@ theorem n21_F4 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2
     rw [volume_pi, Measure.pi_of_empty]
     exact ⟨Measure.dirac_ne_zero⟩
   filter_upwards [hBM.cont, MoT.Pf.S21_F0.classes_scalar hσ hBM,
-    (MoT.SkB.lemma18_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) T 0).1,
+    (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) T 0).1,
     MoT.Sfc.n21_F3 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) T 0,
     MoT.Pf.S21_O3.n21_O3 γ hγ P h ξ hC,
     MoT.JNH.thm20_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)]

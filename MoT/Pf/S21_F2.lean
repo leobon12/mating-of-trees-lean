@@ -1,6 +1,6 @@
 import MoT.Pf.S21_F1a
 import MoT.Pf.S21_F2o
-import MoT.SkBJoinDef
+import MoT.Pf.S18_main
 
 /-!
 # 21.F2: the irregular points of the cuts lie in a countable union of compact totally disconnected sets
@@ -485,7 +485,7 @@ theorem n21_F2 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2
       ∀ (m : ℕ) (t : Fin m → ℝ), StrictMono t → (∀ j, t j ∈ markTimes (η x) z ∪ range T ∪ range s) →
         ∀ p ∈ allCuts (η x) t, ¬ IsRegularPoint (γ ^ 2) (η x) t p → p ∈ ⋃ i, E i := by
   intro η
-  filter_upwards [(MoT.SkB.lemma18_1 γ hγ P h ξ hC z T n).1, walk_local_arc γ hγ P h ξ hC z T n] with x hx hy
+  filter_upwards [(MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC z T n).1, walk_local_arc γ hγ P h ξ hC z T n] with x hx hy
   filter_upwards [hx, hy] with s hG hl
   obtain ⟨E, hE, hsub⟩ := cov_seq (cov_irregular γ (h x) (η x) _ hG
     (((countable_range _).union (countable_range _)).union (countable_range _)) hl)

@@ -1,5 +1,5 @@
 import MoT.S26J3E
-import MoT.S17BR
+import MoT.SkBJoin
 
 /-!
 # 26.J3: the mirror of the actual sample
@@ -32,7 +32,7 @@ theorem coord_swap (i : Side) (p : ℝ × ℝ) : coord i p.swap = coord i.opp p 
 /-- **The pair of lengths in the mirror**: the coordinates are exchanged. -/
 theorem pair_mir (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) : ∀ᵐ x ∂P, ∀ t,
     lengthPair γ (pm (h x)) (mc (quantumCurve γ (h x) (ξ x))) t = (lengthPair γ (h x) (quantumCurve γ (h x) (ξ x)) t).swap := by
-  obtain ⟨_, _, _, _, H⟩ := thm19_3 γ hγ
+  obtain ⟨_, _, _, _, H⟩ := MoT.SkB.thm19_3 γ hγ
   obtain ⟨-, h1, h2, -⟩ := H P h ξ hC
   obtain ⟨-, h1', h2', -⟩ := H P _ _ (coupled_mir hγ hC)
   simp only [quantumCurve_mir] at h1' h2'

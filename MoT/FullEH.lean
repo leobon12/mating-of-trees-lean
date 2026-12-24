@@ -1,5 +1,4 @@
 import MoT.FullEG
-import MoT.Sk11JoinC
 import MoT.FullEE
 import MoT.S19BRBC
 

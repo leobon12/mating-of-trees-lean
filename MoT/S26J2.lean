@@ -169,7 +169,7 @@ theorem n26_J2 (hγ : γ ∈ Ioo (√2) 2) (hS : Sample γ σ P h ξ ℓ) (hm : 
   obtain ⟨Φ, -, hΦ⟩ := MoT.S26TRA.n26_Tr1 γ hγ
   -- the pair is continuous
   have hcont : ∀ᵐ x ∂P, Continuous (lengthPair γ (h x) (quantumCurve γ (h x) (ξ x))) := by
-    obtain ⟨_, _, -, -, H⟩ := MoT.Sfc.thm19_3 γ hγ0
+    obtain ⟨_, _, -, -, H⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ0
     exact (H P h ξ hS.coupled).2.1.mono fun x hx => hx.1
   -- the laws of the samples
   have hNac := selected_map_ac hN (selInt_ne_zero hγ hS hM)

@@ -1,4 +1,6 @@
 import MoT.Pf.S19_N7d
+import MoT.Pf.S19_N7b
+import MoT.Pf.S19_N7c
 
 /-!
 # 19.N19.7, fifth part: the two colours have the same variance

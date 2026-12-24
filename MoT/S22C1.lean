@@ -113,7 +113,7 @@ theorem c22_1_index : ∀ (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hthin : 2 < γ ^ 2)
   have hw' : 2 - γ ^ 2 / 2 < γ ^ 2 / 2 := by linarith
   have hβ : -wedgeDrift γ (2 - γ ^ 2 / 2) / γ = 1 - 2 / γ ^ 2 := by unfold wedgeDrift; field_simp; ring
   have hP : IsProbabilityMeasure P := hC.prob
-  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.Pf.S19_main.prop19_1 γ hγ P h ξ hC a
+  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ P h ξ hC a
   have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hrm e)
   have : IsProbabilityMeasure (halfLaw γ) := by unfold halfLaw; exact (Measure.isProbabilityMeasure_map_iff (measurable_beads γ 1).aemeasurable).2 inferInstance
   -- the law of one half

@@ -135,12 +135,12 @@ theorem n21_O3 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2
       {C : Set ℝ | C.Nontrivial ∧
           (∃ u, C = {v | (u, v) ∈ treeRel (fun r => coord i (lengthPair γ (h x) (η x) r))}) ∧
           ∃ u ∈ C, (η x).η u = p}.encard ≤ (⌈γ ^ 2 / (2 * (4 - γ ^ 2))⌉₊ : ℕ∞) := by
-  obtain ⟨σ, r, hσ, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, hσ, -, H⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   have : NeZero (volume : Measure (Fin 0 → ℝ)) := by
     rw [volume_pi, Measure.pi_of_empty]
     exact ⟨Measure.dirac_ne_zero⟩
   refine fibre_bound γ hγ P h ξ hC (fun z => ?_) (fun z hz => ?_) ⟨σ, r, hσ, (H P h ξ hC).1⟩
-  · filter_upwards [(MoT.SkB.lemma18_1 γ hγ P h ξ hC z (fun _ => 0) 0).1] with x hx
+  · filter_upwards [(MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC z (fun _ => 0) 0).1] with x hx
     obtain ⟨s, hs⟩ := hx.exists
     exact goodWalks_mono hs (subset_union_left.trans subset_union_left)
   · exact (MoT.JNH.thm20_1 γ hγ P h ξ hC z hz).mono fun x hx => hx.1

@@ -1,3 +1,4 @@
+import MoT.Pf.S19_N7
 import MoT.S19BS
 
 /-!
@@ -11,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Set Filter Topology
-open scoped NNReal ENNReal Real Classical unitInterval
+open scoped NNReal ENNReal Real Classical
 open IGBlueprint MoT.Sfc
 
 namespace MoT.SkB
@@ -40,5 +41,17 @@ theorem lemma19_2_bead : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : 
   intro Ω _ γ hγ P h ξ hC
   obtain ⟨g, hg, H⟩ := MoT.S19BS.n19_5 γ hγ
   exact ⟨g, hg, fun a e => (H P h ξ hC a e).mono fun x hx => hx.1⟩
+
+/-- **Theorem 19.3.** -/
+theorem thm19_3 : ∀ (γ : ℝ) (hγ : γ ∈ Ioo 0 2),
+    ∃ σ r : ℝ, 0 < σ ∧ r ∈ Ioo (-1 : ℝ) 1 ∧
+      ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
+        let η := fun x => quantumCurve γ (h x) (ξ x)
+        let Z := fun x => lengthPair γ (h x) (η x)
+        BrownianPair σ r (fun t x => Z x t) P ∧ (∀ᵐ x ∂P, IsPair γ (h x) (η x) (Z x)) ∧
+          (∀ t, ∀ᵐ x ∂P, ∀ i, coord i (Z x t) = increment γ (h x) (η x) i 0 t) ∧
+          ∀ (a : ℝ) (e : Side), ∃ g : Chain (DBead γ 1) → ℝ → ℝ × ℝ, Measurable g ∧
+            ∀ᵐ x ∂P, ∀ r, IsHalf γ (h x) (η x) a e r →
+              ∀ u, 0 ≤ u → g (beads γ r) u = Z x (a + e.sign * u) - Z x a := MoT.Pf.S19_N7.thm19_3
 
 end MoT.SkB

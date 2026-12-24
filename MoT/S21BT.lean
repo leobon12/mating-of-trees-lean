@@ -1,5 +1,4 @@
 import MoT.S21BTA
-import MoT.S19BRA
 import MoT.Pf.S21_H3
 
 /-!

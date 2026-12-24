@@ -1,5 +1,3 @@
-import IGBlueprint.S19
-import IGBlueprint.Lib.N33_1FinFieMain
 import MoT.S22G7BC
 
 /-!

@@ -50,7 +50,7 @@ theorem n27_U1 : ∀ {γ : ℝ} (hγ : γ ∈ Ioo (√2) 2) {Ω : Type} [Measura
     have := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
     nlinarith [hγ.1, Real.sqrt_nonneg 2]
   have := hC.prob
-  obtain ⟨σ, r, hσ, hr, hall⟩ := MoT.Sfc.thm19_3 γ hγ'
+  obtain ⟨σ, r, hσ, hr, hall⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ'
   have hZ := (hall P h ξ hC).1
   have hB := S31B1.planar_of_pair hZ (abs_le.2 ⟨hr.1.le, hr.2.le⟩)
   filter_upwards [MoT.S25BRC.n25_Fl2_beads hγ P h ξ hC 0, S25J.n25_J2 hγ P h ξ hC 0, S25FL7.n25_Fl7 hγ P h ξ hC 0, S25FL9.n25_Fl9 hγ P h ξ hC 0,

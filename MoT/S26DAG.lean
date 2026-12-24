@@ -85,7 +85,7 @@ theorem gap_fill (hγ : γ ∈ Ioo (√2) 2) (P : Measure Ω) (h : Ω → PlaneF
       ∀ c d : ℝ≥0, IsGap (ancFree (incrZ (lengthPair γ (h x) η) a)) c d → ∃ D p F o e β, BeadPath γ (h x) η a D p F o e β ∧
         ∃ V ∈ (inChord p).faces, (c : ℝ) = fillStart β V ∧ (d : ℝ) = fillEnd β V := by
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
-  obtain ⟨σ, r, -, -, h19⟩ := thm19_3 γ hγ'
+  obtain ⟨σ, r, -, -, h19⟩ := MoT.SkB.thm19_3 γ hγ'
   filter_upwards [MoT.S25BRC.n25_Fl2_beads hγ P h ξ hC a, S25FL7.n25_Fl7 hγ P h ξ hC a, S25FL9.n25_Fl9 hγ P h ξ hC a, S25J.n25_J2 hγ P h ξ hC a,
     (h19 P h ξ hC).2.1] with x hF2 hF7 hF9 hJ hZ
   intro η c d

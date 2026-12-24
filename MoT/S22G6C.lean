@@ -26,7 +26,7 @@ theorem future_chart : ∀ {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Meas
   intro γ Ω _ P h ξ hγ hk hC h₀ X hX
   obtain ⟨h₁, hf, hi, hH⟩ := future_field hγ hk hC
   refine ⟨h₁, hf, hi, ?_⟩
-  obtain ⟨σ, r, -, -, H⟩ := MoT.Sfc.thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   have hZ := (H P h ξ hC).1
   have hK : 8 ≤ kappa' γ := by
     have h0 : 0 < γ ^ 2 := by have := hγ.1; positivity

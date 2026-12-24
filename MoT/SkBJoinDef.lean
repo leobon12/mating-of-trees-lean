@@ -1,4 +1,4 @@
-import MoT.Pf.S19_main
+import MoT.Pf.S19_mainA
 import MoT.S17BR
 
 /-! # Definitions and lemmas for `SkBJoin` -/
@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Set Filter Topology
-open scoped NNReal ENNReal Real Classical unitInterval
+open scoped NNReal ENNReal Real Classical
 open IGBlueprint MoT.Sfc
 
 namespace MoT.SkB
@@ -149,6 +149,6 @@ theorem prop19_1 : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈
     (hC : Coupled γ P h ξ) (t : ℝ),
     ∃ r : Side → Ω → RawChain (Dec hWin 1), (∀ e, AEMeasurable (r e) P) ∧
       (∀ᵐ x ∂P, ∀ e, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) t e (r e x)) ∧
-      P.map (fun x => (beads γ (r .left x), beads γ (r .right x))) = (halfLaw γ).prod (halfLaw γ) := MoT.Pf.S19_main.prop19_1
+      P.map (fun x => (beads γ (r .left x), beads γ (r .right x))) = (halfLaw γ).prod (halfLaw γ) := MoT.Pf.S19_mainA.prop19_1
 
 end MoT.SkB

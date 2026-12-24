@@ -1,6 +1,5 @@
 import MoT.S21BRA
 import MoT.Pf.S21_H2
-import MoT.S19BRA
 
 /-!
 # Bridge 21.H1, 21.H2: our forms (`SkBa`) from other forms (`Sec21H1`)

@@ -76,7 +76,7 @@ theorem n26_F (γ : ℝ) (hγ : γ ∈ Ioo (√2) 2) :
             FibreBound M (fun v => turnZ e c Z (e.select (-(c ^ 2 * b)) (c ^ 2 * a) + v)) 0 (c ^ 2 * (b - a)) q.curve := by
   refine of_inputs @MoT.S21BS.n21_F4_check @MoT.Pf.S17_N17_3.quantum_clock ?_ γ hγ
   intro γ hγ Ω _ P h ξ hC
-  obtain ⟨σ, r, -, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H⟩ := MoT.SkB.thm19_3 γ hγ
   exact (H P h ξ hC).1.cont
 
 end MoT.S26F

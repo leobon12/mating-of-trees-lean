@@ -1,6 +1,4 @@
 import MoT.S22G6CD
-import MoT.S13C0D
-import MoT.S03S2A
 
 /-!
 # 22.G6c, part E: the field, and the boundary points

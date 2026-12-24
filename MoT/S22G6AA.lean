@@ -1,6 +1,5 @@
-import IGBlueprint.S36Jordan
 import MoT.S29N0F
-import MoT.SfcItemsDef
+import MoT.SfcItems
 
 /-!
 # 22.G6a, part A: the chord as a stage

@@ -1,8 +1,5 @@
 import MoT.S22G6CDef
 import MoT.S22G6BB
-import MoT.Pf.S19_N19_Uc
-import MoT.Pf.S17_N1a
-import MoT.Sec23Records
 
 /-!
 # 22.G6c, part D: the future at time one in the chart of the future at time zero

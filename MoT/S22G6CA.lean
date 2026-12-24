@@ -1,5 +1,4 @@
 import MoT.S22G6AC
-import MoT.Pf.S19_main
 
 /-!
 # 22.G6c, part A: the field of the future at time one
@@ -64,8 +63,8 @@ theorem future_field (hγ : γ ∈ Ioo 0 2) (hk : γ ^ 2 ≤ 2) {Ω : Type} [Mea
         Sfc.IsHalf γ (h x) (Sfc.quantumCurve γ (h x) (ξ x)) 1 .right fun n => if n = 0 then some (l, p) else none := by
   have hp := hC.prob
   obtain ⟨Ψ, G, hΨ, hG, h1, h2, h3⟩ := exists_field hγ hk
-  obtain ⟨r, hr, hH, hl⟩ := MoT.Pf.S19_main.prop19_1 γ hγ P h ξ hC 1
-  obtain ⟨σ, ρ, -, -, HZ⟩ := MoT.Sfc.thm19_3 γ hγ
+  obtain ⟨r, hr, hH, hl⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ P h ξ hC 1
+  obtain ⟨σ, ρ, -, -, HZ⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   obtain ⟨hB, -, -, hg⟩ := HZ P h ξ hC
   obtain ⟨g, hgm, hgZ⟩ := hg 1 .left
   have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hr e)

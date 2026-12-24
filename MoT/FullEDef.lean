@@ -1,5 +1,4 @@
-import MoT.SfcItemsDef
-import MoT.SfcInverseDef
+import MoT.SfcItems
 
 /-!
 # Items 1.9 to 1.12 for every embedding of the cone (words)

@@ -51,7 +51,7 @@ theorem n20_4 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2)
     rwa [Subsingleton.elim s Fin.elim0] at hs
   have hZ : ∀ᵐ x ∂P, IsPair γ (h x) (quantumCurve γ (h x) (ξ x))
       (lengthPair γ (h x) (quantumCurve γ (h x) (ξ x))) := by
-    obtain ⟨σ, r, -, -, H⟩ := thm19_3 γ hγ
+    obtain ⟨σ, r, -, -, H⟩ := MoT.SkB.thm19_3 γ hγ
     exact (H P h ξ hC).2.1
   -- 20.N20.2 and 20.N20.3 for all pairs
   choose τ hτm hτ using fun n m i => MoT.Pf.S20_N2.n20_2 γ hγ z hz n m i

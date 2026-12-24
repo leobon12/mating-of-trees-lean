@@ -76,4 +76,19 @@ theorem lemma19_2_bead (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : �
                 coord i (g e (DBead.mk γ p, filledIn γ (h x) η a e V q.1)) :=
   MoT.SkB.lemma19_2_bead γ hγ P h ξ hC
 
+/-- **Theorem 19.3.** The increments of length have a continuous version, a two-sided Brownian motion with covariance
+`σ² ((1, r), (r, 1))`, `σ > 0`, `-1 < r < 1`, where `σ` and `r` depend on `γ` only. Each half determines the path of its own
+increments. -/
+theorem thm19_3 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
+    ∃ σ r : ℝ, 0 < σ ∧ r ∈ Ioo (-1 : ℝ) 1 ∧
+      ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
+        let η := fun x => quantumCurve γ (h x) (ξ x)
+        let Z := fun x => lengthPair γ (h x) (η x)
+        BrownianPair σ r (fun t x => Z x t) P ∧ (∀ᵐ x ∂P, IsPair γ (h x) (η x) (Z x)) ∧
+          (∀ t, ∀ᵐ x ∂P, ∀ i, coord i (Z x t) = increment γ (h x) (η x) i 0 t) ∧
+          ∀ (a : ℝ) (e : Side), ∃ g : Chain (DBead γ 1) → ℝ → ℝ × ℝ, Measurable g ∧
+            ∀ᵐ x ∂P, ∀ r, IsHalf γ (h x) (η x) a e r →
+              ∀ u, 0 ≤ u → g (beads γ r) u = Z x (a + e.sign * u) - Z x a :=
+  MoT.SkB.thm19_3 γ hγ
+
 end MoT.Sfc

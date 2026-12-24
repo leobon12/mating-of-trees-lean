@@ -1,5 +1,5 @@
 import MoT.S27CDA
-import MoT.SfcItemsDef
+import MoT.SfcItems
 import MoT.Sk26tDef
 
 /-! # Definitions and lemmas for `S27CDD` -/

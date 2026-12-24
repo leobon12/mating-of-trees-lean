@@ -1,6 +1,7 @@
 import MoT.Pf.S21_H1
 import MoT.Pf.S21_H2d
 import MoT.Pf.S21_H2a
+import MoT.Pf.S21_H2fin
 
 /-!
 # 21.H2: records are the banks
@@ -28,7 +29,7 @@ lemma setting_ae (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace 
       (∀ V, Blk η a e V → ∃ f b, BlockChart (outward η a e) V f b) ∧
       ∀ F : Region → SphereMap, (∀ V, Blk η a e V → ∃ b, BlockChart (outward η a e) V (F V) b) →
         Setting γ (h x) η a e F := by
-  obtain ⟨σ, r, hσ, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, hσ, -, H⟩ := MoT.SkB.thm19_3 γ hγ
   have hBM := (H P h ξ hC).1
   obtain ⟨T', hT'⟩ : ∃ T' : ℕ → ℝ, range T' = range T ∪ range ((↑) : ℚ → ℝ) := by
     refine ⟨Sum.elim T ((↑) : ℚ → ℝ) ∘ (Denumerable.eqv (ℕ ⊕ ℚ)).symm, ?_⟩
@@ -39,7 +40,7 @@ lemma setting_ae (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace 
   filter_upwards [MoT.Pf.S21_F0.classes_scalar hσ hBM, (MoT.SkB.lemma18_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) T' 0).1,
     MoT.JNH.thm20_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ),
     ae_all_iff.2 fun n => MoT.JNH.n19_3_blocks γ hγ P h ξ hC (T' n), MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC,
-    h21_1_in γ hγ P h ξ hC T, h21_2_banks γ hγ P h ξ hC T]
+    h21_1_in γ hγ P h ξ hC T, MoT.Pf.S21_H2fin.h21_2_banks γ hγ P h ξ hC T]
     with x hF h18 h20 hbl hq h1 h2 a ha e
   intro η
   refine ⟨(h2 a ha e).1, fun F hch => ?_⟩

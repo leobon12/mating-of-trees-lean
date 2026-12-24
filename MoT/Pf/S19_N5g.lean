@@ -88,12 +88,6 @@ def Dfun (γ a : ℝ) (e i : Side) (zm : Z0 × ℝ → ℝ × ℝ) (z : Z0) (r :
   coord i (zm (z, a + e.sign * ((before γ (beadArea γ) r n).toReal + w))) - coord i (zm (z, a)) +
     (before γ (beadBank γ (e.select i.opp i)) r n).toReal
 
-lemma continuous_Dfun {γ a : ℝ} {e i : Side} {zm : Z0 × ℝ → ℝ × ℝ} {z : Z0} (hc : Continuous fun t => zm (z, t))
-    (r : RawChain (Dec hWin 1)) (n : ℕ) : Continuous (Dfun γ a e i zm z r n) := by
-  have h : Continuous fun w : ℝ => zm (z, a + e.sign * ((before γ (beadArea γ) r n).toReal + w)) :=
-    hc.comp (continuous_const.add (continuous_const.mul (continuous_const.add continuous_id)))
-  exact (((continuous_coord i).comp h).sub continuous_const).add continuous_const
-
 lemma qmp_side (a : ℝ) (e : Side) : Measure.QuasiMeasurePreserving (fun v : ℝ => a + e.sign * v) volume volume := by
   cases e
   · have h : (fun v : ℝ => a + Side.left.sign * v) = fun v => a - v := by

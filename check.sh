@@ -50,8 +50,8 @@ case "${1:-all}" in
     m=$2; shift 2
     { echo "import $m"; printf '#print axioms %s\n' "$@"; } | lake env lean --stdin ;;
   open)
-    a=$(grep -oP '^\| \d+ \|[^|]*\| `\K[^`]+(?=` \| `)' OPEN.md | wc -l)
-    b=$(grep -rwoh --include='*.lean' sorry MoT | wc -l)
+    a=$({ grep -oP '^\| \d+ \|[^|]*\| `\K[^`]+(?=` \| `)' OPEN.md || true; } | wc -l)
+    b=$({ grep -rwoh --include='*.lean' sorry MoT || true; } | wc -l)
     echo "OPEN.md: $a open statements; sorry in MoT: $b"
     [ "$a" = "$b" ] ;;
   *) echo "unknown: $1 (see the head of this file)" >&2; exit 2 ;;

@@ -1,5 +1,3 @@
-import IGBlueprint.Lib.N73_1FinSym
-import IGBlueprint.Lib.N76_1FinRefl
 import MoT.Pf.S22_G1h
 import MoT.Sk22Def
 
@@ -12,7 +10,7 @@ noncomputable section
 
 open MeasureTheory ProbabilityTheory Set Filter Topology
 open scoped NNReal ENNReal Real ComplexConjugate
-open IGBlueprint MoT.Sfc
+open IGBlueprint MoT.Sfc MoT.Lev
 
 namespace MoT.Sk22
 

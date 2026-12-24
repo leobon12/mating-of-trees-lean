@@ -35,7 +35,7 @@ theorem n20_5 : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Se
         ∀ t ∈ S, ∀ a ∈ Set.Ico (0 : ℝ) 1, let A := walk (γ ^ 2) η t i
           A.run a = IGBlueprint.pt (lengthWalk η.η Z t (wallLen γ (h x) A (Set.Icc 0 a)).toReal) := by
   intro Ω _ γ hγ P h ξ hC z hz
-  obtain ⟨σ, r, hσ, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, hσ, -, H⟩ := MoT.SkB.thm19_3 γ hγ
   exact Pf.S20_N5.n20_5_of γ P h ξ z hz (Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC) (MoT.SkB.lemma18_1 γ hγ P h ξ hC z (fun _ => 0) 0).1
     ⟨σ, r, hσ, (H P h ξ hC).1⟩ (H P h ξ hC).2.1 (Pf.S20_N1.n20_1 γ hγ P h ξ hC z (fun _ => 0) 0) (MoT.Pf.S20_N20_4c.n20_4 γ hγ P h ξ hC z hz)
 

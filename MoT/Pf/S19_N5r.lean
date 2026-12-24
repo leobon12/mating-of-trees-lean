@@ -1,8 +1,8 @@
+import MoT.Pf.S19_N5arc
+import MoT.Pf.S19_N5l
 import MoT.Pf.S19_N5c
 import MoT.Pf.S19_N5d
-import MoT.Pf.S19_N5arc
 import MoT.Pf.S19_N5bank
-import MoT.Pf.S19_N5l
 
 set_option autoImplicit false
 noncomputable section

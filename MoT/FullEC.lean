@@ -1,7 +1,6 @@
 import MoT.FullEA
 import MoT.FullEB
 import MoT.FullEDef
-import MoT.S16RAD
 
 /-!
 # Items for every embedding, part C: a cone with an independent space-filling curve is a sample in another chart

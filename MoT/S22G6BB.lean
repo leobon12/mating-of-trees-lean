@@ -1,6 +1,5 @@
 import MoT.S22G6BA
 import MoT.Sk22Def
-import MoT.S06P9A
 
 /-!
 # 22.G6b, part B: the capacity time of the chord and the quantum clock

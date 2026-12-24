@@ -8,106 +8,13 @@ noncomputable section
 open Set Filter MeasureTheory ProbabilityTheory IGBlueprint
 open scoped Real ENNReal NNReal Topology unitInterval
 
-namespace MoT.Pf.S19_main
+namespace MoT.Pf.S19_mainA
 
 open MoT MoT.Sfc MoT.Anc MoT.S19
 
 variable {Ω : Type} [MeasurableSpace Ω]
 
-/-! # Definitions and lemmas for `Pf.S19_main` -/
-
-theorem loop_dilate {c : Contour} (hc : c.proper) {a : ℂ} (ha : a ≠ 0) :
-    loop (dilate a⁻¹ c) = (loop c).map (atInfinity (mulChart a⁻¹)) := by
-  have hg : Continuous (atInfinity (mulChart a⁻¹)) := by
-    have e : atInfinity (mulChart a⁻¹) =
-        (Homeomorph.onePointCongr (Homeomorph.mulLeft₀ a⁻¹ (inv_ne_zero ha)) : Sph → Sph) := by
-      funext z
-      rfl
-    rw [e]
-    exact Homeomorph.continuous _
-  have hF : ContinuousOn (fun u : ℝ => if u ∈ Ioo (0 : ℝ) 1 then pt (c.η (Real.log (u / (1 - u)))) else pole)
-      unitInterval := by
-    rw [continuousOn_iff_continuous_restrict]
-    exact (MoT.Pf.S19_N19_3.loopRaw c hc).continuous
-  unfold loop
-  rw [IGBlueprint.Lib.N5_2.map_ofFun hF hg]
-  refine congrArg Curve.ofFun (funext fun u => ?_)
-  simp only [Function.comp_apply]
-  split_ifs with hu
-  · rfl
-  · rfl
-
-theorem thm17_1 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
-    (hC : Coupled γ P h ξ) (t : ℝ) :
-    let η := fun x => quantumCurve γ (h x) (ξ x)
-    let X := fun x => onSphere₁ γ (h x) (η x)
-    let Y := fun x => onSphere₁ γ (rerootField γ (h x) (η x) t) (reroot (η x) t)
-    AEMeasurable X P ∧ AEMeasurable Y P ∧ P.map X = P.map Y := by
-  intro η X Y
-  obtain ⟨hZm, hZ⟩ := MoT.Pf.S17_N17_6.Z_law hγ hC
-  have hinv := MoT.Pf.S17_N17_6.invariance hγ hC t
-  set μ := (MoT.Pf.S17_N17_6a.pairLaw γ).map (MoT.Pf.S17_N17_6.qp γ) with hμ
-  set Z := fun x => (h x, η x) with hZdef
-  change AEMeasurable Z P at hZm
-  change P.map Z = μ at hZ
-  have hclock := MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC
-  have hprop : ∀ᵐ x ∂P, (η x).proper ∧ Function.Surjective (η x).η := by
-    filter_upwards [hclock] with x hx
-    exact ⟨hx.2.1, hx.2.2.1⟩
-  have hprμ : ∀ᵐ p ∂μ, p.2.proper := by
-    have h1 : ∀ᵐ p ∂μ, p.2 ∈ IGBlueprint.Lib.N32_3Fin.Gd := by
-      rw [← hZ, ae_map_iff hZm (p := fun p => p.2 ∈ IGBlueprint.Lib.N32_3Fin.Gd)
-        (measurable_snd IGBlueprint.Lib.N32_3Fin.meas_gd)]
-      exact hprop
-    exact h1.mono fun p hp => hp.1
-  set F : PlaneField × Contour → DSphere γ 1 := fun p => DSphere.mk γ (p.1, fun _ => loop p.2) with hFdef
-  have hloop : AEMeasurable (fun p : PlaneField × Contour => loop p.2) μ := by
-    refine IGBlueprint.Lib.N25_6.aemeasurable_curve_ofFun (P := μ)
-      (f := fun p u => if u ∈ Ioo (0 : ℝ) 1 then pt (p.2.η (Real.log (u / (1 - u)))) else pole) ?_ ?_
-    · filter_upwards [hprμ] with p hp
-      exact (MoT.Pf.S19_N19_3.loopRaw p.2 hp).continuous
-    · intro u
-      by_cases hu : (u : ℝ) ∈ Ioo (0 : ℝ) 1
-      · simp only [if_pos hu]
-        exact (OnePoint.continuous_coe.measurable.comp
-          ((IGBlueprint.Lib.N32_2Fin.meas_eval _).comp measurable_snd)).aemeasurable
-      · simp only [if_neg hu]
-        exact aemeasurable_const
-  have hF : AEMeasurable F μ := by
-    refine (DSphere.measurable_mk γ 1).comp_aemeasurable (measurable_fst.aemeasurable.prodMk ?_)
-    exact AEMeasurable.of_eval fun _ => hloop
-  have hXF : X = F ∘ Z := rfl
-  have hX : AEMeasurable X P := by
-    rw [hXF]
-    exact (hZ ▸ hF).comp_aemeasurable hZm
-  have hΦ : MeasurePreserving (MoT.Pf.S17_N17_6.Phi γ t) μ μ := hinv
-  have hFΦ : AEMeasurable (F ∘ MoT.Pf.S17_N17_6.Phi γ t) μ :=
-    AEMeasurable.comp_aemeasurable (by rw [hΦ.map_eq]; exact hF) hΦ.measurable.aemeasurable
-  have hY0 : Y =ᵐ[P] (F ∘ MoT.Pf.S17_N17_6.Phi γ t) ∘ Z := by
-    filter_upwards [hprop] with x hx
-    have hr : (reroot (η x) t).proper := MoT.Pf.S19_N19_3.proper_reroot hx.1 t
-    have he := MoT.Pf.S17_N17_6.reroot_eq γ t (Z x)
-    set a : ℂ := (Real.exp (MoT.Pf.S17_N17_6.sig γ t (Z x)) : ℂ) with ha
-    have ha0 : a ≠ 0 := by
-      rw [ha]
-      exact_mod_cast (Real.exp_pos _).ne'
-    show Y x = F (MoT.Pf.S17_N17_6.Phi γ t (Z x))
-    rw [← he]
-    refine (DSphere.mk_eq_iff γ _ _).2 ⟨a, ha0, ?_⟩
-    refine Prod.ext rfl (funext fun _ => ?_)
-    exact loop_dilate hr ha0
-  have hY : AEMeasurable Y P := by
-    refine AEMeasurable.congr ?_ hY0.symm
-    exact (hZ ▸ hFΦ).comp_aemeasurable hZm
-  have hF' : AEMeasurable F (P.map Z) := by rw [hZ]; exact hF
-  have hFΦ' : AEMeasurable (F ∘ MoT.Pf.S17_N17_6.Phi γ t) (P.map Z) := by rw [hZ]; exact hFΦ
-  refine ⟨hX, hY, ?_⟩
-  rw [Measure.map_congr hY0, hXF, ← AEMeasurable.map_map_of_aemeasurable hFΦ' hZm,
-    ← AEMeasurable.map_map_of_aemeasurable hF' hZm, hZ,
-    ← AEMeasurable.map_map_of_aemeasurable (by rw [hΦ.map_eq]; exact hF) hΦ.measurable.aemeasurable,
-    hΦ.map_eq]
-
-/-! ### Proposition 19.1 -/
+/-! # Definitions and lemmas for `Pf.S19_mainA` -/
 
 /-- The outward curve from the time `0` does not depend on the clock. -/
 theorem outward_retime {c : Contour} (hc : c.proper) {τ : ℝ ≃o ℝ} (h0 : τ 0 = 0) (e : Side) :
@@ -304,34 +211,4 @@ theorem halvesZero (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω �
   rw [h4, hmain, Measure.map_map hpair hDm]
   rfl
 
-/-! ### Lemma 19.2 -/
-
-/-- One bead of a half can be replaced by any other chart of it. -/
-theorem isHalf_update {γ : ℝ} {h : PlaneField} {c : Contour} {t : ℝ} {e : Side} {r : RawChain (Dec hWin 1)}
-    (hr : IsHalf γ h c t e r) {V : Region} (hV : IsComp (onSphere (win (halfImage c t e))) V) {p : Dec hWin 1}
-    (hp : IsBlock γ h (outward c t e) V p) :
-    ∃ (n : ℕ) (r' : RawChain (Dec hWin 1)), IsHalf γ h c t e r' ∧ r' n = some ((outward c t e).firstIn V, p) := by
-  obtain ⟨W, h1, h2⟩ := hr
-  obtain ⟨n, ⟨hn, hWn⟩, -⟩ := h2 V hV
-  set r' := Function.update r n (some ((outward c t e).firstIn V, p)) with hr'
-  have hsome : ∀ m, (r' m).isSome = (r m).isSome := by
-    intro m
-    by_cases hm : m = n
-    · subst hm
-      simp only [hr', Function.update_self, Option.isSome_some, hn]
-    · simp only [hr', Function.update_of_ne hm]
-  refine ⟨n, r', ⟨W, ?_, ?_⟩, by simp [hr']⟩
-  · intro m l q hm
-    by_cases hmn : m = n
-    · subst hmn
-      simp only [hr', Function.update_self, Option.some.injEq, Prod.mk.injEq] at hm
-      obtain ⟨rfl, rfl⟩ := hm
-      rw [hWn]
-      exact ⟨hV, rfl, hp⟩
-    · simp only [hr', Function.update_of_ne hmn] at hm
-      exact h1 m l q hm
-  · intro U hU
-    simp only [hsome]
-    exact h2 U hU
-
-end MoT.Pf.S19_main
+end MoT.Pf.S19_mainA

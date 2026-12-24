@@ -140,7 +140,7 @@ theorem ae_half_good (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω] {P 
     (hC : Coupled γ P h ξ) (a : ℝ) (e : Side) : ∀ᵐ x ∂P, ∃ r, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) a e r ∧
       ∀ i l p, r i = some (l, p) → S26B.Fine γ p.1 ∧ EdgeEvent γ {0}ᶜ p.1 := by
   have := hC.prob
-  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.Pf.S19_main.prop19_1 γ hγ P h ξ hC a
+  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ P h ξ hC a
   have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hrm e)
   have : IsProbabilityMeasure (halfLaw γ) := by
     unfold halfLaw; exact (Measure.isProbabilityMeasure_map_iff (measurable_beads γ 1).aemeasurable).2 inferInstance

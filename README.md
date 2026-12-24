@@ -16,10 +16,9 @@ Hausdorff, with closed pieces embedded (`S14HS`), and left and right forested we
 (`S14LR`); in 25.1 the link of the time intervals with the components of the plane (`S25LK`); in 27.4 and 27.5 line, roots and
 contour read from the space (`S27IS`); the whole of 29.2 (`S29AR.lemma29_2`); in 35.1 the rules determine the topology (`S35TP`).
 
-**State (24 December 2026).** The folder [`MoT/`](MoT) has the whole proof as one Lean library, with the work of both groups: every
-definition, every numbered statement, and every finished proof. 6 statements have no proof yet; the word `sorry` stands only there.
-[`OPEN.md`](OPEN.md) lists them, and says for each numbered statement whether it is proved or on which open statements it rests: 120 of
-157 are proved completely. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the
+**State (24 December 2026): complete.** The folder [`MoT/`](MoT) has the whole proof as one Lean library, with the work of both groups:
+every definition, all 157 numbered statements which have a Lean statement, and all their proofs. There is no `sorry`, and the only axioms are
+Lean's three standard ones, `propext`, `Classical.choice` and `Quot.sound`. [`OPEN.md`](OPEN.md) lists the 157 statements. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the
 19 items and of all words which their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
 `MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md). New files are written in [`drafts/`](drafts) first; a program puts
 them in their places in `MoT/`.

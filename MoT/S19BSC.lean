@@ -1,5 +1,5 @@
 import MoT.S19BSB
-import MoT.Pf.S19_N7c
+import MoT.Pf.S19_N7a
 
 /-!
 # S19BSC: the reading of a bead by one Borel function, without Theorem 19.3

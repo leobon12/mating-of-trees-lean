@@ -73,7 +73,7 @@ theorem thm22_2 (hγ : γ ∈ Ioo 0 2) : ∃ σ : ℝ, 0 < σ ∧
       let Z := fun x => lengthPair γ (h x) (η x)
       BrownianPair σ (-Real.cos (4 * π / kappa' γ)) (fun t x => Z x t) P ∧ (∀ᵐ x ∂P, IsPair γ (h x) (η x) (Z x)) ∧
         ∀ t, ∀ᵐ x ∂P, ∀ i, coord i (Z x t) = increment γ (h x) (η x) i 0 t := by
-  obtain ⟨σ, r, hσ, hr, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, hσ, hr, H⟩ := MoT.SkB.thm19_3 γ hγ
   refine ⟨σ, hσ, fun P h ξ hC => ?_⟩
   obtain ⟨h1, h2, h3, -⟩ := H P h ξ hC
   have e := (n22_C4 hγ hC hσ hr h1).2

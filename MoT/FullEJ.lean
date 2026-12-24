@@ -109,7 +109,7 @@ theorem item1_12_any (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : MeshAny γ := by
   refine ⟨g, hg, fun {Ω} _ P h ξ hC => ?_⟩
   have := hC.prob
   obtain ⟨h₀, ξ₀, hC₀, H⟩ := exists_moved hγ hC
-  obtain ⟨σ, r, -, -, H3⟩ := Sfc.thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H3⟩ := MoT.SkB.thm19_3 γ hγ
   refine (B _ h₀ ξ₀ hC₀).congr fun n => ?_
   have hD : AEMeasurable (fun q => f (onSphere₁ γ (h₀ q) (quantumCurve γ (h₀ q) (ξ₀ q))) -
       g n fun j => lengthPair γ (h₀ q) (quantumCurve γ (h₀ q) (ξ₀ q)) (j / n)) (P.prod (volume : Measure I)) :=

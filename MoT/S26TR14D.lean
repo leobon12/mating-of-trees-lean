@@ -174,7 +174,7 @@ theorem n26_Tr14a (hγ : γ ∈ Ioo (√2) 2) (hS : Sample γ σ P h ξ ℓ) :
           {t : ℝ | η.η t = η.η (a + lastAt (gapExc z a b) j v)} = {((a + lastAt (gapExc z a b) j v : ℝ≥0) : ℝ), (τ v : ℝ)} := by
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
   have := hS.coupled.prob
-  obtain ⟨σ', r, hσ', hr, h19⟩ := thm19_3 γ hγ'
+  obtain ⟨σ', r, hσ', hr, h19⟩ := MoT.SkB.thm19_3 γ hγ'
   have hZ := (h19 P h ξ hS.coupled).1
   -- the two laws of the future path have the same parameters
   have hr' : 0 < r ∧ r < 1 := by

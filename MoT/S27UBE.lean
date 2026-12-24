@@ -1,7 +1,6 @@
 import MoT.S27UBD
 import MoT.S27UA
 import MoT.S26DA
-import MoT.S19BS
 import MoT.S26TRAD
 
 /-!
@@ -84,7 +83,7 @@ theorem ae_rooted (hγ : γ ∈ Ioo 0 2) {g : DBead γ 1 × ℝ → ℝ × ℝ}
     (hC : Coupled γ P h ξ) (r : ℝ) :
     ∀ᵐ x ∂P, Rooted γ g (h x) (quantumCurve γ (h x) (ξ x)) (lengthPair γ (h x) (quantumCurve γ (h x) (ξ x))) r := by
   obtain ⟨h', ξ', s, hC', H⟩ := ae_seen hγ hC r
-  obtain ⟨σ₀, ρ₀, -, -, h19⟩ := MoT.Sfc.thm19_3 γ hγ
+  obtain ⟨σ₀, ρ₀, -, -, h19⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   filter_upwards [H, ae_half hγ hC' 0 .left, hrule P h' ξ' hC', (h19 P h' ξ' hC').2.1] with x h1 h2 h3 h4
   refine ⟨_, _, _, h1.1, h2, fun L V F b hL n l p hn => ?_⟩
   set pre : Side → ℝ := fun i => (Anc.prefixLen γ (forget L) (bankOf .left i) n).toReal with hpre

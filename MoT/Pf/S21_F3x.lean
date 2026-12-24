@@ -30,7 +30,7 @@ theorem n21_F3 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2
         ∃ a ∈ G, ∃ b ∉ G, ∃ u ∈ cellTimes t a, ∃ v ∈ cellTimes t b,
           (∃ i : Side, (u, v) ∈ treeRel (fun r => coord i (lengthPair γ (h x) (η x) r))) ∧
           (η x).η u = p ∧ (η x).η v = p := by
-  obtain ⟨σ, r, hσ, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, hσ, -, H⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   have h20 := MoT.JNH.thm20_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)
   exact MoT.Pf.S21_F3.n21_F3_of γ P h ξ z T n (MoT.Pf.S21_F1.n21_F1 γ hγ P h ξ hC z T n)
     (MoT.Pf.S21_F2.n21_F2 γ hγ P h ξ hC z T n) ((MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC).mono fun _ hx => hx.2.1)

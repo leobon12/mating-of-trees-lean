@@ -1,6 +1,6 @@
 import MoT.S19BRBB
 import MoT.S26TRAC
-import MoT.SkBJoinDef
+import MoT.SkBJoin
 
 /-!
 # 19.N19.7, part D: the sample at almost every time
@@ -102,13 +102,13 @@ theorem ae_goodfix (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (t : ℝ) :
 theorem ae_path (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, IsPair γ (h x) (quantumCurve γ (h x) (ξ x)) (lengthPair γ (h x) (quantumCurve γ (h x) (ξ x))) ∧
       lengthPair γ (h x) (quantumCurve γ (h x) (ξ x)) 0 = 0 := by
-  obtain ⟨σ, r, _, _, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, _, _, H⟩ := MoT.SkB.thm19_3 γ hγ
   have h1 := H P h ξ hC
   filter_upwards [h1.2.1, h1.1.zero] with x a1 a2 using ⟨a1, a2⟩
 
 theorem ae_pathfix (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (t : ℝ) :
     ∀ᵐ x ∂P, ∀ i, coord i (lengthPair γ (h x) (quantumCurve γ (h x) (ξ x)) t) = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i 0 t := by
-  obtain ⟨σ, r, _, _, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, _, _, H⟩ := MoT.SkB.thm19_3 γ hγ
   exact (H P h ξ hC).2.2.1 t
 
 theorem coord_sub (i : Side) (p q : ℝ × ℝ) : coord i (p - q) = coord i p - coord i q := by cases i <;> rfl

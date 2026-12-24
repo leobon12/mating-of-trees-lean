@@ -165,7 +165,7 @@ theorem n25_Fl7 : ∀ {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] (hγ : γ ∈ 
         ∃ D p F o e β, BeadPath γ (h x) η a D p F o e β ∧ ∃ V ∈ (inChord p).faces, (t : ℝ) ∈ Ioo (fillStart β V) (fillEnd β V) := by
   intro γ Ω _ hγ P h ξ hC a
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
-  obtain ⟨σ, ρ, hσ, hρ, h19⟩ := thm19_3 γ hγ'
+  obtain ⟨σ, ρ, hσ, hρ, h19⟩ := MoT.SkB.thm19_3 γ hγ'
   obtain ⟨M, hH3⟩ := MoT.S21BT.n21_H3 γ hγ'
   obtain ⟨hZ, hpair, -⟩ := h19 P h ξ hC
   have := hZ.prob

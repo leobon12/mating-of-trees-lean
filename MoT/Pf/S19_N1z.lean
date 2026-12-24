@@ -11,7 +11,7 @@ lines: its two banks run along the two lines, and its opening is a point where t
 ordered lines visit their common points in the same order.  Hence the pieces of a half come in the
 same order on both walls (`n19_1_order`, `sameOrder`).
 
-**The theorems.**  `Pf.S19_At0.pieces` is proved.  `n19_1_law` is proved from one named premise,
+**The theorems.**  `Pf.S19_At0.pieces` is proved.  `Pf.S19_N1law.n19_1_law` is proved from one named premise,
 `PairBeads`: node 16.C2 for the two root walks.  It also uses the statement of Theorem 15.4 and of
 its kernel form.
 -/

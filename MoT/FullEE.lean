@@ -1,4 +1,3 @@
-import IGBlueprint.Lib.N9_3_OneLaunch
 import MoT.FullED
 import MoT.FullEC
 
@@ -20,7 +19,7 @@ namespace MoT.Full
 
 local notation "I" => unitInterval
 
-open MoT.Sfc MoT.Pf.S17_N17_2 MoT.S26TRA
+open MoT.Sfc MoT.Pf.S17_N17_2 MoT.S26TRA MoT.S19BRB
 
 variable {γ : ℝ}
 

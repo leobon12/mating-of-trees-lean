@@ -1,4 +1,5 @@
-import MoT.Pf.S19_N7c
+import MoT.Pf.S19_N5j
+import MoT.Sec23Records
 
 /-!
 # 19.N19.7, fourth part: the two colours are not perfectly correlated

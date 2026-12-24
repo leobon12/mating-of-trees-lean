@@ -33,7 +33,7 @@ theorem n25_Fl9 : ∀ {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] (hγ : γ ∈ 
     have := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
     nlinarith [hγ.1, Real.sqrt_nonneg 2]
   have := hC.prob
-  obtain ⟨σ, r, hσ, hr, hall⟩ := MoT.Sfc.thm19_3 γ hγ'
+  obtain ⟨σ, r, hσ, hr, hall⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ'
   have hZ := (hall P h ξ hC).1
   have hB := S31B1.planar_of_pair (pair_from hZ a) (abs_le.2 ⟨hr.1.le, hr.2.le⟩)
   filter_upwards [S25FL4.n25_Fl4 hγ P h ξ hC a, MoT.S22C1.c22_1 γ hγ' hthin P h ξ hC, ae_single_dense hγ' hC,

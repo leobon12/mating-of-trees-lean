@@ -1,4 +1,4 @@
-import MoT.JNHC
+import MoT.Pf.S23_3
 
 /-!
 # Theorems 20.1 and 23.3 (statements)
@@ -47,7 +47,7 @@ theorem thm23_3 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → P
         ∃ θ : ℝ, similar γ ((r⁻¹ : ℝ) : ℂ) (h x, η x) = similar γ (cis θ) (G (Z x))) ∧
     ∀ (a : ℝ) (e : Side), ∃ G : (ℝ → ℝ × ℝ) → Chain (DBead γ 1), Measurable G ∧
       ∀ᵐ x ∂P, ∀ r, IsHalf γ (h x) (η x) a e r →
-        beads γ r = G (fun u => if 0 ≤ u then Z x (a + e.sign * u) - Z x a else 0) := by
-  sorry
+        beads γ r = G (fun u => if 0 ≤ u then Z x (a + e.sign * u) - Z x a else 0) :=
+  MoT.Pf.S23_3.thm23_3 γ hγ P h ξ hC
 
 end MoT.Sfc

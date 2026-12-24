@@ -1,5 +1,4 @@
 import MoT.S22G6AC
-import MoT.SkBJoinDef
 
 /-!
 # 22.G6a: the chord in the future half

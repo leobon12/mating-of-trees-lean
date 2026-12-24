@@ -1,8 +1,8 @@
 import MoT.Sec21H1
-import MoT.SfcConeDef
+import MoT.SfcLength
 
 /-!
-# The one new open statement behind 21.H2: the banks of the blocks at a time (`h21_2_banks`)
+# The one new open statement behind 21.H2: the banks of the blocks at a time (`Pf.S21_H2fin.h21_2_banks`)
 
 This is 19.N19.1 (the lengths of the walls are those of the banks of the pieces), 19.N19.3 (the order along the wall is the
 order in which the curve visits the pieces) and 19.N19.4 (the walk of colour `i` is the bank of colour `i`), at every time
@@ -45,20 +45,5 @@ structure BankChart (γ : ℝ) (h : PlaneField) (c : Contour) (a : ℝ) (e i : S
     pt (lengthWalk c.η (fun t => coord i (lengthPair γ h c t)) a
       (bankBefore γ h c a e F (chartSide e i) V +
         bankLen γ (chg γ hWin (localCoord (F V)) h) (chartSide e i) (Ioc 0 r)).toReal)
-
-/-- **The banks at a time.** Every block has a chart; for every choice of charts and both colours, every block is as in
-`BankChart`, and the banks leave no length of the walk. -/
-theorem h21_2_banks (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField)
-    (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (T : ℕ → ℝ) :
-    ∀ᵐ x ∂P, ∀ a ∈ range T ∪ range ((↑) : ℚ → ℝ), ∀ (e : Side),
-      let η := quantumCurve γ (h x) (ξ x)
-      let W := onSphere (win (halfImage η a e))
-      (∀ V, IsComp W V → ∃ f b, BlockChart (outward η a e) V f b) ∧
-      ∀ F : Region → SphereMap, (∀ V, IsComp W V → ∃ b, BlockChart (outward η a e) V (F V) b) → ∀ i : Side,
-        (∀ V, IsComp W V → BankChart γ (h x) η a e i F V) ∧
-        ∀ᵐ l : ℝ, 0 < l → ∃ V, IsComp W V ∧ ∃ r > 0, ENNReal.ofReal l =
-          bankBefore γ (h x) η a e F (chartSide e i) V +
-            bankLen γ (chg γ hWin (localCoord (F V)) (h x)) (chartSide e i) (Ioc 0 r) := by
-  sorry
 
 end MoT.Sec21H

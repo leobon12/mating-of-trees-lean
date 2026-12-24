@@ -79,7 +79,7 @@ theorem decoder_std (γ : ℝ) (hγ : γ ∈ Ioo 0 2) [StandardBorelSpace Ω] {�
         ∀ z : C(ℝ, ℝ × ℝ), ⇑z = lengthPair γ (h x) η → intervalRec q a b η.η = Φ (incr a b z) := by
   have := hC.prob
   obtain ⟨η, Z, hm, hc, hZ, hη, hpair⟩ := i23_1_versions γ hγ P h ξ hC
-  obtain ⟨σ, r, -, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H⟩ := MoT.SkB.thm19_3 γ hγ
   have h19 := H P h ξ hC
   have hclock := MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC
   have htop := MoT.S23BR.n23_T2 γ hγ P h ξ hC

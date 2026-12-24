@@ -1,5 +1,4 @@
 import MoT.Pf.S21_H1b
-import MoT.JNHB
 import MoT.JNHC
 
 /-!
@@ -29,7 +28,7 @@ theorem h21_1_in (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace 
       (∀ U, IsComp (onSphere (win (halfImage η a e))) U → ∃ f b, Q U f ∧ BlockChart (outward η a e) U f b) →
       ∀ (i : Side) (u v : ℝ), 0 ≤ u → 0 ≤ v →
         (a + e.sign * u, a + e.sign * v) ∈ treeRel (fun t => coord i (Z t)) → halfSameIn η a e Q u v := by
-  obtain ⟨σ, r, hσ, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, hσ, -, H⟩ := MoT.SkB.thm19_3 γ hγ
   have hBM := (H P h ξ hC).1
   obtain ⟨T', hT'⟩ : ∃ T' : ℕ → ℝ, range T' = range T ∪ range ((↑) : ℚ → ℝ) := by
     refine ⟨Sum.elim T ((↑) : ℚ → ℝ) ∘ (Denumerable.eqv (ℕ ⊕ ℚ)).symm, ?_⟩
