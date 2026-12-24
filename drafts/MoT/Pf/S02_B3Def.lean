@@ -4,7 +4,7 @@ import MoT.LevRegen
 # Section 2, piece B3: the definitions (the stable subordinator as a Poisson sum,
   and its closed range)
 
-The words of `statements/B3.lean.txt`: the jump measure, the intensity on (label, size),
+The words of the statements of 2.B3: the jump measure, the intensity on (label, size),
   the sum `T_v` of the sizes
 of the atoms with label at most `v`, and the closure of the range of `v ↦ T_v`.
 -/

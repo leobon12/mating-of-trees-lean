@@ -53,6 +53,8 @@ lemma tendsto_exitPoint_exhaust {D : Set ℂ} {E : ℕ → Set ℂ} (hE : ∀ k,
 /-- The truncated sectors. -/
 def cut (θ : ℝ) (k : ℕ) : Set ℂ := {y | ‖y‖ < k ∧ 1 / (k : ℝ) < y.im ∧ 1 / (k : ℝ) < side θ y}
 
+section
+
 variable {θ : ℝ}
 
 lemma isOpen_cut (θ : ℝ) (k : ℕ) : IsOpen (cut θ k) :=
@@ -228,8 +230,10 @@ lemma measurable_poissonIntegral (φ : Lp ℝ ∞ (volume : Measure ℝ)) :
       ((Lp.stronglyMeasurable φ).measurable.comp measurable_snd).stronglyMeasurable
   exact (h.integral_prod_right' (ν := (volume : Measure ℝ))).measurable
 
+end
+
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω}
-  {B : ℝ≥0 → Ω → ℂ} {x : ℂ}
+  {B : ℝ≥0 → Ω → ℂ} {θ : ℝ} {x : ℂ}
 
 /-- The exit law of the sector as a Poisson integral on the line. -/
 theorem integral_exitPoint_poisson (hθ : θ ∈ Ioo 0 π) (hB : IsPlanarBrownian 𝓕 B P)
