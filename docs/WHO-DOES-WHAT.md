@@ -58,11 +58,11 @@ file in `drafts/MoT/Pf/`, with the name of its section and row.
 | Section | In work | Next, taken by group A | Proved |
 |---|---|---|---|
 | 1 | E0 and E2 (absolute continuity of bridge and excursion), E4 (reflection at the running minimum), M2 (unicoherence), M4 (faces and crosscuts) | E1, E3, E5, E6, M1 | M3 (arc in a path): `S01_M3.lean` |
-| 2 | C0 (planar Brownian tools), C2 (the killed kernel), Dynkin's formula with time (for C2) | C1 (exit from the sector), C4 | |
+| 2 | C0 (planar Brownian tools), C2 (the killed kernel) | C1 (exit from the sector), C4 | Dynkin's formula with time (for C2): `S02_Dynkin.lean` |
 | 17 | | N17.1, N17.2 | |
 | 19 | N19.2 (fillings), N19.6 (Gaussian law and continuous version) | | |
-| 21 | O1 and O2 as one piece (the gap of two passages, order of the visits), T1 | | |
-| 23 | P1 (translations and dyadic dilations) | | P6 (crossings): `S23_P6.lean` |
+| 21 | O1 and O2 as one piece (the gap of two passages, order of the visits) | | T1 (totally disconnected sets do not separate): `S21_T1.lean` |
+| 23 | P1 (translations and dyadic dilations), P2 (the joining walk; the same statement as 20.N20.1, written once) | P5a (energies of harmonic parts) | P6 (crossings): `S23_P6.lean` |
 | 27 | | C1 | |
 
 ## Changes of statements
