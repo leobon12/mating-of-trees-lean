@@ -23,4 +23,7 @@ its imports. When both groups agree to a statement, it moves out of this folder.
 * Area and length are limits along n = 2^j, so the proof of 3.1 needs L¹ convergence with a rate.
 * `Measure.map` of a map that is not measurable is a point mass in Mathlib. So equalities of laws carry the measurability as a
   conclusion, and the obligations in `SrfOpen.lean` come first.
-* Without a second reader so far: all of `Srf*.lean`, items 1.1 to 1.5 and 1.9 to 1.12, 23.3, `lemma19_2_bead`, `SfcOpen.lean`.
+* `Srf*.lean` and items 1.1 to 1.5 have been read against the paper and the text by an independent reader of group L
+  ([report](../docs/reading/surfaces-second.md)). Two repairs are made: disks of given perimeter need W < 2 + k/2 and spheres of given area
+  W < 4 (else the biasing moment is infinite); in 1.4 and 1.5 the clause "the curve has no area" now says that the area exists.
+* Without a second reader so far: items 1.9 to 1.12, 23.3, `lemma19_2_bead`, `SfcOpen.lean`.

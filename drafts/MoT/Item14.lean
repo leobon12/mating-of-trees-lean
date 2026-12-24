@@ -40,7 +40,7 @@ structure Competitor (d : Side → CutData) (i : ℕ) (p : ℝ → Sph) (G : Sid
    (unordered data would not do: text, end of §16).
 3. The conformal structure on the length quotient is unique up to marked equivalence, "even among
    realizations with no field specified": every competitor is the sampled one up to a dilation.
-4. The curve has no quantum area, the field lies in `H^{-1/8}_loc`, and it is the only extension of its
+4. The quantum area exists and the curve has none, the field lies in `H^{-1/8}_loc`, and it is the only extension of its
    restriction to the complement of the curve in that class. -/
 theorem item1_4 (γ W₁ W₂ : ℝ) (hγ : γ ∈ Ioo 0 2) (h₁ : 0 < W₁) (h₂ : 0 < W₂) :
     (∀ᵐ r ∂cutWedge γ W₁ W₂, ∀ d : Side → CutData, (∀ s, (d s).Of γ half (walls (sideOf s)) r) →
@@ -52,6 +52,7 @@ theorem item1_4 (γ W₁ W₂ : ℝ) (hγ : γ ∈ Ioo 0 2) (h₁ : 0 < W₁) (h
           ∀ s m, ((d s).out m).isSome → (d s).idx m = i →
             EqOn (G s m) (dilation t ∘ ((d s).piece m).F) half) ∧
     ∀ᵐ r ∂cutWedge γ W₁ W₂, ∀ i l h c, r i = some (l, h, c) →
+      QuantumZipper.IsVagueLimitOn (points hWin) (areaSeq γ h) (qArea γ h) ∧
       qArea γ h (c 0).finiteTrace = 0 ∧ NegSobolev (1 / 8) h ∧
       ∀ h' : HField, NegSobolev (1 / 8) h' →
         restrictField (win (H \ (c 0).finiteTrace)) h' =

@@ -53,7 +53,7 @@ def radField (γ : ℝ) {U : Window} (X : ℝ → ℝ) (Y : Fld U) : Fld U :=
 
 /-! ## Wedges -/
 
-/-- The weights of text (4.4): `d = (W - k/2)/γ` for the wedge, `d = W/(2γ)` for the cone. -/
+/-- The weights of text (4.2): `d = (W - k/2)/γ` for the wedge, `d = W/(2γ)` for the cone. -/
 def wedgeDrift (γ W : ℝ) : ℝ := (W - γ ^ 2 / 2) / γ
 def coneDrift (γ W : ℝ) : ℝ := W / (2 * γ)
 
@@ -183,12 +183,14 @@ and add `λ⁻¹ log (l / D_0)`". Here `P₀` is the law of the maximum-zero fie
 def withSize {U : Window} (P₀ : Measure (Fld U)) (D : Fld U → ℝ) (a lam l : ℝ) : Measure (Fld U) :=
   (normalize (weight P₀ fun h => D h ^ a)).map fun h => shift h (lam⁻¹ * Real.log (l / D h))
 
-/-- The disk of weight `W` and perimeter `l > 0` (a probability measure). -/
+/-- The disk of weight `W` and perimeter `l > 0`: a probability measure for `γ^2/2 < W < 2 + γ^2/2`; for
+larger `W` the biasing moment is infinite and this is the measure `0`. -/
 def diskAt (γ W l : ℝ) : Measure HField :=
   withSize ((fieldSample hWin latH).map fun p => beadOf γ (wedgeDrift γ W) 2 (p, 0))
     (perimeter γ) (2 * wedgeDrift γ W / γ) (γ / 2) l
 
-/-- The sphere of weight `W` and area `A > 0` (a probability measure). -/
+/-- The sphere of weight `W` and area `A > 0`: a probability measure for `0 < W < 4`; for `W ≥ 4` the biasing
+moment is infinite and this is the measure `0`. -/
 def sphereAt (γ W A : ℝ) : Measure PlaneField :=
   withSize ((fieldSample ⊤ latC).map fun p => beadOf γ (coneDrift γ W) 1 (p, 0))
     (sphereArea γ) (2 * coneDrift γ W / γ) γ A

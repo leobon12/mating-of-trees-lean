@@ -160,20 +160,23 @@ theorem wedge_injOn {γ : ℝ} (hγ : γ ∈ Ioo 0 2) : InjOn (wedge γ) (Ioi 0)
 
 theorem cone_injOn {γ : ℝ} (hγ : γ ∈ Ioo 0 2) : InjOn (cone γ) (Ioi 0) := by sorry
 
-/-! ### Disks and spheres of a given size (text §4.3, "disintegration") -/
+/-! ### Disks and spheres of a given size (text §4.3, "disintegration")
 
-theorem diskAt_spec {γ W l : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : γ ^ 2 / 2 < W) (hl : 0 < l) :
+The upper bounds on `W` are those of the biasing moment: `E D^a < ∞` only for `a < 4/γ^2`. The text needs `W = 2` for
+disks and `W = 4 - γ^2` for spheres. -/
+
+theorem diskAt_spec {γ W l : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : γ ^ 2 / 2 < W) (hW' : W < 2 + γ ^ 2 / 2) (hl : 0 < l) :
     IsProbabilityMeasure (diskAt γ W l) ∧ ∀ᵐ h ∂diskAt γ W l, perimeter γ h = l := by sorry
 
-theorem sphereAt_spec {γ W A : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : 0 < W) (hA : 0 < A) :
+theorem sphereAt_spec {γ W A : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : 0 < W) (hW' : W < 4) (hA : 0 < A) :
     IsProbabilityMeasure (sphereAt γ W A) ∧ ∀ᵐ h ∂sphereAt γ W A, sphereArea γ h = A := by sorry
 
-theorem diskField_disintegration {γ W : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : γ ^ 2 / 2 < W) :
+theorem diskField_disintegration {γ W : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : γ ^ 2 / 2 < W) (hW' : W < 2 + γ ^ 2 / 2) :
     ∃ C : ℝ, 0 < C ∧ AEMeasurable (diskAt γ W) (volume.restrict (Ioi 0)) ∧ diskField γ W =
       ((volume.restrict (Ioi 0)).withDensity fun l =>
         ENNReal.ofReal (C * l ^ (-1 - 2 * wedgeDrift γ W / γ))).bind (diskAt γ W) := by sorry
 
-theorem sphereField_disintegration {γ W : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : 0 < W) :
+theorem sphereField_disintegration {γ W : ℝ} (hγ : γ ∈ Ioo 0 2) (hW : 0 < W) (hW' : W < 4) :
     ∃ C : ℝ, 0 < C ∧ AEMeasurable (sphereAt γ W) (volume.restrict (Ioi 0)) ∧ sphereField γ W =
       ((volume.restrict (Ioi 0)).withDensity fun A =>
         ENNReal.ofReal (C * A ^ (-1 - 2 * coneDrift γ W / γ))).bind (sphereAt γ W) := by sorry
