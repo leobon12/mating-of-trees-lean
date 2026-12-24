@@ -153,8 +153,8 @@ their own sake; 30.1 is left out.
 24.1 to 24.6 and their running text are true as written; nine gaps, all repaired (report). In 24.7 to 24.10 the reader
 found no error, but did not compare every step with the edition: **these four are read, not certified.** They serve
 only the tightness of the curves in 26.1. The reader replaces them by a deterministic lemma (pieces L1 to L3), which was read by a
-second person and is proved in Lean; 24.7 to 24.10 are left out of the main proof. 24.7 and 24.8 are proved in Lean for their own sake (`MoT/Num/`), both by other proofs than the text;
-24.9 and 24.10 are typed and open (`MoTNum/`). With this replacement the estimate at the end of the excursion
+second person and is proved in Lean; 24.7 to 24.10 are left out of the main proof. 24.7, 24.8 and 24.10 are proved in Lean for their own sake (`MoT/Num/`), all three by other proofs than the text;
+24.9 is typed and open (`MoTNum/`). With this replacement the estimate at the end of the excursion
 in Section 26 is needed and must stay, against the proposal in the reading of Sections 25 and 26; a proof of about 250
 lines is given (piece N17).
 
