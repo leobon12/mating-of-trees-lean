@@ -1,8 +1,6 @@
 import MoT.SfcCone
 
 /-!
-# 17.N17.6 (statement, no proof)
-
 17.N17.6, stationarity: STATEMENT ONLY. The proofs are `sorry`.
 Text: docs/reading/sections-17-20.md, node N17.6; paper/proof.tex, "Stationarity" (Section 17), (1.10).
 
@@ -51,5 +49,16 @@ theorem n17_6_pair {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo
         (fun p => (chg γ ⊤ (fun z => (a p : ℂ) * z) (rerootField γ p.1 p.2 t), dilate ((a p : ℂ)⁻¹) (reroot p.2 t)))
         (P.map Z) (P.map Z) := by
   sorry
+
+/-- The pair again, jointly in the time: one scale for each time, and the family of maps
+is measurable in time and pair together. Added to the two statements above, which are unchanged. -/
+theorem n17_6_flow {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField)
+    (ξ : Ω → Contour) (hC : Coupled γ P h ξ) :
+    let Z := fun x => (h x, quantumCurve γ (h x) (ξ x))
+    AEMeasurable Z P ∧ ∃ a : ℝ → PlaneField × Contour → ℝ, (∀ t p, 0 < a t p) ∧
+      let T := fun (t : ℝ) (p : PlaneField × Contour) =>
+        (chg γ ⊤ (fun z => (a t p : ℂ) * z) (rerootField γ p.1 p.2 t), dilate ((a t p : ℂ)⁻¹) (reroot p.2 t))
+      (∀ t, Measurable (a t) ∧ MeasurePreserving (T t) (P.map Z) (P.map Z)) ∧
+        AEMeasurable (fun w : ℝ × (PlaneField × Contour) => T w.1 w.2) (volume.prod (P.map Z)) := by sorry
 
 end MoT.S17
