@@ -60,3 +60,16 @@ statement. The two that matter for the plan:
 23.4 to 23.6 serve only the last sentence of Remark 1.12 of the paper and are used by nothing else. 23.5 and 23.6 rest
 on the theorem of Lawler and Rezaei on the Minkowski content of SLE, of which nothing is in a library. Proposal of
 the reader: leave out 23.5 and 23.6; 23.4 last, if at all. Open.
+
+## Sections 7 to 10 (group L, 24 December)
+
+Lemmas 7.1, 7.2, 8.1, 10.1, Corollary 8.2 and Theorem 9.1 are true as they are used, for all 0 < k < 4 and all w > 0.
+Nine points, all repaired in the report. Those that touch a statement or the plan:
+
+| Place | What | Repair |
+|---|---|---|
+| 7.1 | which starts and which stops; the conditional form given the driver up to t, which Sections 8, 11 and 16 use, is not stated | state both cases; the martingale started at time t gives the conditional form without a restart |
+| 7.2 | D_t must be the marked driver only; with the physical chart in it the statement would be false | say so in the statement |
+| 8.1 | which boundary points of a component are its two marks: a sketch | shorter proof by reflection across the banks (report, piece 8e) |
+
+Section 10 is contained in theorem 1.3 of the quantum zipper library, the part of 7.1 without force in its theorem 1.2.
