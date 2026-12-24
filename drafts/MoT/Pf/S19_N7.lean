@@ -9,7 +9,7 @@ The statement is that of `MoT.Sfc.thm19_3`. It rests on the open statements whic
 set_option autoImplicit false
 noncomputable section
 
-open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc MoT.Pf.S19_N7o MoT.Pf.S19_N6
+open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint MoT MoT.Sfc MoT.Pf.S19_N6
 open scoped NNReal ENNReal Real Classical
 
 namespace MoT.Pf.S19_N7

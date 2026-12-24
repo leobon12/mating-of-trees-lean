@@ -2,6 +2,8 @@ import MoT.SfcCone
 import MoT.SfcItems
 import MoT.Anc_5_text
 import MoT.Pf.S19_N5a
+import MoT.Pf.S17_N17_3
+import MoT.Pf.S18_main
 
 /-!
 # Node 19.N19.5, helper: the canonical space, and the length processes there
@@ -82,7 +84,7 @@ def ξZ (z : Z0) : Contour := toC z.2
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → PlaneField} {ξ : Ω → Contour}
 
 lemma ae_continuous {γ : ℝ} (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) : ∀ᵐ x ∂P, Continuous (ξ x).η := by
-  filter_upwards [quantum_clock γ hγ P h ξ hC] with x hx
+  filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x hx
   obtain ⟨-, hp, -, -, -, τ, -, -, hτ⟩ := hx
   rw [hτ]
   exact hp.1.comp τ.continuous
@@ -186,67 +188,5 @@ lemma joint_version {X : Type} [MeasurableSpace X] {μ : Measure X} (Z : ℝ →
   have h5 := (hx.tendsto t).comp h1
   refine h5.congr fun k => ?_
   exact (hax k _).symm
-
-/-- The increments of length from the time `a` are those of a jointly measurable pair. -/
-lemma length_version {γ : ℝ} (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
-    ∃ z : Ω × ℝ → ℝ × ℝ, Measurable z ∧ (∀ᵐ x ∂P, Continuous fun t => z (x, t)) ∧
-      (∀ a : ℝ, ∀ᵐ x ∂P, ∀ᵐ t : ℝ, ∀ i,
-        coord i (z (x, t)) - coord i (z (x, a)) = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i a t) ∧
-      ∀ a b : ℝ, ∀ᵐ x ∂P, ∀ i,
-        coord i (z (x, b)) - coord i (z (x, a)) = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i a b := by
-  obtain ⟨v, hv, H⟩ := item1_10 γ hγ
-  obtain ⟨hB, hpair, hfix⟩ := H P h ξ hC
-  set Z : ℝ → Ω → ℝ × ℝ := fun t x => lengthPair γ (h x) (quantumCurve γ (h x) (ξ x)) t with hZdef
-  have hm : ∀ t, AEMeasurable (Z t) P := by
-    intro t
-    have := hB.meas (t / v)
-    simpa only [mul_div_cancel₀ t hv.ne'] using this
-  have hc : ∀ᵐ x ∂P, Continuous fun t => Z t x := by
-    filter_upwards [hpair] with x hx using hx.1
-  obtain ⟨z, hz, hae⟩ := joint_version Z hm hc
-  refine ⟨z, hz, ?_, fun a => ?_, fun a b => ?_⟩
-  · filter_upwards [hc, hae] with x hx he
-    simpa only [he] using hx
-  swap
-  · have hg2 := (lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun k => if k = 0 then 0 else if k = 1 then a else b) 1).1
-    filter_upwards [hg2, hae, hfix a, hfix b] with x hg he hfa hfb i
-    obtain ⟨s, hs⟩ := hg.exists
-    have hadd := MoT.Pf.S19_N5a.increment_add (s := 0) (t := a) (u := b) hs
-      (Or.inl (Or.inr ⟨0, by simp⟩)) (Or.inl (Or.inr ⟨1, by simp⟩)) (Or.inl (Or.inr ⟨2, by simp⟩)) i
-    have h1 : coord i (z (x, a)) = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i 0 a := by
-      rw [he]; exact hfa i
-    have h2 : coord i (z (x, b)) = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i 0 b := by
-      rw [he]; exact hfb i
-    rw [h1, h2, hadd]
-    ring
-  have hgood := (lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun k => if k = 0 then 0 else a) 1).1
-  filter_upwards [hgood, hae, hpair, hfix a] with x hg he hp hf
-  have hg' : ∀ᵐ t : ℝ, GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x))
-      (markTimes (quantumCurve γ (h x) (ξ x)) (fun _ => 0) ∪ range (fun k : ℕ => if k = 0 then (0 : ℝ) else a) ∪
-        range (fun _ : Fin 1 => t)) := by
-    have := ((volume_preserving_funUnique (Fin 1) ℝ).symm _).quasiMeasurePreserving.ae hg
-    filter_upwards [this] with t ht
-    have e1 : ((MeasurableEquiv.funUnique (Fin 1) ℝ).symm t) = fun _ => t := by
-      funext i
-      rw [Subsingleton.elim i default]
-      rfl
-    rwa [e1] at ht
-  filter_upwards [hg', hp.2] with t ht h2 i
-  have h0S : (0 : ℝ) ∈ markTimes (quantumCurve γ (h x) (ξ x)) (fun _ => 0) ∪
-      range (fun k : ℕ => if k = 0 then (0 : ℝ) else a) ∪ range (fun _ : Fin 1 => t) :=
-    Or.inl (Or.inr ⟨0, by simp⟩)
-  have haS : a ∈ markTimes (quantumCurve γ (h x) (ξ x)) (fun _ => 0) ∪
-      range (fun k : ℕ => if k = 0 then (0 : ℝ) else a) ∪ range (fun _ : Fin 1 => t) :=
-    Or.inl (Or.inr ⟨1, by simp⟩)
-  have htS : t ∈ markTimes (quantumCurve γ (h x) (ξ x)) (fun _ => 0) ∪
-      range (fun k : ℕ => if k = 0 then (0 : ℝ) else a) ∪ range (fun _ : Fin 1 => t) :=
-    Or.inr ⟨0, rfl⟩
-  have hadd := MoT.Pf.S19_N5a.increment_add ht h0S haS htS i
-  have h1 : coord i (z (x, t)) = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i 0 t := by
-    rw [he]; exact h2 i
-  have h3 : coord i (z (x, a)) = increment γ (h x) (quantumCurve γ (h x) (ξ x)) i 0 a := by
-    rw [he]; exact hf i
-  rw [h1, h3, hadd]
-  ring
 
 end MoT.Pf.S19_N5f

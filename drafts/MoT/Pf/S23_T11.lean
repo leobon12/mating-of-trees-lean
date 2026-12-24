@@ -1,4 +1,5 @@
 import MoT.SfcInverse
+import MoT.Pf.S19_N7
 
 /-!
 # 23.T11: the values of the pair of lengths at the times `j/n` are enough in the limit
@@ -266,7 +267,7 @@ theorem t23_11 (h9 : T9) (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {Ω : Type} [
   intro η Z u
   obtain ⟨Φ, hΦ, H⟩ := h9 γ hγ
   have HT : ∀ᵐ x ∂P, (η x).η 1 ≠ 0 ∧ similar γ (u x) (h x, η x) = Φ (Z x) := H P h ξ hC
-  obtain ⟨σ, r, -, -, H3⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H3⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   have hB : BrownianPair σ r (fun t x => Z x t) P := (H3 P h ξ hC).1
   obtain ⟨M, hM⟩ := hb
   have := hC.prob

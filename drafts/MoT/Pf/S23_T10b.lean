@@ -3,6 +3,9 @@ import MoT.SrfGroup
 import MoT.Pf.S23_T11
 import IGBlueprint.S32Contour
 import IGBlueprint.Lib.N32_3FinAsm
+import MoT.Pf.S17_N17_3
+import MoT.Pf.S19_N7
+import MoT.Pf.S19_mainA
 
 /-!
 # 23.T10, assembly
@@ -203,7 +206,7 @@ theorem T10_half_decoder_of (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) (h9 : MoT.
   classical
   obtain ⟨F, hF, S, hSinj, hSae⟩ := hsep
   choose g hg hgr using hread
-  obtain ⟨sg, rh, -, -, h19⟩ := thm19_3 γ hγ
+  obtain ⟨sg, rh, -, -, h19⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   -- the path at the rational times of one side
   let k : Side → Chain (DBead γ 1) → ({q : ℚ // 0 ≤ q} → ℝ × ℝ) :=
     fun e H q => g e (q.1 : ℝ) (by exact_mod_cast q.2) H
@@ -234,7 +237,7 @@ theorem T10_half_decoder_of (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) (h9 : MoT.
   -- the sample
   have hC := coupled_sam hγ
   have := hC.prob
-  obtain ⟨r0, hr0m, hr0, hlaw⟩ := prop19_1 γ hγ (samLaw γ) Prod.fst (samCurve γ) hC 0
+  obtain ⟨r0, hr0m, hr0, hlaw⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ (samLaw γ) Prod.fst (samCurve γ) hC 0
   let R : Side → Sam → RawChain (Dec hWin 1) := fun e => (hr0m e).mk (r0 e)
   have hR : ∀ e, Measurable (R e) := fun e => (hr0m e).measurable_mk
   have hRae : ∀ᵐ x ∂samLaw γ, ∀ e, R e x = r0 e x := by
@@ -292,7 +295,7 @@ theorem T10_half_decoder_of (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) (h9 : MoT.
       filter_upwards [hp .left, hp .right] with x h1 h2 e
       cases e
       exacts [h1, h2]
-    filter_upwards [h1, all h2, hG9, (h19 _ _ _ hC).2.1, hZ0, quantum_clock γ hγ _ _ _ hC, all h7, all h8]
+    filter_upwards [h1, all h2, hG9, (h19 _ _ _ hC).2.1, hZ0, MoT.Pf.S17_N17_3.quantum_clock γ hγ _ _ _ hC, all h7, all h8]
       with x h1 h2 h3 h4 h5 h6 h7 h8
     exact ⟨h1, h2, h3, h4.1, h5, h6.2.1, fun e => h7 e _ (h1 e), fun e => h8 e _ (h1 e)⟩
   obtain ⟨A, hAm, hAae, hAg⟩ : ∃ A : Set Sam, MeasurableSet A ∧ (∀ᵐ x ∂samLaw γ, x ∈ A) ∧ ∀ x ∈ A, good x := by
@@ -407,7 +410,7 @@ theorem T10_half_decoder_of (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) (h9 : MoT.
   refine ⟨fun e w => Ge e fun q => w (q.1 : ℝ), fun e =>
     (hGm e).comp (measurable_pi_iff.2 fun q => measurable_pi_apply _), ?_⟩
   intro Ω _ P h ξ hC' η' Z' a e
-  obtain ⟨r', hr'm, hr', hlaw'⟩ := prop19_1 γ hγ P h ξ hC' a
+  obtain ⟨r', hr'm, hr', hlaw'⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ P h ξ hC' a
   have hb : ∀ e, AEMeasurable (fun x => beads γ (r' e x)) P := fun e =>
     (measurable_beads γ 1).comp_aemeasurable (hr'm e)
   have hside := map_side γ P (fun e x => beads γ (r' e x)) hb hlaw' e

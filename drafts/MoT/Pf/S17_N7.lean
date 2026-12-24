@@ -1,6 +1,8 @@
 import MoT.Pf.S17_N7c
 import MoT.SrfOpen
 import MoT.SfcOpen
+import MoT.Pf.S17_N17_2
+import MoT.Pf.S17_main
 
 /-!
 # 17.N17.7: a scale invariant property at almost every time holds at every time
@@ -228,7 +230,7 @@ theorem n17_7_pair {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo
   have inv : ∀ (v : ℝ) (g : PlaneField), Moves γ g → (∀ᵐ c ∂L, Good γ g c) →
       ∀ a : ℂ, a ≠ 0 → F v (chg γ ⊤ (mulChart a) g) = F v g := by
     intro v g hm hg a ha
-    have hD := curveLaw_dilate γ hγ a⁻¹ (inv_ne_zero ha)
+    have hD := MoT.Pf.S17_N17_2.curveLaw_dilate γ hγ a⁻¹ (inv_ne_zero ha)
     set g' : PlaneField := chg γ ⊤ (mulChart a) g with hg'
     have msec : ∀ k : PlaneField, MeasurableSet {c | (Ψ (k, c), v) ∈ G} := fun k =>
       measurable_prodMk_left (x := k) (mE v)
@@ -348,7 +350,7 @@ theorem n17_7_pair {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo
   have mFu : MeasurableSet Fu := by
     change MeasurableSet {p : Dec ⊤ 1 | (p, u) ∈ G}
     exact measurable_prodMk_right hG
-  have h17 := thm17_1 γ hγ P h ξ hC s
+  have h17 := MoT.Pf.S17_main.thm17_1 γ hγ P h ξ hC s
   have hX : ∀ᵐ y ∂(P.map fun x => onSphere₁ γ (h x) (η x)), y ∈ Fu :=
     (ae_map_iff h17.1 mFu).2 at0
   rw [show (P.map fun x => onSphere₁ γ (h x) (η x)) =

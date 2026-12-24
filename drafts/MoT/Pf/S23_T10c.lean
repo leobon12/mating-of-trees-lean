@@ -1,5 +1,6 @@
 import MoT.Pf.S23_T10b
 import MoT.Anc_5_text
+import MoT.Pf.S19_mainA
 
 /-!
 # 23.T10: almost every half is told apart by countably many events
@@ -87,7 +88,7 @@ theorem t10_sep (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) :
       by_contra hne; exact hc' (hN hne)
     rw [← h1, ← h2, hgi hcc]
   · have := hC.prob
-    obtain ⟨R, hRm, hRhalf, hlaw⟩ := prop19_1 γ hγ P h ξ hC t
+    obtain ⟨R, hRm, hRhalf, hlaw⟩ := MoT.Pf.S19_mainA.prop19_1 γ hγ P h ξ hC t
     have hb : AEMeasurable (fun x => beads γ (R e x)) P := (measurable_beads γ 1).comp_aemeasurable (hRm e)
     have hmap : P.map (fun x => beads γ (R e x)) = halfLaw γ := map_side γ P _ (fun e => (measurable_beads γ 1).comp_aemeasurable (hRm e)) hlaw e
     have h0 : ∀ᵐ c ∂(P.map fun x => beads γ (R e x)), c ∈ Nᶜ := by

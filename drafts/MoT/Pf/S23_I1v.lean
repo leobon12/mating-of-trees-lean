@@ -7,6 +7,7 @@ The curve is the one of `MoT.Pf.S17_N7.exists_version`. The pair is made from th
 This rests on 17.N17.3 (`MoT.Sfc.quantum_clock`), Theorem 19.3 (`MoT.Sfc.thm19_3`) and 3.1 (`MoT.Anc.anc_3_1`).
 -/
 import MoT.Pf.S17_N7b
+import MoT.Pf.S19_N7
 
 set_option autoImplicit false
 noncomputable section
@@ -51,7 +52,7 @@ theorem i23_1_versions {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈
       (∀ᵐ x ∂P, η x = (quantumCurve γ (h x) (ξ x)).η) ∧
       ∀ᵐ x ∂P, IsPair γ (h x) (quantumCurve γ (h x) (ξ x)) (Z x) := by
   obtain ⟨V⟩ := MoT.Pf.S17_N7.exists_version hγ hC
-  obtain ⟨σ, r, -, -, H⟩ := thm19_3 γ hγ
+  obtain ⟨σ, r, -, -, H⟩ := MoT.Pf.S19_N7.thm19_3 γ hγ
   obtain ⟨hB, hpair, -⟩ := H P h ξ hC
   obtain ⟨W, hW, he⟩ := MoT.Pf.S23_I1v.exists_measurable_path
     (fun x => lengthPair γ (h x) (quantumCurve γ (h x) (ξ x))) hB.meas (hpair.mono fun x hx => hx.1)
