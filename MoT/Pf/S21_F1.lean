@@ -1,5 +1,4 @@
 import MoT.Pf.S21_F1b
-import MoT.Pf.S18_N8
 import MoT.SkBJoinDef
 
 /-!

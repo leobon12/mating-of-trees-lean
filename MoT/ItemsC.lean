@@ -36,11 +36,12 @@ each jump `r`, the disk `F.disk r` with one marked boundary point.
    wedge is that of the independent triple under `doubly`. The forest of side `s` is glued to the opposite bank of the wedge: that of side
    `.left` to the right bank, that of side `.right` to the left bank. The only parameter is `W`.
 4. The surface, in which contour and natural time are forgotten, almost surely determines its parts, by Borel maps: a forested line its
-   record, a forested wedge the wedge and the forest, a doubly forested wedge the wedge and both forests. They sit in it at fixed places:
-   each homeomorphism between two such surfaces which respects marked point, charts and fields also respects the line with its length, the
-   roots, the disks with their times, the contour, and the beads (`MoT.S27IS.lemma27_4_line`, `lemma27_4_wedges`).
-5. The forested lines for the two sides have the same law as surfaces, even when the line with its length and the roots of the disks are
-   marked on them (`MoT.S27IS.lemma27_5_line`).
+   record, a forested wedge the wedge and the forest, a doubly forested wedge the wedge and both forests. (More is
+   proved elsewhere, not in this statement: they sit in it at fixed places, that is, each homeomorphism between two such surfaces which
+   respects marked point, charts and fields also respects the line with its length, the roots, the disks with their times, the contour, and
+   the beads: `MoT.S27IS.lemma27_4_line`, `lemma27_4_wedges`.)
+5. The forested lines for the two sides have the same law as surfaces. (Also with the line, its length and the roots of the disks marked on
+   them; this is `MoT.S27IS.lemma27_5_line`, not this statement.)
 
 The gluing as a quotient space is `item_1_14_quotient`; that left and right can be told apart is `item_1_14_sides`.
 

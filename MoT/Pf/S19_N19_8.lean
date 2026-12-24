@@ -1,11 +1,4 @@
-import IGBlueprint.Lib.N10_7Launch
-import IGBlueprint.Lib.N34_4BandLiftProof
-import IGBlueprint.Lib.N36_2FinWidSwp
-import IGBlueprint.Lib.N50_2FinYSim
-import IGBlueprint.Lib.N73_1FinSym
-import IGBlueprint.S32Walls
-import IGBlueprint.S76WeldingData
-import MoT.SfcConeDef
+import MoT.Pf.S18_main
 
 /-!
 # Node 19.N19.8, the density clause
@@ -189,6 +182,31 @@ theorem dense_of_good {γ : ℝ} {h : PlaneField} {c : Contour} {S : Set ℝ} (G
   refine ⟨b, ⟨⟨hbm.1.le, hbm.2.le⟩, good b hbm hbb⟩, ?_⟩
   rw [Real.dist_eq, abs_lt]
   exact ⟨by linarith [hb.2.trans_le (min_le_right _ _)], by linarith [(le_max_right _ _).trans_lt hb.1]⟩
+
+/-- **19.N19.8 (D)**, from the second clause of 19.N19.3. -/
+theorem n19_8_dense (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
+    (hC : Coupled γ P h ξ) (hB : ∀ᵐ x ∂P, BlockStays (quantumCurve γ (h x) (ξ x))) :
+    ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+      ∀ (e : Side) (V : Region), IsComp (onSphere (win (halfImage η 0 e))) V → ∀ i : Side,
+        ∀ᵐ s : ℝ, 0 < s → pt (η.η (e.sign * s)) ∈ V →
+          let B := walk (γ ^ 2) η (e.sign * s) i
+          let m := B.merger (walk (γ ^ 2) η 0 i)
+          Icc 0 m.1 ⊆ closure {a ∈ Icc 0 m.1 | B.run a ∈ V} := by
+  have hG := (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
+  filter_upwards [hG, hB, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x G hBx hclk
+  intro η e V hV i
+  obtain ⟨-, hproper, hsurj, -, -, -⟩ := hclk
+  have G' : ∀ᵐ t : ℝ, GoodWalks γ (h x) η (markTimes η (fun _ => 0) ∪ range (fun _ : ℕ => (0 : ℝ)) ∪
+      range (fun _ : Fin 1 => t)) :=
+    (volume_preserving_funUnique (Fin 1) ℝ).symm.quasiMeasurePreserving.ae G
+  have G'' : ∀ᵐ s : ℝ, GoodWalks γ (h x) η (markTimes η (fun _ => 0) ∪ range (fun _ : ℕ => (0 : ℝ)) ∪
+      range (fun _ : Fin 1 => e.sign * s)) := by
+    cases e
+    · simp only [Side.sign, neg_one_mul]
+      exact (Measure.measurePreserving_neg volume).quasiMeasurePreserving.ae G'
+    · simpa only [Side.sign, one_mul] using G'
+  filter_upwards [G''] with s hs hs0 hsV
+  exact dense_of_good hs hproper hsurj hBx (Or.inl (Or.inr ⟨0, rfl⟩)) e hV i hs0 (Or.inr ⟨0, rfl⟩) hsV
 
 /-! ### The same clause for the representative of the part up to the merger -/
 

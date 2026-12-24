@@ -1,13 +1,9 @@
 import MoT.Pf.S19_N1b
-import MoT.Anc16Def
 import MoT.Sec19N1
+import MoT.Anc16Def
 
 /-!
 # 19.N19.1: the two root walks cut the cone into two independent chains of weight `2 - k/2`
-
-The two statements `n19_1_law` and `n19_1_pieces` are proved here from named premises: the cut of the
-cone along one walk with the other walk in its beads, Theorem 15.4 on chains, the conclusions of
-Lemma 18.1 and of (17.2) at the time `0`, and the facts on the charts and lengths of the pieces.
 -/
 
 set_option autoImplicit false

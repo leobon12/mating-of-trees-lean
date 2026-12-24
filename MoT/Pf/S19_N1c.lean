@@ -1,7 +1,4 @@
-import IGBlueprint.Lib.N17_1FinScale
-import IGBlueprint.Lib.N73_1FinSym
-import MoT.Sec19N1
-import MoT.SfcLength
+import MoT.Pf.S19_N1
 
 /-!
 # 19.N19.1: the facts on the pieces, cut in three clauses
@@ -24,7 +21,7 @@ open scoped NNReal ENNReal Real Classical
 
 namespace MoT.Pf.S19_N1
 
-open MoT MoT.Sfc MoT.S19
+open MoT MoT.Sfc MoT.Anc MoT.S19
 
 variable {Ω : Type} [MeasurableSpace Ω]
 
@@ -124,5 +121,77 @@ lemma sum_intervals {ν : Measure ℝ} [NullSingletonClass ν] {I : Set ℕ} {a 
   refine ⟨h1, ?_⟩
   have h2 : Iic (b m) = Iic (a m) ∪ Ioc (a m) (b m) := (Iic_union_Ioc_eq_Iic (hab m hm).le).symm
   rw [h2, measure_union (Iic_disjoint_Ioc le_rfl) measurableSet_Ioc, measure_congr Ioo_ae_eq_Ioc.symm]
+
+/-- The facts on the pieces from the three clauses. -/
+theorem pieceFacts_of (γ : ℝ) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
+    (hgood : RootGood γ P h ξ) (hA : PieceCharts γ P h ξ) (hB : WallShores γ P h ξ)
+    (hO : WallOrder γ P h ξ) : PieceFacts γ P h ξ := by
+  filter_upwards [hgood, hA, hB, hO] with x hg ha hb ho
+  intro η q e d hd
+  obtain ⟨S, h0, hG⟩ := hg
+  have hna : ∀ s, NullSingletonClass (wallLen γ (h x) (halfWalls e q.2 s)) := by
+    intro s
+    have : ∀ i : Side, halfWalls e q.2 s = walk (γ ^ 2) η 0 i →
+        NullSingletonClass (wallLen γ (h x) (halfWalls e q.2 s)) := by
+      intro i hi
+      rw [hi]
+      exact ⟨(hG.common 0 h0 i).2.1⟩
+    cases e <;> cases s
+    all_goals first
+      | exact this .left rfl
+      | exact this .right rfl
+  have hrun : ∀ m, (d.out m).isSome → IsPiece planeRegion (halfWalls e q.2) (d.piece m) := by
+    intro m hm
+    obtain ⟨⟨l', g⟩, hg'⟩ := Option.isSome_iff_exists.1 hm
+    obtain ⟨l, h', c, hr, hp, -⟩ := hd.1 m l' g hg'
+    simp only [RawChain.single] at hr
+    split_ifs at hr
+    have h3 : q.2 = c := congrArg Prod.snd (Prod.mk.inj (Option.some.inj hr)).2
+    rw [h3]
+    exact hp
+  have htot : ∀ s m, (d.out m).isSome → bankTotal γ (fieldAt d.out m) s =
+      wallLen γ (h x) (halfWalls e q.2 s) (Ioo ((d.piece m).a s) ((d.piece m).b s)) := by
+    intro s m hm
+    have hu : AEMeasurable ((d.piece m).u s) (bankLen γ (fieldAt d.out m) s) := by
+      have hc : ContinuousOn ((d.piece m).u s) (Ioi 0) := ((hrun m hm).2 s).2.2.2.2.1
+      have h1 : (bankLen γ (fieldAt d.out m) s).restrict (Ioi 0) = bankLen γ (fieldAt d.out m) s := by
+        unfold bankLen
+        rw [Measure.restrict_restrict measurableSet_Ioi, inter_self]
+      rw [← h1]
+      exact hc.aemeasurable measurableSet_Ioi
+    have h2 := congrArg (fun μ : Measure ℝ => μ univ) (hb e d hd m hm s)
+    simp only [Measure.map_apply_of_aemeasurable hu MeasurableSet.univ, preimage_univ,
+      Measure.restrict_apply_univ] at h2
+    exact h2
+  have key : ∀ s, _ := fun s =>
+    haveI := hna s
+    sum_intervals (ν := wallLen γ (h x) (halfWalls e q.2 s)) (I := {m | (d.out m).isSome})
+      (a := fun m => (d.piece m).a s) (b := fun m => (d.piece m).b s) (l := lab d.out)
+      (fun m hm => ((hrun m hm).2 s).2.2.1)
+      (fun m hm m' hm' hne => (ho e d hd s).1 m m' hm hm' hne) (ho e d hd s).2
+  refine ⟨fun U => ?_, fun s => ?_, fun s m hm => ?_⟩
+  · rw [ha e U]
+    constructor
+    · rintro ⟨p, hp, rfl⟩
+      obtain ⟨m, hm, -, hU⟩ := hd.2.2.1 0 0 q.1 q.2 rfl p hp
+      exact ⟨m, hm, hU⟩
+    · rintro ⟨m, hm, hU⟩
+      exact ⟨_, hrun m hm, hU⟩
+  · conv_rhs => rw [← (key s).1]
+    unfold shoreLen
+    congr 1
+    funext m
+    by_cases hm : (d.out m).isSome
+    · rw [ite_eq_left hm, ite_eq_left (show m ∈ {m | (d.out m).isSome} from hm), hb e d hd m hm s]
+    · rw [ite_eq_right hm, ite_eq_right (show m ∉ {m | (d.out m).isSome} from hm)]
+  · have h1 := (key s).2 m hm
+    have hpre : wallLen γ (h x) (halfWalls e q.2 s) (Iic ((d.piece m).a s)) = prefixLen γ d.out s m := by
+      rw [h1.1]
+      unfold prefixLen
+      refine tsum_congr fun j => ?_
+      by_cases hj : (d.out j).isSome ∧ lab d.out j < lab d.out m
+      · rw [ite_eq_left hj, ite_eq_left (show j ∈ {m | (d.out m).isSome} ∧ _ from hj), htot s j hj.1]
+      · rw [ite_eq_right hj, ite_eq_right (show ¬(j ∈ {m | (d.out m).isSome} ∧ _) from hj)]
+    exact ⟨hpre, by rw [h1.2, hpre, htot s m hm]⟩
 
 end MoT.Pf.S19_N1

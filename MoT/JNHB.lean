@@ -1,4 +1,3 @@
-import MoT.Pf.S19_N19_3
 import MoT.SkBJoinDef
 
 /-!

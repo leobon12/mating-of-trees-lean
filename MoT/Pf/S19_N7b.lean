@@ -1,5 +1,5 @@
 import MoT.Pf.S19_N7a
-import MoT.SkBJoinDef
+import MoT.JNHE
 
 /-!
 # 19.N19.7, second part: independence, stationarity, the reversed setting
@@ -59,6 +59,58 @@ theorem ae_good (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (T : ℕ → ℝ
   obtain ⟨s, hs⟩ := hx.exists
   exact good_mono hs fun y hy => Or.inl (Or.inr hy)
 
+/-- Additivity of the increments at three fixed times. -/
+theorem ae_add (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (s t u : ℝ) :
+    ∀ᵐ x ∂P, Dx γ h ξ s u x = Dx γ h ξ s t x + Dx γ h ξ t u x := by
+  filter_upwards [ae_good hγ hC fun n => if n = 0 then s else if n = 1 then t else u] with x hx
+  have hs : s ∈ range fun n : ℕ => if n = 0 then s else if n = 1 then t else u := ⟨0, by simp⟩
+  have ht : t ∈ range fun n : ℕ => if n = 0 then s else if n = 1 then t else u := ⟨1, by simp⟩
+  have hu : u ∈ range fun n : ℕ => if n = 0 then s else if n = 1 then t else u := ⟨2, by simp⟩
+  exact Prod.ext (Pf.S19_N5a.increment_add hx hs ht hu .left) (Pf.S19_N5a.increment_add hx hs ht hu .right)
+
+theorem indep_Dx (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) : HasIndepIncrements (Dx γ h ξ 0) P := by
+  have := hC.prob
+  intro n t ht
+  set f : Fin n → Ω → ℝ × ℝ := fun i x => Dx γ h ξ (t i.castSucc) (t i.succ) x with hf
+  have hfi : iIndepFun f P := by
+    refine iIndepFun_of_prefix fun k => ?_
+    set a := t k.castSucc with ha
+    obtain ⟨B, -, -, hind, hread⟩ := halves hγ hC a
+    have hpast : ∀ j : {j : Fin n // j < k}, t j.1.succ ≤ a := fun j => ht (Fin.succ_le_castSucc_iff.2 j.2)
+    have hpast' : ∀ j : {j : Fin n // j < k}, t j.1.castSucc ≤ a := fun j =>
+      (ht (Fin.castSucc_le_succ _)).trans (hpast j)
+    have hnext : a ≤ t k.succ := ht (Fin.castSucc_le_succ _)
+    choose g1 hg1m hg1 using fun j => exists_reads hγ .left (a - t j.1.succ) (sub_nonneg.2 (hpast j))
+    choose g2 hg2m hg2 using fun j => exists_reads hγ .left (a - t j.1.castSucc) (sub_nonneg.2 (hpast' j))
+    obtain ⟨g3, hg3m, hg3⟩ := exists_reads hγ .right (t k.succ - a) (sub_nonneg.2 hnext)
+    have h0 : IndepFun (fun x j => g1 j (B .left x) - g2 j (B .left x)) (fun x => g3 (B .right x)) P :=
+      hind.comp (φ := fun b j => g1 j b - g2 j b) (Measurable.of_eval fun j => (hg1m j).sub (hg2m j)) hg3m
+    refine h0.congr ?_ ?_
+    · have hj : ∀ᵐ x ∂P, ∀ j : {j : Fin n // j < k}, g1 j (B .left x) - g2 j (B .left x) = f j x := by
+        refine ae_all_iff.2 fun j => ?_
+        have e1 : a + Side.left.sign * (a - t j.1.succ) = t j.1.succ := by simp [Side.sign]
+        have e2 : a + Side.left.sign * (a - t j.1.castSucc) = t j.1.castSucc := by simp [Side.sign]
+        filter_upwards [hread _ _ _ (hg1 j), hread _ _ _ (hg2 j),
+          ae_add hγ hC a (t j.1.castSucc) (t j.1.succ)] with x h1 h2 h3
+        rw [h1, h2, e1, e2, h3, add_sub_cancel_left]
+      filter_upwards [hj] with x hx
+      exact funext hx
+    · have e3 : a + Side.right.sign * (t k.succ - a) = t k.succ := by simp [Side.sign]
+      filter_upwards [hread _ _ _ hg3] with x hx
+      rw [hx, e3]
+  refine hfi.congr fun i => ?_
+  filter_upwards [ae_add hγ hC 0 (t i.castSucc) (t i.succ)] with x hx
+  simp only [hf, hx, add_sub_cancel_left]
+
+/-- The increments satisfy the hypotheses of 19.N19.6. -/
+theorem statIncr (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) : StatIncr P (Dx γ h ξ) where
+  prob := hC.prob
+  meas := aemeasurable_Dx hγ hC
+  add := ae_add hγ hC
+  stat s t hst := identDistrib_Dx hγ hC hC hst (by ring)
+  indep := indep_Dx hγ hC
+  scale c hc := MoT.JNH.n19_7_scale γ hγ P h ξ hC c hc
+
 /-! ### Reversal of time -/
 
 theorem measurable_retime_neg : Measurable fun c : Contour => retime c fun t => -t := by
@@ -74,6 +126,18 @@ theorem measurable_retime_neg : Measurable fun c : Contour => retime c fun t => 
   convert hm using 1
   funext c
   exact Prod.ext rfl (e c)
+
+theorem coupled_rev (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
+    Coupled γ P h fun x => retime (ξ x) fun t => -t where
+  prob := hC.prob
+  field := hC.field
+  curve := by
+    have hr := Pf.S17_N17_2.curveLaw_reverse γ hγ
+    refine ⟨measurable_retime_neg.comp_aemeasurable hC.curve.1, ?_⟩
+    have e := AEMeasurable.map_map_of_aemeasurable (μ := P) measurable_retime_neg.aemeasurable hC.curve.1
+    rw [hC.curve.2] at e
+    exact e.symm.trans hr.2
+  indep := hC.indep.comp measurable_id measurable_retime_neg
 
 /-- Reversing the time of a curve reverses its parametrization by a measure. -/
 theorem clocked_rev (μ : Measure ℂ) (c : Contour) (τ : ℝ ≃o ℝ) (hτ : ∀ t, τ t = clock μ c t) (h0 : τ 0 = 0) :

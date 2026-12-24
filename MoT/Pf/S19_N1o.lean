@@ -1,6 +1,4 @@
-import MoT.Pf.S19_N1a
-import MoT.Sec19N1
-import MoT.SfcLength
+import MoT.Pf.S19_N1c
 
 /-!
 # 19.N19.1: the pieces along one wall
@@ -23,7 +21,7 @@ open scoped NNReal ENNReal Real Classical
 
 namespace MoT.Pf.S19_N1o
 
-open MoT MoT.Sfc MoT.S19 MoT.Pf.S19_N1 QuantumZipper.CA
+open MoT MoT.Sfc MoT.Anc MoT.S19 MoT.Pf.S19_N1 QuantumZipper.CA
 
 local notation "QH" => QuantumZipper.H
 
@@ -718,5 +716,71 @@ def FullLength (γ : ℝ) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → 
     ∀ e : Side, ∀ d, IsHalfCut γ q e d → ∀ s : Side,
       wallLen γ (h x) (halfWalls e q.2 s)
         (⋃ m ∈ {m | (d.out m).isSome}, Ioo ((d.piece m).a s) ((d.piece m).b s))ᶜ = 0
+
+/-- **The order of the pieces on the walls.** -/
+theorem wallOrder_of (γ : ℝ) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
+    (hgood : RootGood γ P h ξ) (hsame : SameOrder γ P h ξ) (hfull : FullLength γ P h ξ) :
+    WallOrder γ P h ξ := by
+  filter_upwards [hgood, hsame, hfull] with x hg hS hF
+  intro η q e d hd s
+  refine ⟨fun m m' hm hm' hmm => ?_, hF e d hd s⟩
+  obtain ⟨S, h0, hG⟩ := hg
+  change GoodWalks γ (h x) η S at hG
+  set A : Side → Curve := halfWalls e q.2 with hAdef
+  have hAw : A = fun s => walk (γ ^ 2) η 0 (e.select s.opp s) := by
+    funext s
+    rw [hAdef]
+    cases e <;> cases s <;> rfl
+  have hsep : Separated A := by
+    rw [hAw]
+    exact separated_walks hG h0 (fun s => e.select s.opp s) fun s => by cases e <;> cases s <;> rfl
+  have hpole : ∀ s, ∀ t ∈ Ioo (0 : ℝ) 1, (A s).run t ≠ pole := by
+    intro s t ht hc
+    have hends := (hG.ends 0 h0 (e.select s.opp s)).2.2
+    have : t ∈ (A s).times pole := ⟨Ioo_subset_Icc_self ht, hc⟩
+    rw [hAw] at this
+    simp only at this
+    rw [hends] at this
+    exact ht.2.ne this
+  -- the single bead
+  have hbead : ∀ k, (d.out k).isSome → d.idx k = 0 ∧ IsPiece planeRegion A (d.piece k) := by
+    intro k hk
+    obtain ⟨⟨l, g⟩, hg'⟩ := Option.isSome_iff_exists.1 hk
+    obtain ⟨l', h', c', hr, hp, -⟩ := hd.1 k l g hg'
+    unfold RawChain.single at hr
+    split_ifs at hr with h1
+    have hq : (h', c') = q := (Prod.mk.inj (Option.some.inj hr)).2.symm
+    have hc : c' = q.2 := congrArg Prod.snd hq
+    subst hc
+    exact ⟨h1, hp⟩
+  have hU : (d.piece m).U ≠ (d.piece m').U := fun e' =>
+    hmm (hd.2.1 m m' hm hm' ((hbead m hm).1.trans (hbead m' hm').1.symm) e')
+  have hdis := fun t => disjoint_intervals hsep hpole (hbead m hm).2 (hbead m' hm').2 hU t
+  have hne : ∀ k, (d.out k).isSome → ∀ t, (d.piece k).a t < (d.piece k).b t := fun k hk t =>
+    ((hbead k hk).2.2 t).2.2.1
+  -- the order of two intervals which do not meet
+  have sep : ∀ {a b a' b' : ℝ}, a < b → a' < b' → Disjoint (Ioo a b) (Ioo a' b') → a < a' → b ≤ a' := by
+    intro a b a' b' _ h2 h3 h4
+    rw [Ioo_disjoint_Ioo] at h3
+    rcases min_le_iff.1 h3 with h5 | h5 <;> rcases le_max_iff.1 h5 with h6 | h6 <;> linarith
+  have hlab : ∀ k k', (d.out k).isSome → (d.out k').isSome → (d.piece k).a .left < (d.piece k').a .left →
+      lab d.out k < lab d.out k' ∧ (d.piece k).a s < (d.piece k').a s := by
+    intro k k' hk hk' hlt
+    refine ⟨(hd.2.2.2 k k' hk hk').2 (Or.inr ⟨(hbead k hk).1.trans (hbead k' hk').1.symm, hlt⟩), ?_⟩
+    cases s
+    exacts [hlt, hS e d hd k k' hk hk' hlt]
+  have hal : (d.piece m).a .left ≠ (d.piece m').a .left := by
+    intro e'
+    have h1 := hne m hm .left
+    have h2 := hne m' hm' .left
+    have h3 := hdis .left
+    rw [Ioo_disjoint_Ioo, ← e', max_self] at h3
+    rw [← e'] at h2
+    exact absurd h3 (not_le.2 (lt_min h1 h2))
+  rcases lt_or_gt_of_ne hal with hlt | hlt
+  · obtain ⟨hl, ha⟩ := hlab m m' hm hm' hlt
+    exact Or.inl ⟨hl, sep (hne m hm s) (hne m' hm' s) (hdis s) ha⟩
+  · obtain ⟨hl, ha⟩ := hlab m' m hm' hm hlt
+    exact Or.inr ⟨hl, sep (hne m' hm' s) (hne m hm s) (hdis s).symm ha⟩
 
 end MoT.Pf.S19_N1o

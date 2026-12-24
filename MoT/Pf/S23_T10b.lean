@@ -1,6 +1,6 @@
 import MoT.Pf.S23_T10a
 import MoT.Pf.S23_T11
-import MoT.SkBJoinBase
+import MoT.SkBJoinDef
 
 /-!
 # 23.T10, assembly

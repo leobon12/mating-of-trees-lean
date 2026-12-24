@@ -1,6 +1,7 @@
-import MoT.Pf.S19_N5ro
 import MoT.Pf.S19_N5c
 import MoT.Pf.S19_N5d
+import MoT.Pf.S19_N5arc
+import MoT.Pf.S19_N5bank
 import MoT.Pf.S19_N5l
 
 set_option autoImplicit false
@@ -28,7 +29,7 @@ theorem n19_5_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
                 increment γ (h x) η i a (a + e.sign * q) =
                   F e i (DBead.mk γ p, filledIn γ (h x) η a e V q) -
                     (prefixLen γ (forget r) (e.select i.opp i) n).toReal) := by
-  obtain ⟨A, hA⟩ := MoT.Pf.S19_N5ro.n19_5_arco γ hγ
+  obtain ⟨A, hA⟩ := MoT.Pf.S19_N5arc.n19_5_arco γ hγ
   obtain ⟨Λ, hΛ⟩ := MoT.Pf.S19_N5l.n19_5_lengtho γ hγ
   -- a parameter of the filling up to which the area is `v`
   let u : Dec hWin 1 → ℝ → ℝ := fun p v =>
@@ -45,7 +46,7 @@ theorem n19_5_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
     rw [← hC.field.2] at hc
     exact ae_of_ae_map hC.field.1 hc
   filter_upwards [hr, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC, hA P h ξ hC a, hΛ P h ξ hC a,
-    MoT.Pf.S19_N5ro.n19_5_banko γ hγ P h ξ hC a e] with x hrx hq hAx hΛx hBx
+    MoT.Pf.S19_N5bank.n19_5_banko γ hγ P h ξ hC a e] with x hrx hq hAx hΛx hBx
   intro η r hr' n l p V hrn hV hl hb i
   obtain ⟨hm, hprop, -⟩ := hq
   have hpole := MoT.Pf.S19_N5ra.pole_notMem hV

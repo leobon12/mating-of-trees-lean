@@ -1,4 +1,3 @@
-import MoT.Pf.S19_N5
 import MoT.S19BSC
 
 /-!
@@ -7,7 +6,7 @@ import MoT.S19BSC
 `list_reading`: on the canonical space, one Borel function `H` of the decorated bead and the local time, and for every list `r` of the half, every
 block in it and almost every time in the block: the lengths of the earlier banks are finite and the increment from `a` is `H` minus these lengths.
 The function is the one of `core_free` (part C). There the earlier banks are read from one measurable list `R`, with the bank length of the bead class;
-`dilate_list` and `Pf.S19_N5r.n19_5_reading` compare them with those of an arbitrary list, `Pf.S19_N5ro.n19_5_banko` gives that they are finite.
+`dilate_list` and `Pf.S19_N5r.n19_5_reading` compare them with those of an arbitrary list, `Pf.S19_N5bank.n19_5_banko` gives that they are finite.
 -/
 
 set_option autoImplicit false
@@ -94,7 +93,7 @@ theorem list_reading (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hC0 : Coupled γ (m0 γ)
   refine ⟨H, hHm, fun a e => ?_⟩
   obtain ⟨R, hgood, hR⟩ := hH a e
   filter_upwards [hR, hzi a, clock_props γ hγ (m0 γ) hZ ξZ hC0, (hF (m0 γ) hZ ξZ hC0 a e).2,
-    MoT.Pf.S19_N5ro.n19_5_banko γ hγ (m0 γ) hZ ξZ hC0 a e, hgood] with z hz hzz hclock hread hbank hg
+    MoT.Pf.S19_N5bank.n19_5_banko γ hγ (m0 γ) hZ ξZ hC0 a e, hgood] with z hz hzz hclock hread hbank hg
   intro η
   obtain ⟨hhalf, hgeo, hreadR⟩ := hz
   refine ⟨⟨R z, hhalf⟩, fun r hr n l p V hn hV hl hp => ?_⟩

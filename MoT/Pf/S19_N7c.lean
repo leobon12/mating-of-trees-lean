@@ -174,4 +174,34 @@ theorem aemeasurable_uncurry_of_cont [IsProbabilityMeasure P] (Y : ℝ → Ω �
     rw [div_le_iff₀ hn]
     exact Int.floor_le _
 
+/-- The continuous version equals `D(0, t)` at almost every time. -/
+theorem ae_ae_eq (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (Y : ℝ → Ω → ℝ × ℝ)
+    (hc : ∀ x, Continuous fun t => Y t x) (hm : ∀ t, AEMeasurable (Y t) P) (hY : ∀ t, Y t =ᵐ[P] Dx γ h ξ 0 t) :
+    ∀ᵐ x ∂P, ∀ᵐ t : ℝ, Y t x = Dx γ h ξ 0 t x := by
+  have := hC.prob
+  have hG := aemeasurable_jointD hγ hC
+  have hYm := aemeasurable_uncurry_of_cont (P := P) Y hc hm
+  obtain ⟨G', hGm, hGe⟩ := hG
+  obtain ⟨Y', hYm', hYe⟩ := hYm
+  have eG : ∀ᵐ x ∂P, ∀ᵐ t : ℝ, jointD γ h ξ (x, t) = G' (x, t) := Measure.ae_ae_of_ae_prod hGe
+  have eY : ∀ᵐ x ∂P, ∀ᵐ t : ℝ, Y t x = Y' (x, t) := Measure.ae_ae_of_ae_prod hYe
+  have hswap : ∀ {p : Ω × ℝ → Prop}, (∀ᵐ z ∂P.prod (volume : Measure ℝ), p z) → ∀ᵐ t : ℝ, ∀ᵐ x ∂P, p (x, t) := by
+    intro p hp
+    have := (Measure.measurePreserving_swap (μ := (volume : Measure ℝ)) (ν := P)).quasiMeasurePreserving.ae hp
+    exact Measure.ae_ae_of_ae_prod this
+  have hS : MeasurableSet {z : Ω × ℝ | Y' z = G' z} :=
+    measurableSet_eq_fun hYm' hGm
+  have hYG : ∀ᵐ z ∂P.prod (volume : Measure ℝ), Y' z = G' z := by
+    have h1 : ∀ᵐ t : ℝ, ∀ᵐ x ∂P, Y' (x, t) = G' (x, t) := by
+      filter_upwards [hswap hGe, hswap hYe, Measure.ae_ne volume (0 : ℝ)] with t h1 h2 ht
+      filter_upwards [h1, h2, hY t, ae_jointD_fixed hγ hC ht] with x a1 a2 a3 a4
+      rw [← a2, ← a1, a3, a4]
+    have hS' : MeasurableSet {w : ℝ × Ω | Y' w.swap = G' w.swap} := measurable_swap hS
+    have h2 : ∀ᵐ w ∂(volume : Measure ℝ).prod P, Y' w.swap = G' w.swap := (Measure.ae_prod_iff_ae_ae hS').2 h1
+    have := (Measure.measurePreserving_swap (μ := P) (ν := (volume : Measure ℝ))).quasiMeasurePreserving.ae h2
+    simpa using this
+  filter_upwards [eG, eY, Measure.ae_ae_of_ae_prod hYG, ae_jointD hγ hC] with x a1 a2 a3 a4
+  filter_upwards [a1, a2, a3, a4] with t b1 b2 b3 b4
+  rw [b2, b3, ← b1, b4]
+
 end MoT.Pf.S19_N7

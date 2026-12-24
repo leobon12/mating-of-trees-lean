@@ -6,7 +6,6 @@ import MoT.Pf.S23_I1v
 import MoT.Pf.S23_I3
 import MoT.Pf.S23_C4
 import MoT.Pf.S23_T8
-import MoT.SkBJoinBase
 
 /-!
 # S21BS, 23.T8 for a fixed interval

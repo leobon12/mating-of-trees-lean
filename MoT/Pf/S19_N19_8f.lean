@@ -1,7 +1,5 @@
 import MoT.Pf.S19_N19_8e
-import MoT.Pf.S19_N19_8c
 import MoT.Pf.S19_N19_8d
-import MoT.Pf.S19_N1b
 
 /-!
 # Node 19.N19.8, the clause (E)
@@ -533,7 +531,7 @@ variable {Ω : Type} [MeasurableSpace Ω]
 lemma ae_good_ae (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
     (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, ∀ᵐ t : ℝ, ∃ S : Set ℝ, (0 : ℝ) ∈ S ∧ t ∈ S ∧ GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x)) S := by
-  have h1 := (MoT.SkB.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
+  have h1 := (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
   filter_upwards [h1] with x hx
   have h2 := (volume_preserving_funUnique (Fin 1) ℝ).symm (MeasurableEquiv.funUnique (Fin 1) ℝ)
   filter_upwards [h2.quasiMeasurePreserving.ae hx] with t ht

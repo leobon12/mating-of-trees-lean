@@ -142,7 +142,7 @@ theorem item_1_11_scale (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [Measurabl
     let p := fun x => similar γ (a x) (h x, quantumCurve γ (h x) (ξ x))
     (∀ᵐ x ∂P, lengthPair γ (p x).1 (p x).2 = lengthPair γ (h x) (quantumCurve γ (h x) (ξ x))) ∧
       ¬∃ G : (ℝ → ℝ × ℝ) → Contour, Measurable G ∧ ∀ᵐ x ∂P, ∃ θ : ℝ, (p x).2 = rotate θ (G (lengthPair γ (p x).1 (p x).2)) :=
-  Sfc.item1_11_scale γ hγ P h ξ hC a ha hi h1 h2
+  MoT.Pf.SfcItem11s.item1_11_scale γ hγ P h ξ hC a ha hi h1 h2
 
 /-- **Remark 1.12.** Observe `(L, R)` only at the times which are multiples of `1/n`. As `n → ∞` the conditional law of the decorated surface
 `(h, η)` given these observations becomes deterministic.

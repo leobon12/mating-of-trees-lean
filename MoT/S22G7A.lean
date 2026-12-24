@@ -1,5 +1,5 @@
 import MoT.S22G7AE
-import MoT.SfcItems
+import MoT.SfcItemsDef
 
 /-!
 # 22.G7a: the field part of `p ≤ 4/k` (text 30-gap 167-222)

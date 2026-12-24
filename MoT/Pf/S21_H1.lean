@@ -1,6 +1,6 @@
 import MoT.Pf.S21_H1b
+import MoT.JNHB
 import MoT.JNHC
-import MoT.SkBJoinBase
 
 /-!
 # 21.H1: two times of one cut which are related in the tree are in one block

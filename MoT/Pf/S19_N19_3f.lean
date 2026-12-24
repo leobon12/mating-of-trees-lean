@@ -1,5 +1,5 @@
 import MoT.Pf.S17_N17_3b
-import MoT.SfcLength
+import MoT.SfcConeDef
 
 /-!
 # 19.N19.3 (6): the field and the curve re-rooted at a time are again coupled
@@ -324,5 +324,99 @@ theorem goodTime_of {γ : ℝ} {h : PlaneField} {ξ η : Contour} (hξ : ξ.atAr
     show η.η (volInv η u) = η.η (τ u)
     rw [volInv_eq hg (σ := τ.symm) fun t => (hv t).symm]
     rfl
+
+/-! ## The re-rooted system is a coupling -/
+
+/-- **The re-rooted system.** `hpair` is 17.N17.6 for the pair (`Pf.S17_N17_6.n17_6_pair`), `hclock` is the quantum clock of 17.N17.3 for
+this coupling, `harea` is in 17.1 and `hm` in 3.1. -/
+theorem coupled_reroot_meas {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure Ω} {h : Ω → PlaneField}
+    {ξ : Ω → Contour} (hC : Coupled γ P h ξ)
+    (hm : Measurable (qArea γ : Fld deletedPlane → Measure ℂ))
+    (harea : ∀ᵐ c ∂curveLaw γ, c.atArea)
+    (hclock : ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+      MeasureTime (planeArea γ (h x)) η ∧ η.proper ∧ Function.Surjective η.η ∧ η.atMark 0 ∧ η.η 0 = 0 ∧
+        ∃ τ : ℝ ≃o ℝ, (∀ t, τ t = clock (planeArea γ (h x)) (ξ x) t) ∧ τ 0 = 0 ∧ ξ x = retime η τ)
+    (t : ℝ)
+    (hpair : let Z := fun x => (h x, quantumCurve γ (h x) (ξ x))
+      AEMeasurable Z P ∧ ∃ a : PlaneField × Contour → ℝ, Measurable a ∧ (∀ p, 0 < a p) ∧
+        MeasurePreserving
+          (fun p => (chg γ ⊤ (fun z => (a p : ℂ) * z) (rerootField γ p.1 p.2 t), dilate ((a p : ℂ)⁻¹) (reroot p.2 t)))
+          (P.map Z) (P.map Z)) :
+    ∃ (h' : Ω → PlaneField) (ξ' : Ω → Contour) (a : Ω → ℝ), Coupled γ P h' ξ' ∧
+      AEMeasurable (fun x => quantumCurve γ (h' x) (ξ' x)) P ∧ ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+        0 < a x ∧ h' x = chg γ ⊤ (fun z => (a x : ℂ) * z) (rerootField γ (h x) η t) ∧
+          quantumCurve γ (h' x) (ξ' x) = dilate ((a x : ℂ)⁻¹) (reroot η t) := by
+  have := hC.prob
+  set Z := fun x => (h x, quantumCurve γ (h x) (ξ x)) with hZdef
+  obtain ⟨hZ, a, ha, hapos, hT⟩ := hpair
+  set T := fun p : PlaneField × Contour =>
+    (chg γ ⊤ (fun z => (a p : ℂ) * z) (rerootField γ p.1 p.2 t), dilate ((a p : ℂ)⁻¹) (reroot p.2 t)) with hTdef
+  set B := Prod.map (id : PlaneField → PlaneField) areaClocked with hBdef
+  have hB : Measurable B := measurable_id.prodMap meas_areaClocked
+  have hξ : ∀ᵐ x ∂P, (ξ x).atArea := by
+    refine ae_of_ae_map (p := fun c : Contour => c.atArea) hC.curve.1 ?_
+    rw [hC.curve.2]; exact harea
+  have hgood : ∀ᵐ x ∂P, GoodTime γ (Z x) ∧ B (Z x) = (h x, ξ x) := by
+    filter_upwards [hξ, hclock] with x hx hcx
+    obtain ⟨hμ, hpr, -, -, -, τ, -, h0, he⟩ := hcx
+    obtain ⟨h1, h2⟩ := goodTime_of hx hpr.1 hμ τ h0 he
+    exact ⟨h1, Prod.ext rfl h2⟩
+  have hZg : ∀ᵐ p ∂P.map Z, GoodTime γ p :=
+    (ae_map_iff hZ (meas_goodTime hm)).2 (hgood.mono fun _ h => h.1)
+  have hTg : ∀ᵐ x ∂P, GoodTime γ (T (Z x)) := ae_of_ae_map hZ (hT.quasiMeasurePreserving.ae hZg)
+  have hTZ : AEMeasurable (fun x => T (Z x)) P := by
+    have : AEMeasurable T (P.map Z) := hT.measurable.aemeasurable
+    exact hT.measurable.comp_aemeasurable hZ
+  have hlaw : P.map (fun x => B (T (Z x))) = P.map (fun x => (h x, ξ x)) := by
+    have e : P.map (fun x => (h x, ξ x)) = P.map (fun x => B (Z x)) :=
+      Measure.map_congr (hgood.mono fun _ h => h.2.symm)
+    have e1 : P.map (fun x => B (T (Z x))) = ((P.map Z).map T).map B := by
+      rw [Measure.map_map hB hT.measurable, AEMeasurable.map_map_of_aemeasurable
+        (hB.comp hT.measurable).aemeasurable hZ]
+      rfl
+    rw [e, e1, hT.map_eq, AEMeasurable.map_map_of_aemeasurable hB.aemeasurable hZ]
+    rfl
+  set h' := fun x => (T (Z x)).1 with hh'
+  set ξ' := fun x => areaClocked (T (Z x)).2 with hξ'
+  have hh'm : AEMeasurable h' P := measurable_fst.comp_aemeasurable hTZ
+  have hξ'm : AEMeasurable ξ' P := (meas_areaClocked.comp measurable_snd).comp_aemeasurable hTZ
+  have hjoint : P.map (fun x => (h' x, ξ' x)) = P.map (fun x => (h x, ξ x)) := hlaw
+  have hfst : P.map h' = P.map h := by
+    have := congrArg (Measure.map Prod.fst) hjoint
+    rwa [AEMeasurable.map_map_of_aemeasurable measurable_fst.aemeasurable (hh'm.prodMk hξ'm),
+      AEMeasurable.map_map_of_aemeasurable measurable_fst.aemeasurable (hC.field.1.prodMk hC.curve.1)] at this
+  have hsnd : P.map ξ' = P.map ξ := by
+    have := congrArg (Measure.map Prod.snd) hjoint
+    rwa [AEMeasurable.map_map_of_aemeasurable measurable_snd.aemeasurable (hh'm.prodMk hξ'm),
+      AEMeasurable.map_map_of_aemeasurable measurable_snd.aemeasurable (hC.field.1.prodMk hC.curve.1)] at this
+  refine ⟨h', ξ', fun x => a (Z x), ⟨hC.prob, ⟨hh'm, hfst.trans hC.field.2⟩, ⟨hξ'm, hsnd.trans hC.curve.2⟩, ?_⟩,
+    (measurable_snd.comp_aemeasurable hTZ).congr (hTg.mono fun x hx => (quantumCurve_areaClocked hx).symm), ?_⟩
+  · refine (indepFun_iff_map_prod_eq_prod_map_map hh'm hξ'm).2 ?_
+    rw [hjoint, hfst, hsnd]
+    exact (indepFun_iff_map_prod_eq_prod_map_map hC.field.1 hC.curve.1).1 hC.indep
+  · filter_upwards [hTg] with x hx
+    exact ⟨hapos _, rfl, quantumCurve_areaClocked hx⟩
+
+/-- **The re-rooted system.** `hpair` is 17.N17.6 for the pair (`Pf.S17_N17_6.n17_6_pair`), `hclock` is the quantum clock of 17.N17.3 for
+this coupling, `harea` is in 17.1 and `hm` in 3.1. -/
+theorem coupled_reroot {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure Ω} {h : Ω → PlaneField}
+    {ξ : Ω → Contour} (hC : Coupled γ P h ξ)
+    (hm : Measurable (qArea γ : Fld deletedPlane → Measure ℂ))
+    (harea : ∀ᵐ c ∂curveLaw γ, c.atArea)
+    (hclock : ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+      MeasureTime (planeArea γ (h x)) η ∧ η.proper ∧ Function.Surjective η.η ∧ η.atMark 0 ∧ η.η 0 = 0 ∧
+        ∃ τ : ℝ ≃o ℝ, (∀ t, τ t = clock (planeArea γ (h x)) (ξ x) t) ∧ τ 0 = 0 ∧ ξ x = retime η τ)
+    (t : ℝ)
+    (hpair : let Z := fun x => (h x, quantumCurve γ (h x) (ξ x))
+      AEMeasurable Z P ∧ ∃ a : PlaneField × Contour → ℝ, Measurable a ∧ (∀ p, 0 < a p) ∧
+        MeasurePreserving
+          (fun p => (chg γ ⊤ (fun z => (a p : ℂ) * z) (rerootField γ p.1 p.2 t), dilate ((a p : ℂ)⁻¹) (reroot p.2 t)))
+          (P.map Z) (P.map Z)) :
+    ∃ (h' : Ω → PlaneField) (ξ' : Ω → Contour) (a : Ω → ℝ), Coupled γ P h' ξ' ∧
+      ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+        0 < a x ∧ h' x = chg γ ⊤ (fun z => (a x : ℂ) * z) (rerootField γ (h x) η t) ∧
+          quantumCurve γ (h' x) (ξ' x) = dilate ((a x : ℂ)⁻¹) (reroot η t) := by
+  obtain ⟨h', ξ', a, h1, -, h2⟩ := coupled_reroot_meas hC hm harea hclock t hpair
+  exact ⟨h', ξ', a, h1, h2⟩
 
 end MoT.Pf.S19_N19_3

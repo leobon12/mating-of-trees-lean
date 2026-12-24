@@ -2,7 +2,6 @@ import MoT.Pf.S19_N1c
 import MoT.Pf.S19_N1e
 import MoT.Pf.S19_N19_2a
 import MoT.Pf.S19_N19_2c
-import MoT.Pf.S19_N1
 import MoT.Pf.S19_N19_2d
 
 /-!

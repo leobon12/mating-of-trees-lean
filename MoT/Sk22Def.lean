@@ -1,4 +1,4 @@
-import MoT.SfcItems
+import MoT.SfcItemsDef
 
 /-!
 # Words for the pieces of Section 22 (writer Sk22)

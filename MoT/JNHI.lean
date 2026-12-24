@@ -1,15 +1,10 @@
-import MoT.Pf.S19_N1f
-import MoT.Pf.S19_N1o
-import MoT.Pf.S19_N19_8fill
-import MoT.Pf.S19_N19_8g
-import MoT.Sec19N3
-import MoT.Pf.S19_N19_8f
+import MoT.JnH3
 
 /-!
 # Joining, part I: `halfFields`
 
 The chart of a block of a half in which the filling is seen is the chart of the piece between the two root walks up to a dilation (19.N19.8 (E)), so
-the list of the blocks is a list of the pieces; its order is that of 19.N19.3 (`n19_3_order`).
+the list of the blocks is a list of the pieces; its order is that of 19.N19.3 (`JnH3.n19_3_order`).
 -/
 
 set_option autoImplicit false
@@ -96,7 +91,7 @@ theorem halfFields : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ �
       ∀ (e : Side) (r : RawChain (Dec hWin 1)), IsHalf γ (h x) η 0 e r →
         plainBeads γ (forget r) = halfChain γ e (rootWalls γ (h x) η) := by
   intro Ω _ γ hγ P h ξ hC
-  filter_upwards [root_good γ hγ P h ξ hC, piece_charts γ hγ P h ξ hC, marks γ hγ P h ξ hC, n19_3_order γ hγ P h ξ hC 0] with x hx hA hM hO
+  filter_upwards [root_good γ hγ P h ξ hC, piece_charts γ hγ P h ξ hC, marks γ hγ P h ξ hC, MoT.JnH3.n19_3_order γ hγ P h ξ hC 0] with x hx hA hM hO
   obtain ⟨S, h0, G⟩ := hx
   intro η e r hr
   obtain ⟨V, hV1, hV2⟩ := hr
