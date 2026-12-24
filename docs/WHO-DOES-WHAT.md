@@ -51,7 +51,7 @@ are complete we prove only pieces which rest on the libraries alone. The names a
 | Reading of the definitions of the surfaces and of the space-filling curve, before they are frozen; first `SrfLaws`, `SrfCut`, items 1.4, 1.5, 1.9 | done on 24 December; the faults found (disk and sphere bounds, `igBlueprint_cone`) are in issue 1 |
 | Comparison of the rows of Half 2 in `map.tsv` with the text: [`reading/map-corrections-half-2.tsv`](reading/map-corrections-half-2.tsv) | done on 24 December, by reading |
 | Independent reading of `For*.lean` | statements 27.3, 27.6, 28.1, 28.2 and items 1.14 to 1.17 done; `Welding`, `IsWall`, `IsConeWall` read twice, no fault |
-| Exact statements of Half 2 which Half 1 uses, each typed once and read once more against the text, proofs `sorry`: `Sec02.lean` (2.B6, 2.B7, 2.C7), `Sec22.lean` (22.C1), `Sec23.lean` (23.T10), `Sec27.lean` (27.F1, F3, F5, F7, and the running supremum of F4), `Sec27L.lean` (27.L1), `Sec27G.lean` (27.G2, G4). Typed before: 27.F4 `ae_isGoodPath`, 27.U3 `thm27_6`, 2.B6 `lemma_2_1` and `localTime_unique` | done on 24 December; 27.F2, F6, F8 and 2.B3 follow |
+| Exact statements of Half 2 which Half 1 uses, each typed once and read once more against the text, proofs `sorry`: `Sec02.lean` (2.B6, 2.B7, 2.C7), `Sec22.lean` (22.C1), `Sec23.lean` (23.T10), `Sec27.lean` (27.F1, F3, F5, F7, and the running supremum of F4), `Sec27b.lean` (27.F2, F6, F8), `Sec27L.lean` (27.L1), `Sec27G.lean` (27.G2, G4). Typed before: 27.F4 `ae_isGoodPath`, 27.U3 `thm27_6`, 2.B6 `lemma_2_1` and `localTime_unique` | done on 24 December; 2.B3 and 2.C7 are proved (`Pf/S02_B3a.lean`, `Pf/S02_B3b.lean`, `Pf/S02_C7.lean`) |
 
 **Proofs in Half 2.** Started on 24 December. The names are those of `map.tsv`. Until the build files are here each piece has a
 file in `drafts/MoT/Pf/`, with the name of its section and row.
@@ -68,7 +68,7 @@ file in `drafts/MoT/Pf/`, with the name of its section and row.
 | 23 | P1 (translations and dyadic dilations), P2 (the joining walk; the same statement as 20.N20.1, written once), P5a (energies of harmonic parts), C1 (the exterior map) | P3 | P6 (crossings): `S23_P6.lean`; T7 (the abstract Efron-Stein inequality): `S23_T7.lean` |
 | 24 | L2 (conformal maps of disks with shrinking holes), N7 (the lifted radial bead measure), N10 (the median chart of a rooted disk) | | N6a (tilted Poisson chain with one selected point): `S24_N6a.lean`; L1 (interior points of the approximating disk curves): `S24_L1.lean` |
 | 25 | Fl1 (the paired filling in the half-plane is the critical chord with rooted fillings) | | Fl5 (a disk filling is read from its image under the closed-disk map): `S25_Fl5.lean` |
-| 26 | Tr10 (limits of subsequences in a good set) | | Tr8 (countably many experiments coupled over one sample): `S26_Tr8.lean` |
+| 26 | | | Tr8 (countably many experiments coupled over one sample): `S26_Tr8.lean`; Tr10 (limits of subsequences in a good set): `S26_Tr10.lean` |
 | 27 | F1 (the jumps of the stable process) | C1, F5 | |
 
 ## Changes of statements
