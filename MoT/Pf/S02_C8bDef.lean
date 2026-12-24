@@ -1,5 +1,5 @@
 import InteractingSLE.Foundations.Brownian.Exit
-import MoT.Pf.S02_C2i
+import MoT.LevConeDef
 
 /-!
 # 2.C8b: the words of the gap measure
@@ -61,10 +61,5 @@ def onSides (θ : ℝ) (g : ℂ → ℝ) : Measure ℂ :=
   ((volume.restrict (Ioi (0 : ℝ))).withDensity fun r => ENNReal.ofReal (g r)).map (fun r : ℝ => (r : ℂ)) +
     ((volume.restrict (Ioi (0 : ℝ))).withDensity fun r => ENNReal.ofReal (g (r * Complex.exp (θ * Complex.I)))).map
       (fun r : ℝ => r * Complex.exp (θ * Complex.I))
-
-/-- `f_{t₀}(y₀) ∏ P_{t_i - t_{i-1}}(y_{i-1}, y_i)`. -/
-def fddDens (θ : ℝ) {m : ℕ} (t : Fin (m + 1) → ℝ≥0) (y : Fin (m + 1) → ℂ) : ℝ :=
-  entrance (π / θ) (t 0) (y 0) *
-    ∏ i : Fin m, MoT.Pf.S02_C2i.coneKernel θ ((t i.succ : ℝ) - t i.castSucc) (y i.castSucc) (y i.succ)
 
 end MoT.Sec2C8b

@@ -1,6 +1,6 @@
 import MoT.S19BRBC
 import MoT.S19BRBD
-import MoT.SkB
+import MoT.S17BS
 
 /-!
 # 19.N19.7, two consequences of Theorem 19.3
@@ -60,7 +60,7 @@ theorem n19_7_moves : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ 
   have hmd : ∀ᵐ c ∂curveLaw γ, c ∈ Md := ae_md hk
   have hdil : ∀ᵐ c ∂curveLaw γ, Dil (γ ^ 2) m c := by
     filter_upwards [hmd, walks_dilate γ hγ m hm] with c h1 h2 using ⟨h1, h2⟩
-  obtain ⟨_, _, _, _, _, _, _, hsh⟩ := SkB.n17_7 γ hγ P h ξ hC (fun _ => b) aemeasurable_const (indepFun_const_left _ _)
+  obtain ⟨_, _, _, _, _, _, _, hsh⟩ := MoT.S17BS.n17_7_check γ hγ P h ξ hC (fun _ => b) aemeasurable_const (indepFun_const_left _ _)
   filter_upwards [hsh, ae_path hγ hC, ae_good1 hγ hC, ae_clockable hγ hC, ae_time0 hγ hC hrev, ae_fix hγ hC 0 hrev, ae_time0 hγ hC hdil,
     ae_fix hγ hC 0 hdil] with x h1 h2 h3 h4 r1 r0 d1 d0
   have h1 := h1.1

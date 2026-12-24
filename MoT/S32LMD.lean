@@ -1,5 +1,4 @@
 import MoT.S32LMC
-import MoT.S32L6CD
 
 /-!
 # 32.L6a, part D: a measurable enumeration of the gaps and of the jumps in them

@@ -1,7 +1,5 @@
-import MoT.S26TR15B
 import MoT.S26TR15C
-import MoT.S26TR6
-import MoT.Sk26t
+import MoT.S26TR12
 
 /-!
 # 26.Tr15, part D: the kernel of the disks at almost every size (`S26TR15.n26_Tr15a`)
@@ -68,7 +66,7 @@ theorem large_sizes (hγ : γ ∈ Ioo (√2) 2) (hS : Sample γ σ P h ξ ℓ) (
     rw [hexp, show 4 / γ ^ 2 / 2 = 2 / γ ^ 2 by ring]; exact hS.count
   obtain ⟨-, -, -, ⟨N, hN⟩, H⟩ := S26TR6.n26_Tr6 hS.pos hρ hS.bm hS.meas hS.clock hg j one_pos one_pos
   obtain ⟨m1, H1⟩ := H N hN
-  obtain ⟨-, H2⟩ := Sk26t.n26_Tr12 hγ hS j hΨ one_pos hN
+  obtain ⟨-, H2⟩ := MoT.S26TR12.n26_Tr12 hγ hS j hΨ one_pos hN
   obtain ⟨μ, hμp, hμ⟩ := exc_laws hS.pos hρ j
   set ν := Sk24.sizeLaw (4 / γ ^ 2) with hν
   have hνp : IsProbabilityMeasure ν := ⟨S24J.size_mass hp⟩

@@ -25,6 +25,16 @@ theorem f3_marked_filtration (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) (
     ∃ 𝓕 : Filtration ℝ≥0 mΩ, IsMarkedFilt 𝓕 X D P :=
   f3_marked_filtration_aux hp hX hXm hD
 
+/-- **F3(a).** Strong Markov property of the marked process at a finite stopping time. -/
+theorem f3_strong_markov (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) (hD : HasMarks K X D P)
+    {𝓕 : Filtration ℝ≥0 mΩ} (h𝓕 : IsMarkedFilt 𝓕 X D P) (S : Ω → ℝ≥0)
+    (hS : IsStoppingTime 𝓕 fun ω => (S ω : WithTop ℝ≥0)) :
+    IdentDistrib (fun ω => markedAfter (path X ω) (fun r => D r ω) (S ω))
+        (fun ω => markedAfter (path X ω) (fun r => D r ω) 0) P P ∧
+      Indep hS.measurableSpace
+        (MeasurableSpace.comap (fun ω => markedAfter (path X ω) (fun r => D r ω) (S ω)) inferInstance) P :=
+  f3_strong_markov_aux hp hX hD h𝓕 S hS
+
 /-- **F3(a).** The pieces of the marked path between the passages of increasing depths are independent. -/
 theorem f3_pieces_indep (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P) (hD : HasMarks K X D P) (y : ℕ → ℝ)
     (hy0 : y 0 = 0) (hy : StrictMono y) :

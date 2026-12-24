@@ -1,5 +1,4 @@
 import MoT.Sk22JoinB
-import MoT.S15B51E
 import MoT.S22G10
 
 /-!
@@ -116,10 +115,10 @@ theorem join1_9 : ∀ (γ : ℝ) (hγ : γ ∈ Ioo 0 2),
           (wedge γ (2 - γ ^ 2 / 2)).prod (wedge γ (2 - γ ^ 2 / 2)) ∧
         P.map (fun x => (beads γ (r .left x), beads γ (r .right x))) = (halfLaw γ).prod (halfLaw γ) := by
   intro γ hγ
-  refine ⟨fun _ => join1_10 γ hγ, fun P h ξ hC => ⟨?_, fun t => thm17_1 γ hγ P h ξ hC t, ?_⟩⟩
+  refine ⟨fun _ => join1_10 γ hγ, fun P h ξ hC => ⟨?_, fun t => MoT.SkB.thm17_1 γ hγ P h ξ hC t, ?_⟩⟩
   · filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x hx
     exact ⟨hx.1, hx.2.2.2.2.1⟩
-  · obtain ⟨r, hm, hr, hl⟩ := prop19_1 γ hγ P h ξ hC 0
+  · obtain ⟨r, hm, hr, hl⟩ := MoT.SkB.prop19_1 γ hγ P h ξ hC 0
     refine ⟨r, hm, hr, ?_, hl⟩
     obtain ⟨g, hg, hgr⟩ := S13S2.plain_forget (γ := γ)
     have hw : (halfLaw γ).map g = wedge γ (2 - γ ^ 2 / 2) := by

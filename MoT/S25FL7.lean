@@ -1,7 +1,7 @@
 import MoT.S25FL7A
-import MoT.SkBa
 import MoT.S31B1H
 import MoT.Pf.S02_C4
+import MoT.S21BT
 import MoT.S25JB
 
 /-!
@@ -166,7 +166,7 @@ theorem n25_Fl7 : ∀ {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] (hγ : γ ∈ 
   intro γ Ω _ hγ P h ξ hC a
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
   obtain ⟨σ, ρ, hσ, hρ, h19⟩ := thm19_3 γ hγ'
-  obtain ⟨M, hH3⟩ := SkB.n21_H3 γ hγ'
+  obtain ⟨M, hH3⟩ := MoT.S21BT.n21_H3 γ hγ'
   obtain ⟨hZ, hpair, -⟩ := h19 P h ξ hC
   have := hZ.prob
   have hlow := MoT.Pf.S02_C0.ae_unbounded_below hσ (S31B1.planar_of_pair hZ (abs_le.2 ⟨hρ.1.le, hρ.2.le⟩))

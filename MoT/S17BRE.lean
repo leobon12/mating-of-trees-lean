@@ -1,11 +1,11 @@
 import MoT.S17BRB
-import MoT.Sec17W
+import MoT.Pf.S17_N17W
 
 /-!
 # S17BR, sixth part: the law of field and curve after a small negative bump
 
 `push f u p`: the field of `p` with `u f` added. For a test function `f ≤ 0` off the origin and the unit circle, and `0 < u < 1`, the law stays
-absolutely continuous and changes little in total variation (`MoT.Sec17N17W.ac_shift`, `tv_shift`).
+absolutely continuous and changes little in total variation (`Pf.S17_N17W.ac_shift`, `Pf.S17_N17W.tv_shift`).
 -/
 
 set_option autoImplicit false
@@ -68,7 +68,7 @@ theorem push_ac {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {f : PlaneTest} (hf : Dip f) {
   rw [push_law hγ]
   refine Measure.AbsolutelyContinuous.prod ?_ Measure.AbsolutelyContinuous.rfl
   have hd := hf.smul hu
-  refine MoT.Sec17N17W.ac_shift γ (4 - γ ^ 2) hγ (weight_pos hγ) (u • f) hd.supp fun r _ => ?_
+  refine MoT.Pf.S17_N17W.ac_shift γ (4 - γ ^ 2) hγ (weight_pos hγ) (u • f) hd.supp fun r _ => ?_
   have h := intervalIntegral.integral_nonneg (μ := volume) (f := fun θ => -(u • f) (circleMap 0 r θ)) Real.two_pi_pos.le
     fun θ _ => neg_nonneg.2 (hd.nonpos _)
   rw [intervalIntegral.integral_neg] at h
@@ -93,7 +93,7 @@ def gap (γ : ℝ) (f : PlaneTest) (u : ℝ) : ℝ :=
   IGBlueprint.tv ((coneField γ (4 - γ ^ 2)).map fun h => h + regular ⊤ (fun z => u * f z)) (coneField γ (4 - γ ^ 2))
 
 theorem gap_tendsto {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {f : PlaneTest} (hf : Dip f) : Tendsto (gap γ f) (𝓝 0) (𝓝 0) := by
-  have h := MoT.Sec17N17W.tv_shift γ (4 - γ ^ 2) hγ (weight_pos hγ) 1 (fun _ => f) fun _ => hf.supp
+  have h := MoT.Pf.S17_N17W.tv_shift γ (4 - γ ^ 2) hγ (weight_pos hγ) 1 (fun _ => f) fun _ => hf.supp
   have h1 : Tendsto (fun (u : ℝ) (_ : Fin 1) => u) (𝓝 0) (𝓝 0) :=
     tendsto_pi_nhds.2 fun _ => tendsto_id
   refine (h.comp h1).congr fun u => ?_

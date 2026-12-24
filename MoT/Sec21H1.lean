@@ -1,4 +1,6 @@
-import MoT.SfcCone
+import IGBlueprint.S76QuantumData
+import MoT.SfcSides
+import MoT.SfcTree
 
 /-!
 # 21.H1 and 21.H2: links respect the intrinsic half; records are the banks (statements on paper, no proofs)
@@ -49,65 +51,5 @@ def halfSame (c : Contour) (a : ℝ) (e : Side) (u v : ℝ) : Prop :=
 
 /-- `T` is a record (running minimum, weak) of the coordinate of colour `i` of the outward pair `z`. -/
 def IsRec (z : ℝ → ℝ × ℝ) (i : Side) (T : ℝ) : Prop := 0 ≤ T ∧ ∀ s ∈ Icc 0 T, coord i (z T) ≤ coord i (z s)
-
-/-- **21.H1.** Two times of one half which are linked in one colour give the same point of the intrinsic half. -/
-theorem h21_1 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField)
-    (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (T : ℕ → ℝ) :
-    ∀ᵐ x ∂P, ∀ a ∈ range T ∪ range ((↑) : ℚ → ℝ), ∀ (e : Side),
-      let η := quantumCurve γ (h x) (ξ x)
-      let Z := lengthPair γ (h x) η
-      ∀ (i : Side) (u v : ℝ), 0 ≤ u → 0 ≤ v →
-        (a + e.sign * u, a + e.sign * v) ∈ treeRel (fun t => coord i (Z t)) → halfSame η a e u v := by
-  sorry
-
-/-- **21.H2, where a record is.** Every block has a chart; for every choice `F` of charts, at a record time `τ` of colour `i`
-at level `-x`: (a) if `τ` is inside the traversal of a block `V`, the curve is on the bank of colour `i` of its chart, and `x`
-is the total bank length of the earlier blocks plus the length of the bank from `0` to that point; (b) if `τ` is inside no
-traversal (a pinch), `x` is the total bank length of the blocks already closed. -/
-theorem h21_2_record (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField)
-    (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (T : ℕ → ℝ) :
-    ∀ᵐ x ∂P, ∀ a ∈ range T ∪ range ((↑) : ℚ → ℝ), ∀ (e : Side),
-      let η := quantumCurve γ (h x) (ξ x)
-      let Z := lengthPair γ (h x) η
-      let z : ℝ → ℝ × ℝ := fun u => Z (a + e.sign * u) - Z a
-      let W := onSphere (win (halfImage η a e))
-      let S := timesIn η a e
-      (∀ V, IsComp W V → ∃ f b, BlockChart (outward η a e) V f b) ∧
-      ∀ F : Region → SphereMap, (∀ V, IsComp W V → ∃ b, BlockChart (outward η a e) V (F V) b) →
-        ∀ (i : Side) (τ : ℝ), IsRec z i τ →
-          let σ := chartSide e i
-          let g := fun V => chg γ hWin (localCoord (F V)) (h x)
-          (∀ V, IsComp W V → (∃ u ∈ S V, u < τ) → (∃ u ∈ S V, τ < u) →
-            ∃ r : ℝ, 0 ≤ r ∧ (realPt (σ.sign * r), τ) ∈ landing η a e (F V) ∧
-              ENNReal.ofReal (-coord i (z τ)) =
-                (∑' V' : {V' : Region // IsComp W V' ∧ V' ≠ V ∧ ∀ u ∈ S V', ∀ v ∈ S V, u < v},
-                    bankTotal γ (g V'.1) σ) + bankLen γ (g V) σ (Ioc 0 r)) ∧
-          ((∀ V, IsComp W V → (∀ u ∈ S V, u ≤ τ) ∨ (∀ u ∈ S V, τ ≤ u)) →
-            ENNReal.ofReal (-coord i (z τ)) =
-              ∑' V : {V : Region // IsComp W V ∧ ∀ u ∈ S V, u ≤ τ}, bankTotal γ (g V.1) σ) := by
-  sorry
-
-/-- **21.H2, continuous and onto the bank.** On each bank of each block the length from `0` is finite, continuous and strictly
-increasing (so the point at a given length is a continuous function of the length), and each of its points is reached at a
-record time of its colour, at the level given by that length. -/
-theorem h21_2_onto (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField)
-    (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (T : ℕ → ℝ) :
-    ∀ᵐ x ∂P, ∀ a ∈ range T ∪ range ((↑) : ℚ → ℝ), ∀ (e : Side),
-      let η := quantumCurve γ (h x) (ξ x)
-      let Z := lengthPair γ (h x) η
-      let z : ℝ → ℝ × ℝ := fun u => Z (a + e.sign * u) - Z a
-      let W := onSphere (win (halfImage η a e))
-      let S := timesIn η a e
-      ∀ F : Region → SphereMap, (∀ V, IsComp W V → ∃ b, BlockChart (outward η a e) V (F V) b) →
-        ∀ (i : Side) (V : Region), IsComp W V →
-          let σ := chartSide e i
-          let g := fun V => chg γ hWin (localCoord (F V)) (h x)
-          let len := fun r : ℝ => bankLen γ (g V) σ (Ioc 0 r)
-          (∀ r, len r < ⊤) ∧ ContinuousOn len (Ici 0) ∧ StrictMonoOn len (Ici 0) ∧
-          ∀ r : ℝ, 0 ≤ r → ∃ τ : ℝ, IsRec z i τ ∧ (realPt (σ.sign * r), τ) ∈ landing η a e (F V) ∧
-            ENNReal.ofReal (-coord i (z τ)) =
-              (∑' V' : {V' : Region // IsComp W V' ∧ V' ≠ V ∧ ∀ u ∈ S V', ∀ v ∈ S V, u < v},
-                  bankTotal γ (g V'.1) σ) + len r := by
-  sorry
 
 end MoT.Sec21H

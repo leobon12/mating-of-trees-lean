@@ -1,0 +1,99 @@
+import MoT.SfcLength
+import MoT.SrfLaws
+
+/-! # Definitions and lemmas for `SfcCone` -/
+
+set_option autoImplicit false
+noncomputable section
+
+open MeasureTheory ProbabilityTheory Set Filter Topology
+open scoped NNReal ENNReal Real Classical
+open IGBlueprint
+
+namespace MoT.Sfc
+
+/-- The setting of Theorem 1.9: a `γ`-quantum cone (weight `4 - γ²`) in `(ℂ; 0, ∞)` and, independent of it, the whole-plane
+space-filling `SLE_K` from `∞` to `∞`, `ξ` in Lebesgue area time. The curve of the theorem is `quantumCurve γ (h x) (ξ x)`. -/
+structure Coupled (γ : ℝ) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour) : Prop where
+  prob : IsProbabilityMeasure P
+  field : HasLawOn P h (coneField γ (4 - γ ^ 2))
+  curve : HasLawOn P ξ (curveLaw γ)
+  indep : IndepFun h ξ P
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+/-! ### Section 18 -/
+
+/-- The conclusions of Lemma 18.1 for the walks of both colours at the times of a set `S`. The clock of `c` is arbitrary. -/
+structure GoodWalks (γ : ℝ) (h : PlaneField) (c : Contour) (S : Set ℝ) : Prop where
+  /-- unique visits at the cuts -/
+  single : ∀ t ∈ S, c.η ⁻¹' {c.η t} = {t}
+  /-- each walk goes from the tip to `∞`, which it reaches only at its end -/
+  ends : ∀ t ∈ S, ∀ i, let A := walk (γ ^ 2) c t i
+    A.start = pt (c.η t) ∧ A.finish = pole ∧ A.times pole = {1}
+  /-- the two walks are the common boundary of past and future -/
+  frontier : ∀ t ∈ S, cut c t = (walk (γ ^ 2) c t .left).finiteTrace ∪ (walk (γ ^ 2) c t .right).finiteTrace
+  /-- two walks of one colour have a first permanent merger -/
+  merge : ∀ s ∈ S, ∀ t ∈ S, s ≠ t → ∀ i, let A := walk (γ ^ 2) c s i; let B := walk (γ ^ 2) c t i
+    IsLeast (A.tailPairs B) (A.merger B)
+  /-- the image of an interval is bounded by the two joining walks -/
+  between : ∀ s ∈ S, ∀ t ∈ S, s < t → _root_.frontier (c.interval s t) ⊆
+    ⋃ i, ((walk (γ ^ 2) c s i).joinPath (walk (γ ^ 2) c t i)).finiteTrace
+  /-- a common length of both banks: diffuse, of full support, finite on prefixes, infinite in total -/
+  common : ∀ t ∈ S, ∀ i, let A := walk (γ ^ 2) c t i; let ν := wallLen γ h A
+    IsCommonLength γ h A ν ∧ (∀ a, ν {a} = 0) ∧ (∀ a b, 0 ≤ a → a < b → b ≤ 1 → 0 < ν (Ioo a b)) ∧
+      (∀ b < 1, ν (Iic b) < ⊤) ∧ ν univ = ⊤
+  /-- repeated visits have no length -/
+  simple : ∀ t ∈ S, ∀ i, let A := walk (γ ^ 2) c t i
+    wallLen γ h A {a ∈ unitInterval | A.run a ∈ A.multiple} = 0
+  /-- neither have visits to a walk of the other colour -/
+  other : ∀ s ∈ S, ∀ t ∈ S, ∀ i, let A := walk (γ ^ 2) c s i; let B := walk (γ ^ 2) c t i.opp
+    wallLen γ h A {a ∈ Ioo 0 1 | A.run a ∈ B.trace} = 0
+  /-- nor visits, before the merger, to a walk of the same colour, its common tail included -/
+  same : ∀ s ∈ S, ∀ t ∈ S, s ≠ t → ∀ i, let A := walk (γ ^ 2) c s i; let B := walk (γ ^ 2) c t i
+    wallLen γ h A {a ∈ Ioo 0 (A.merger B).1 | A.run a ∈ B.trace} = 0
+  /-- the lengths agree on the identified tails -/
+  tails : ∀ s ∈ S, ∀ t ∈ S, s ≠ t → ∀ i, let A := walk (γ ^ 2) c s i; let B := walk (γ ^ 2) c t i
+    ∀ p ∈ A.tailPairs B, wallLen γ h A (Icc (A.merger B).1 p.1) = wallLen γ h B (Icc (A.merger B).2 p.2)
+  /-- for `k ≤ 2` the walks are simple, walks of different colours meet only at the ends -/
+  low : γ ^ 2 ≤ 2 → ∀ s ∈ S, ∀ t ∈ S, ∀ i, let A := walk (γ ^ 2) c s i
+    A.Simple ∧ Disjoint A.openTrace (walk (γ ^ 2) c t i.opp).openTrace
+  /-- and walks of the same colour merge at the first contact -/
+  lowMerge : γ ^ 2 ≤ 2 → ∀ s ∈ S, ∀ t ∈ S, s ≠ t → ∀ i, let A := walk (γ ^ 2) c s i; let B := walk (γ ^ 2) c t i
+    Disjoint (A.run '' Ico 0 (A.merger B).1) (B.run '' Ico 0 (A.merger B).2)
+  /-- the Weyl rule for a smooth change of the field, at the same visits -/
+  weyl : ∀ f : ℂ → ℝ, smooth f → ∀ t ∈ S, ∀ i, let A := walk (γ ^ 2) c t i
+    IsCommonLength γ (h + regular ⊤ f) A
+      ((wallLen γ h A).withDensity fun a => ENNReal.ofReal (Real.exp (γ / 2 * f (value (A.run a)))))
+
+/-- The visits of a list of prescribed points. -/
+def markTimes (c : Contour) (z : ℕ → ℂ) : Set ℝ := range fun n => c.through (z n)
+
+/-! ### Section 19 -/
+
+/-- The law of one half: the wedge of weight `w = 2 - k/2` decorated by independent chordal space-filling `SLE_K(0;0)` in its
+components. -/
+def halfLaw (γ : ℝ) : Measure (Chain (DBead γ 1)) :=
+  (rawDecorated γ (2 - γ ^ 2 / 2) (fillLaw γ)).map (beads γ)
+
+/-- The quantum area of the part of the component `V` which the half of side `e` at `a` has filled at the outward time `u`: the
+local time of the bead `V`. -/
+def filledIn (γ : ℝ) (h : PlaneField) (c : Contour) (a : ℝ) (e : Side) (V : Region) (u : ℝ) : ℝ :=
+  (planeArea γ h (pt ⁻¹' V ∩ (fun s => c.η (a + e.sign * s)) '' Icc 0 u)).toReal
+
+/-- **Theorem 19.3.** The increments of length have a continuous version, a two-sided Brownian motion with covariance
+`σ² ((1, r), (r, 1))`, `σ > 0`, `-1 < r < 1`, where `σ` and `r` depend on `γ` only. Each half determines the path of its own
+increments. -/
+theorem thm19_3 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
+    ∃ σ r : ℝ, 0 < σ ∧ r ∈ Ioo (-1 : ℝ) 1 ∧
+      ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
+        let η := fun x => quantumCurve γ (h x) (ξ x)
+        let Z := fun x => lengthPair γ (h x) (η x)
+        BrownianPair σ r (fun t x => Z x t) P ∧ (∀ᵐ x ∂P, IsPair γ (h x) (η x) (Z x)) ∧
+          (∀ t, ∀ᵐ x ∂P, ∀ i, coord i (Z x t) = increment γ (h x) (η x) i 0 t) ∧
+          ∀ (a : ℝ) (e : Side), ∃ g : Chain (DBead γ 1) → ℝ → ℝ × ℝ, Measurable g ∧
+            ∀ᵐ x ∂P, ∀ r, IsHalf γ (h x) (η x) a e r →
+              ∀ u, 0 ≤ u → g (beads γ r) u = Z x (a + e.sign * u) - Z x a := by
+  sorry
+
+end MoT.Sfc

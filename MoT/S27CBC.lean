@@ -1,15 +1,4 @@
-import IGBlueprint.Lib.N74_3Fin
-import IGBlueprint.Lib.N9_4Redraw
-import IGBlueprint.S17Reversal
-import IGBlueprint.S53Dual
-import MoT.Sk26a
-import MoT.S26TR5
-import MoT.S26DU
-import MoT.Pf.S02_Gap
 import MoT.S26TR15D
-import MoT.Sk02xJoin
-import MoT.Sk22Join
-import MoT.Sk25Def
 
 /-!
 # 27.C2, part C: the boundary length of the disks in the gaps
@@ -169,7 +158,7 @@ theorem ae_nice_gap (hγ : γ ∈ Ioo (√2) 2) (hρ : 0 < Sk26t.corr γ ∧ Sk2
     ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
       ∀ a b, IsGap (ancFree (futPath γ (h x) η)) a b → ∀ q, IsTimedDisk γ (h x) η a b q → S33P1.Nice γ q.1 := by
   have := hS.coupled.prob
-  obtain ⟨Ψ, hΨ, HΨ⟩ := n26_Tr7 γ hγ
+  obtain ⟨Ψ, hΨ, HΨ⟩ := MoT.S26TR7.n26_Tr7 γ hγ
   have hd : Decodes γ P h ξ Ψ := ⟨hΨ, (HΨ P h ξ hS.coupled).mono fun x hx a b hab => (hx a b hab).1⟩
   have hexpo : expo (Sk26t.corr γ) / 2 = 2 / γ ^ 2 := by
     have h0 : 0 < γ := (Real.sqrt_nonneg 2).trans_lt hγ.1

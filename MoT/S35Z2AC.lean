@@ -93,7 +93,7 @@ theorem exists_paths (hγ : γ ∈ Ioo (√2) 2) (e : Side) : ∃ A : Set (ℚ�
     rw [ext_restr (hB r hr)]; exact hB r hr
   · unfold For.forestLaw
     have hS : MeasurableSet {F : For.Forest γ e | IsCadlag F.path ∧ restr F.path ∈ A} := S33P3A.measurableSet_cad.inter (mr h2)
-    refine (ae_map_iff (For.aemeasurable_toForest hγ) hS).2 ?_
+    refine (ae_map_iff (MoT.Pf.S27_L1.aemeasurable_toForest hγ) hS).2 ?_
     filter_upwards [h4, hBc] with r hr hr'
     exact ⟨hB r hr', hr⟩
 

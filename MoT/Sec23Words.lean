@@ -1,4 +1,5 @@
 import IGBlueprint.S32ContourData
+import MoT.Pf.S23_C1
 
 set_option autoImplicit false
 noncomputable section
@@ -6,6 +7,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric
 open scoped ENNReal
 open IGBlueprint
+open MoT.Pf.S23_C1 (out exterior_exists exterior_unique)
+
 namespace MoT.Sec23
 
 /-! ### The record of an interval -/
@@ -281,5 +284,155 @@ theorem exists_chart {c : Contour} (hc : c.atArea) {a b : ℝ} (hab : a ≤ b) {
       h ▸ (connectedComponentIn_subset _ _).trans interior_subset
     exact noncompact_univ ℂ ((isCompact_Icc.image hp.1).of_isClosed_subset isClosed_univ hsub)
   exact exists_chart_of_isSimplyConnected hUo hUc hWs hne hxU hy hxy
+
+/-! ### The normalization by the hull of an interval -/
+
+/-- `F` maps `{|w| > 1}` conformally onto the unbounded component of the complement of `A`, and
+`F w = a w + b + o(1)`. -/
+def IsExtMap (A : Set ℂ) (F : ℂ → ℂ) (a b : ℂ) : Prop :=
+  a ≠ 0 ∧ DifferentiableOn ℂ F {w | 1 < ‖w‖} ∧ InjOn F {w | 1 < ‖w‖} ∧
+    F '' {w | 1 < ‖w‖} = out A ∧ Tendsto (fun w => F w - a * w) (Bornology.cobounded ℂ) (𝓝 b)
+
+/-- `(a, b)` of an exterior map of `A` turned so that a number of `(1, ∞)` goes to `z`. -/
+def IsNormalizer (A : Set ℂ) (z a b : ℂ) : Prop :=
+  ∃ F, IsExtMap A F a b ∧ ∃ s : ℝ, 1 < s ∧ F s = z
+
+/-- The first index of the enumeration `e` whose time is outside the hull of `A`. -/
+def firstOutside (e : ℕ → ℝ) (A : Set ℂ) (η : ℝ → ℂ) : ℕ :=
+  sInf {n | η (e n) ∈ out A}
+
+/-- `(A, B)` of the normalization of `η` by the hull of `η [-T, T]`; `(1, 0)` if there is none. -/
+def normPair (e : ℕ → ℝ) (T : ℝ) (η : ℝ → ℂ) : ℂ × ℂ :=
+  open Classical in
+  if h : ∃ p : ℂ × ℂ, IsNormalizer (η '' Icc (-T) T)
+      (η (e (firstOutside e (η '' Icc (-T) T) η))) p.1 p.2
+    then h.choose else (1, 0)
+
+/-- The capacity of `η [-T, T]`. -/
+def capacity (e : ℕ → ℝ) (T : ℝ) (η : ℝ → ℂ) : ℝ := ‖(normPair e T η).1‖
+
+/-- The normalized curve. -/
+def normCurve (e : ℕ → ℝ) (T : ℝ) (η : ℝ → ℂ) : ℝ → ℂ :=
+  fun t => (η t - (normPair e T η).2) / (normPair e T η).1
+
+/-- The turned exterior map exists, for each point outside the hull. -/
+theorem exists_isNormalizer {A : Set ℂ} (hA : IsCompact A) (hc : IsConnected A)
+    (hn : A.Nontrivial) {z : ℂ} (hz : z ∈ out A) : ∃ a b, IsNormalizer A z a b := by
+  obtain ⟨F, a, b, ha, hd, hi, him, hb⟩ := exterior_exists hA hc hn
+  change F '' {w | 1 < ‖w‖} = out A at him
+  rw [← him] at hz
+  obtain ⟨w, hw, rfl⟩ := hz
+  have hw' : 1 < ‖w‖ := hw
+  have hw0 : (‖w‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (zero_lt_one.trans hw').ne'
+  set u : ℂ := w / ‖w‖ with hu
+  have hu1 : ‖u‖ = 1 := by
+    rw [hu, norm_div, Complex.norm_real, norm_norm, div_self (zero_lt_one.trans hw').ne']
+  have hu0 : u ≠ 0 := norm_ne_zero_iff.1 (by rw [hu1]; exact one_ne_zero)
+  have hrot : MapsTo (fun v => u * v) {w | 1 < ‖w‖} {w | 1 < ‖w‖} := fun v (hv : 1 < ‖v‖) => by
+    show 1 < ‖u * v‖
+    rwa [norm_mul, hu1, one_mul]
+  refine ⟨a * u, b, fun v => F (u * v), ⟨mul_ne_zero ha hu0, ?_, ?_, ?_, ?_⟩, ‖w‖, hw', ?_⟩
+  · exact hd.comp ((differentiable_id.const_mul u).differentiableOn) hrot
+  · exact fun v₁ h₁ v₂ h₂ h => mul_left_cancel₀ hu0 (hi (hrot h₁) (hrot h₂) h)
+  · have : (fun v => u * v) '' {w | 1 < ‖w‖} = {w | 1 < ‖w‖} := by
+      refine Subset.antisymm hrot.image_subset fun v (hv : 1 < ‖v‖) => ⟨u⁻¹ * v, ?_, ?_⟩
+      · show 1 < ‖u⁻¹ * v‖
+        rwa [norm_mul, norm_inv, hu1, inv_one, one_mul]
+      · simp only [mul_inv_cancel_left₀ hu0]
+    rw [show (fun v => F (u * v)) = F ∘ fun v => u * v from rfl, image_comp, this, him]
+  · have htend : Tendsto (fun v => u * v) (Bornology.cobounded ℂ) (Bornology.cobounded ℂ) := by
+      rw [← tendsto_norm_atTop_iff_cobounded]
+      refine (tendsto_norm_cobounded_atTop (E := ℂ)).congr fun v => ?_
+      rw [norm_mul, hu1, one_mul]
+    refine (hb.comp htend).congr fun v => ?_
+    simp only [Function.comp_apply, mul_assoc]
+  · have : u * (‖w‖ : ℂ) = w := by rw [hu, div_mul_cancel₀ _ hw0]
+    simp only [this]
+
+/-- The turned exterior map is unique. -/
+theorem IsNormalizer.unique {A : Set ℂ} (hA : IsCompact A) (hc : IsConnected A)
+    (hn : A.Nontrivial) {z a₁ b₁ a₂ b₂ : ℂ} (h₁ : IsNormalizer A z a₁ b₁)
+    (h₂ : IsNormalizer A z a₂ b₂) : a₁ = a₂ ∧ b₁ = b₂ := by
+  obtain ⟨F₁, ⟨ha₁, hd₁, hi₁, him₁, hb₁⟩, s₁, hs₁, hz₁⟩ := h₁
+  obtain ⟨F₂, ⟨ha₂, hd₂, hi₂, him₂, hb₂⟩, s₂, hs₂, hz₂⟩ := h₂
+  obtain ⟨u, hu, heq⟩ := exterior_unique hA hc hn ha₁ ha₂ hd₁ hd₂ hi₁ hi₂ him₁ him₂ hb₁ hb₂
+  have hm : ∀ t : ℝ, 1 < t → (t : ℂ) ∈ {w : ℂ | 1 < ‖w‖} := fun t ht => by
+    show 1 < ‖(t : ℂ)‖
+    rwa [Complex.norm_real, Real.norm_of_nonneg (zero_le_one.trans ht.le)]
+  have hus : u * s₂ ∈ {w : ℂ | 1 < ‖w‖} := by
+    show 1 < ‖u * s₂‖
+    rw [norm_mul, hu, one_mul]; exact hm s₂ hs₂
+  have h12 : (s₁ : ℂ) = u * s₂ :=
+    hi₁ (hm s₁ hs₁) hus (by rw [hz₁, ← hz₂]; exact heq (hm s₂ hs₂))
+  have hs : s₁ = s₂ := by
+    have := congrArg norm h12
+    rwa [norm_mul, hu, one_mul, Complex.norm_real, Complex.norm_real,
+      Real.norm_of_nonneg (zero_le_one.trans hs₁.le),
+      Real.norm_of_nonneg (zero_le_one.trans hs₂.le)] at this
+  have hu1 : u = 1 := by
+    rw [hs] at h12
+    exact mul_right_cancel₀ (Complex.ofReal_ne_zero.2 (zero_lt_one.trans hs₂).ne')
+      (h12.symm.trans (one_mul _).symm)
+  have hF : ∀ᶠ w in Bornology.cobounded ℂ, F₁ w = F₂ w := by
+    have : ∀ᶠ w in Bornology.cobounded ℂ, 1 < ‖w‖ :=
+      (tendsto_norm_cobounded_atTop (E := ℂ)).eventually (eventually_gt_atTop 1)
+    filter_upwards [this] with w hw
+    have := heq hw
+    simp only [hu1, one_mul] at this
+    exact this.symm
+  have hd : Tendsto (fun w => (a₂ - a₁) * w) (Bornology.cobounded ℂ) (𝓝 (b₁ - b₂)) := by
+    refine (hb₁.sub hb₂).congr' ?_
+    filter_upwards [hF] with w hw
+    rw [hw]; ring
+  have ha : a₁ = a₂ := by
+    by_contra h
+    have h' : a₂ - a₁ ≠ 0 := sub_ne_zero.2 (Ne.symm h)
+    refine not_tendsto_nhds_of_tendsto_atTop ?_ _ hd.norm
+    refine ((tendsto_norm_cobounded_atTop (E := ℂ)).const_mul_atTop (norm_pos_iff.2 h')).congr
+      fun w => (norm_mul _ _).symm
+  subst ha
+  refine ⟨rfl, tendsto_nhds_unique (hb₁.congr' ?_) hb₂⟩
+  filter_upwards [hF] with w hw
+  rw [hw]
+
+/-- For a space-filling contour and an enumeration with dense range, the first time outside the
+hull exists and the turned exterior map exists. -/
+theorem isNormalizer_normPair {c : Contour} (hc : c.atArea) {e : ℕ → ℝ} (he : DenseRange e)
+    {T : ℝ} (hT : 0 < T) :
+    c.η (e (firstOutside e (c.η '' Icc (-T) T) c.η)) ∈ out (c.η '' Icc (-T) T) ∧
+      IsNormalizer (c.η '' Icc (-T) T) (c.η (e (firstOutside e (c.η '' Icc (-T) T) c.η)))
+        (normPair e T c.η).1 (normPair e T c.η).2 := by
+  obtain ⟨hp, hsurj, harea⟩ := hc
+  have hcont : Continuous c.η := hp.1
+  set A := c.η '' Icc (-T) T with hA
+  have hAc : IsCompact A := isCompact_Icc.image hcont
+  have hAconn : IsConnected A := (isConnected_Icc (by linarith)).image _ hcont.continuousOn
+  have hAn : A.Nontrivial := by
+    refine not_subsingleton_iff.1 fun h => ?_
+    have h0 : volume A = 0 := h.measure_zero _
+    have h1 : volume A = ENNReal.ofReal (T - -T) := harea (-T) T (by linarith)
+    rw [h1, ENNReal.ofReal_eq_zero] at h0
+    linarith
+  have hout : IsOpen (out A) := by
+    refine isOpen_iff_forall_mem_open.2 fun w hw => ?_
+    refine ⟨connectedComponentIn Aᶜ w, fun v hv => ⟨connectedComponentIn_subset _ _ hv, ?_⟩,
+      hAc.isClosed.isOpen_compl.connectedComponentIn, mem_connectedComponentIn hw.1⟩
+    rw [← connectedComponentIn_eq hv]; exact hw.2
+  have hne : (out A).Nonempty := by
+    obtain ⟨F, a, b, -, -, -, him, -⟩ := exterior_exists hAc hAconn hAn
+    change F '' {w | 1 < ‖w‖} = out A at him
+    rw [← him]
+    exact ⟨F 2, mem_image_of_mem F (show (1 : ℝ) < ‖(2 : ℂ)‖ by norm_num)⟩
+  have hex : {n | c.η (e n) ∈ out A}.Nonempty := by
+    obtain ⟨w, hw⟩ := hne
+    obtain ⟨t, rfl⟩ := hsurj w
+    exact he.exists_mem_open (hout.preimage hcont) ⟨t, hw⟩
+  have hfirst : c.η (e (firstOutside e A c.η)) ∈ out A := Nat.sInf_mem hex
+  refine ⟨hfirst, ?_⟩
+  obtain ⟨a, b, hab⟩ := exists_isNormalizer hAc hAconn hAn hfirst
+  have h : ∃ p : ℂ × ℂ, IsNormalizer A (c.η (e (firstOutside e A c.η))) p.1 p.2 := ⟨(a, b), hab⟩
+  have hn : normPair e T c.η = h.choose := by
+    rw [normPair]; exact dite_eq_left h
+  rw [hn]; exact h.choose_spec
 
 end MoT.Sec23

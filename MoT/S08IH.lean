@@ -181,4 +181,19 @@ theorem chord_known (hγ : γ ∈ Ioo 0 2) (hw : 0 < w) (hu : 0 < u) (E : ChordP
 
 end Chord
 
+/-- **8i1.** The end of the block is a Borel function of the chord; the reverse record knows whether it has passed, and given the reverse
+record the field in the frame at a deterministic reverse time is free with the mean `eq:kernelmean`. -/
+theorem n8i1 {γ w : ℝ} (hγ : γ ∈ Ioo 0 2) (hw : 0 < w) (hw' : w < γ ^ 2 / 2) {u : ℝ≥0} (hu : 0 < u) :
+    ∃ τ : Stage → ℝ≥0, Measurable τ ∧
+      ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (a : Ω → Stage) (ℓ : Ω → ℝ≥0 → ℝ≥0) (h : Ω → HField),
+        ChordPair γ w P a ℓ h →
+        (∀ᵐ ω ∂P, Lev.invR (ℓ ω) u = τ (a ω) ∧ τ (a ω) ∈ zeros (a ω)) ∧
+        ∀ t, Known P (chordInfo a τ t) {ω | τ (a ω) ≤ t} ∧
+          FreeGivenOn (chordInfo a τ t) P {ω | 0 < chordGap (a ω) (τ (a ω)) t} hWin S03F1.kerH
+            (fun ω => Anc6.Frame.half.mean γ (w + 2) 0 (chordGap (a ω) (τ (a ω)) t : ℂ))
+            (fun ω => chg γ hWin (chordChart (a ω) (τ (a ω)) t) (h ω)) :=
+  ⟨endT (1 / 2 - w / γ ^ 2) u, measurable_endT _ _, fun _ _ _ _ _ _ E =>
+    ⟨(end_eq hγ hw E).mono fun _ h1 => ⟨h1.1.symm, by rw [h1.1]; exact h1.2⟩,
+      fun t => ⟨chord_known hγ hw hu E t, chord_field hγ hw hw' hu E t⟩⟩⟩
+
 end MoT.S08I

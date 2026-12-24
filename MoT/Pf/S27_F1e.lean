@@ -330,6 +330,22 @@ theorem stable_jumps (hX : IsPosStable p c X P) (hp : 1 < p ∧ p < 2) (hc : 0 <
   rw [h2]
   exact ⟨h.1, h.2.1, h.2.2, Psi_eq h.1⟩
 
+omit [IsProbabilityMeasure P] in
+lemma setOf_jump_ne {x : ℝ≥0 → ℝ} (h : ∀ s, 0 ≤ jump x s) : {t | jump x t ≠ 0} = jumps x := by
+  ext t
+  exact ⟨fun ht => lt_of_le_of_ne (h t) (Ne.symm ht), fun ht => (show 0 < jump x t from ht).ne'⟩
+
 end stable
+
+/-- The path is one measurable function of the point measure of its jumps. -/
+theorem recovery {p c : ℝ} (hp : 1 < p ∧ p < 2) (hc : 0 < c) :
+    ∃ Φ : Measure (ℝ≥0 × ℝ) → ℝ≥0 → ℝ, Measurable Φ ∧
+      ∀ (Ω : Type u) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P) (X : ℝ≥0 → Ω → ℝ), IsPosStable p c X P →
+        ∀ᵐ ω ∂P, path X ω = Φ (markMeasure {t | jump (path X ω) t ≠ 0} (jump (path X ω))) := by
+  refine ⟨fun ν t => Phi c p ν t, measurable_pi_iff.2 fun t => measurable_Phi c p t, fun Ω _ P _ X hX => ?_⟩
+  obtain ⟨N, -, -, hae⟩ := stable_jumps hX hp hc
+  filter_upwards [hae] with ω h
+  rw [setOf_jump_ne h.2.1, ← h.2.2.2]
+  exact h.2.2.1
 
 end MoT.Pf.S27_F1

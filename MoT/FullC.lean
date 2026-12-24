@@ -1,5 +1,5 @@
-import MoT.SfcTest
-import MoT.Sk22Join
+import MoT.SfcInverse
+import MoT.SkBJoin
 
 /-!
 # Items 1.9, 1.11, 1.12 and the numbers 19.2, 19.3, 23.3 of the text: all times at once, the clock, one map for all couplings
@@ -55,7 +55,7 @@ theorem item1_9_all_times (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h 
       let Z := fun i t => coord i (lengthPair γ (h x) η t)
       (∀ i s t, ∃ u ≥ 0, ∃ v ≥ 0, u - v = Z i t - Z i s ∧ ∀ w ≥ 0, lengthWalk η.η (Z i) t (u + w) = lengthWalk η.η (Z i) s (v + w)) ∧
         ∀ t, Sfc.cut η t = ⋃ i, lengthWalk η.η (Z i) t '' Ici 0 := by
-  filter_upwards [thm20_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)] with x hx
+  filter_upwards [MoT.JNH.thm20_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)] with x hx
   refine ⟨fun i s t => ?_, hx.2⟩
   obtain ⟨u, hu, v, hv, h1, -, h3⟩ := (hx.1 i).merge s t
   exact ⟨u, hu, v, hv, h1, h3⟩
@@ -108,7 +108,7 @@ theorem item1_12_mesh (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (f : DSphere γ 1 → �
   let D : PlaneField × Contour → ℝ := fun y => f (onSphere₁ γ y.1 (quantumCurve γ y.1 y.2)) -
     g n fun j => lengthPair γ y.1 (quantumCurve γ y.1 y.2) (j / n)
   have hD : AEMeasurable D ((coneField γ (4 - γ ^ 2)).prod (curveLaw γ)) :=
-    (hf.comp_aemeasurable (Sfc.thm17_1 γ hγ _ _ _ h0 0).1).sub ((hg n).comp_aemeasurable (aemeasurable_pi_iff.2 fun j => (H3 _ _ _ h0).1.meas _))
+    (hf.comp_aemeasurable (MoT.SkB.thm17_1 γ hγ _ _ _ h0 0).1).sub ((hg n).comp_aemeasurable (aemeasurable_pi_iff.2 fun j => (H3 _ _ _ h0).1.meas _))
   have e := coupled_law hC
   rw [← e.2] at hD
   have := eLpNorm_map_measure (p := 2) hD.aestronglyMeasurable e.1
@@ -121,7 +121,7 @@ theorem lemma19_2 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (a : ℝ) (e : Side) (u : �
       ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
         ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
           ∀ r, IsHalf γ (h x) η a e r → ∀ i, coord i (g (beads γ r)) = increment γ (h x) η i a (a + e.sign * u) := by
-  obtain ⟨g, hg, H⟩ := Sfc.lemma19_2 γ hγ _ _ _ (coupled_prod hγ) a e u hu
+  obtain ⟨g, hg, H⟩ := MoT.SkB.lemma19_2 γ hγ _ _ _ (coupled_prod hγ) a e u hu
   exact ⟨g, hg, fun P h ξ hC => every_coupling hC H⟩
 
 /-- **Theorem 19.3, last clause**: one Borel function gives the path of the increments from the half, in every coupling. -/

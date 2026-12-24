@@ -576,6 +576,10 @@ theorem f5_at_circleTime {x : ℝ≥0 → ℝ} (hx : IsGoodPath x) {r : ℝ≥0}
       rw [hiτ] at h2
       linarith
 
+theorem f5_intervals_order {x : ℝ≥0 → ℝ} (hx : IsGoodPath x) {r r' t : ℝ≥0} (hr : r ∈ jumps x) (hr' : r' ∈ jumps x)
+    (hrr' : r < r') (hr't : r' ≤ t) : x t - Function.leftLim x r' ≤ x t - infOn x r t :=
+  sub_le_sub_left (infOn_le_leftLim hx hrr' hr't) _
+
 /-! ## The quotient: line, circles, contour -/
 
 theorem dist_contour (hx : IsGoodPath x) (s t : ℝ≥0) : dist (contour x s) (contour x t) = loopDist x s t := by

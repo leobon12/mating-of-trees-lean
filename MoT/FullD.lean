@@ -79,7 +79,7 @@ theorem thm22_2 {γ : ℝ} (hγ : γ ∈ Ioo 0 2) : ∃ σ : ℝ, 0 < σ ∧
           IsPosStablePair (kappa' γ / 4) (c / a) (fun s x => Z x (invR (fun u => a * ℓ u x) s)) P) := by
   obtain ⟨σ, hσ, H⟩ := Sk22.thm22_2 hγ
   refine ⟨σ, hσ, fun P h ξ hC => ⟨H P h ξ hC, fun t => (Sk22.join1_9 γ hγ).2 P h ξ hC |>.2.1 t, fun t => ?_, fun h2 => ?_⟩⟩
-  · exact prop19_1 γ hγ P h ξ hC t
+  · exact MoT.SkB.prop19_1 γ hγ P h ξ hC t
   · have := hC.prob
     have h3 : 2 < γ ^ 2 := by
       have := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)

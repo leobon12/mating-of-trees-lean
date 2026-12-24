@@ -60,7 +60,7 @@ theorem posStable_of_map {Ω Z : Type} [MeasurableSpace Ω] [MeasurableSpace Z] 
 theorem path_isPosStable : ∀ {γ : ℝ} {s : Side} (hγ : γ ∈ Ioo (√2) 2),
     Lev.IsPosStable (4 / γ ^ 2) 1 (fun t (F : Forest γ s) => F.path t) (forestLaw γ s) := by
   intro γ s hγ
-  exact posStable_of_map (aemeasurable_toForest hγ) S33P3A.measurable_path S33P3A.measurableSet_cad (l1_path hγ).2
+  exact posStable_of_map (MoT.Pf.S27_L1.aemeasurable_toForest hγ) S33P3A.measurable_path S33P3A.measurableSet_cad (l1_path hγ).2
 
 /-! ## The size of a jump is read from its disk -/
 
@@ -123,7 +123,7 @@ theorem disk_condIndep : ∀ {γ : ℝ} {s : Side} (hγ : γ ∈ Ioo (√2) 2),
       (fun r F => F.disk r) (fun r F => rootedAt γ (Lev.jump F.path r)) := by
   intro γ s hγ
   have hγ' := range_mem hγ
-  have hT := aemeasurable_toForest (s := s) hγ
+  have hT := MoT.Pf.S27_L1.aemeasurable_toForest (s := s) hγ
   obtain ⟨R, hR, hR'⟩ := S33P3A.exists_perim γ
   have hfit : ∀ᵐ F ∂forestLaw γ s, S33P3A.Fit R F := (ae_map_iff hT (S33P3A.exists_circles hR).1).2 (ae_fit hγ s hR')
   -- the list of a forest, with the sizes read from the disks

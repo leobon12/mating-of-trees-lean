@@ -21,6 +21,29 @@ namespace MoT.Sk26t
 open MoT.Sfc MoT.Lev MoT.Sk26 MoT.Sec25Comp
 open MoT.S02C9 (Mk)
 
+/-! ## 24.L3 applies to the coupling -/
+
+/-- **24.L3 for the data of 26.TrH**: with the convergence of the areas along the sequence all hypotheses are there. -/
+theorem Ready.uniform {M : ℕ} {ζ l : ℝ} {e : ℝ → ℝ × ℝ} {α : ℝ → ℂ} {σ τ un : ℕ → ℝ} {en : ℕ → ℝ → ℝ × ℝ} {β : ℕ → ℝ → ℂ}
+    (H : Ready M ζ l e α σ τ un en β) (μ : Measure ℂ) [IsFiniteMeasure μ] (hμ : ∀ x : ℂ, μ {x} = 0)
+    (hM : ∀ g : ℂ → ℝ, Continuous g → Tendsto (fun n => ∫ t in σ n..τ n, g (β n t)) atTop (𝓝 (∫ z, g z ∂μ))) :
+    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ a c : ℂ, ‖a‖ < 1 ∧ ‖c‖ = 1 ∧
+      TendstoUniformlyOn (fun k => β (ψ k)) (fun t => Pf.S24_L3.mob a c (α t)) atTop (Icc 0 ζ) ∧
+      Tendsto (fun k => β (ψ k) (σ (ψ k))) atTop (𝓝 (Pf.S24_L3.mob a c 1)) ∧
+      Tendsto (fun k => β (ψ k) (τ (ψ k))) atTop (𝓝 (Pf.S24_L3.mob a c 1)) ∧
+      ∀ g : ℂ → ℝ, Continuous g → ∫ z, g z ∂μ = ∫ t in 0..ζ, g (Pf.S24_L3.mob a c (α t)) := by
+  have hζ : 0 < ζ := H.curve.lt
+  refine Pf.S24_L3.uniform_convergence ζ l H.pos .left M 1 norm_one e H.path H.zero (by rw [H.jump]; rfl) (by rw [H.jump]; rfl) H.inside
+    H.below α H.curve.cont H.curve.onto H.root.1 H.root.2 H.null H.finite σ τ un
+    (fun n => ⟨(H.curves n).nonneg, (H.curves n).lt, (H.curves n).le⟩) H.start H.stop H.window β (fun n => (H.curves n).cont)
+    (fun n => (H.curves n).onto) (fun n => (H.curves n).before) (fun n => (H.curves n).after) (fun n => (H.curves n).first)
+    (fun n => (H.curves n).last) en H.paths H.same H.term H.links (Ioo 0 (ζ / 2)) (fun δ hδ => ?_) (fun u hu => ?_) μ hμ hM
+    (fun n => (H.curves n).dense)
+  · have h1 : 0 < min δ (ζ / 2) := lt_min hδ (by linarith)
+    exact ⟨min δ (ζ / 2) / 2, ⟨by linarith, by linarith [min_le_right δ (ζ / 2)]⟩, ⟨by linarith, by linarith [min_le_left δ (ζ / 2)]⟩⟩
+  · filter_upwards [H.ends u (ζ - u) hu.1 (by linarith [hu.2]) (by linarith [hu.1])] with n hn
+    exact hn
+
 /-! ## The setting -/
 
 variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → PlaneField} {ξ : Ω → Contour}
@@ -159,7 +182,7 @@ theorem thm26_1 (hγ : γ ∈ Ioo (√2) 2) :
             (∀ u v, IsStop (gapExc z a b) j u v → v ∈ Ioo 0 l ∧ q.2 u = sidePt γ q.1 j l v) ∧
             (∀ v ∈ Ioo 0 l, IsStop (gapExc z a b) j (lastAt (gapExc z a b) j v) v) ∧
             OnSide γ (h x) η j a b := by
-  obtain ⟨Ψ, hΨ, HΨ⟩ := n26_Tr7 γ hγ
+  obtain ⟨Ψ, hΨ, HΨ⟩ := MoT.S26TR7.n26_Tr7 γ hγ
   refine ⟨Ψ, hΨ, fun {Ω} _ P h ξ hC => ⟨exists_sample hγ hC, fun σ ℓ hS => ⟨?_, ?_⟩⟩⟩
   · refine MoT.S26TR15.n26_Tr15b hγ hS (fun v x => Ψ (gapMark (path ℓ x) (path (futZ γ h ξ) x) v)) ?_
     filter_upwards [HΨ P h ξ hC, hS.clock] with x h1 h2 v hv

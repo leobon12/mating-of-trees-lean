@@ -124,4 +124,15 @@ lemma strong_of_rep [StandardBorelSpace 𝓓] (hR : Rep K p X D Q P) {𝓕 : Fil
   exact (IdentDistrib.of_ae_eq hS'm hS').trans ((hlaw.comp (measurable_pair p)).trans
     (IdentDistrib.of_ae_eq h0m h0).symm)
 
+/-- **F3, the strong Markov property of the marked path.** -/
+theorem f3_strong_markov_aux [StandardBorelSpace 𝓓] (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P)
+    (hD : HasMarks K X D P) {𝓕 : Filtration ℝ≥0 mΩ} (h𝓕 : IsMarkedFilt 𝓕 X D P) (S : Ω → ℝ≥0)
+    (hS : IsStoppingTime 𝓕 fun ω => (S ω : WithTop ℝ≥0)) :
+    IdentDistrib (fun ω => markedAfter (path X ω) (fun r => D r ω) (S ω))
+        (fun ω => markedAfter (path X ω) (fun r => D r ω) 0) P P ∧
+      Indep hS.measurableSpace
+        (MeasurableSpace.comap (fun ω => markedAfter (path X ω) (fun r => D r ω) (S ω)) inferInstance) P := by
+  obtain ⟨Q, hR⟩ := exists_rep hp hX hD
+  exact strong_of_rep hR h𝓕 S hS
+
 end MoT.Pf.S27_F3

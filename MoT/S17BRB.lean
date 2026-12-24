@@ -1,12 +1,11 @@
 import MoT.S17BRA
-import MoT.Sec17N6
-import MoT.SfcInverse
-import MoT.Pf.S17_N17_3
+import MoT.SfcInverseDef
+import MoT.Pf.S17_N17_6
 
 /-!
 # S17BR, second part: `n17_6` at random times
 
-`mv γ a t p`: the pair `p` re-rooted at the time `t` and then normalised by the dilation `a`. The family of maps of `MoT.S17.n17_6_flow` is
+`mv γ a t p`: the pair `p` re-rooted at the time `t` and then normalised by the dilation `a`. The family of maps of `Pf.S17_N17_6.n17_6_flow` is
 measurable in time and pair for Lebesgue measure on the times. Here: the same for every law `ρ` of the time (`exists_flow`), by the
 composition of the moves by `u` and `t - u` at a well chosen `u`.
 -/
@@ -178,6 +177,6 @@ theorem coupled_timed {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {P : Measure Ω} {h : Ω
 /-- **17.N17.6, measurability**, first part. -/
 theorem meas_curve {γ : ℝ} (hγ : γ ∈ Ioo 0 2) :
     AEMeasurable (fun p : PlaneField × Contour => quantumCurve γ p.1 p.2) (pairLaw γ) :=
-  measurable_snd.comp_aemeasurable (MoT.S17.n17_6_pair γ hγ _ _ _ (coupled_pair hγ) 0).1
+  measurable_snd.comp_aemeasurable (MoT.Pf.S17_N17_6.n17_6_pair γ hγ _ _ _ (coupled_pair hγ) 0).1
 
 end MoT.S17BR

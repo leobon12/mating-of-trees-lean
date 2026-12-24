@@ -1,5 +1,5 @@
 import MoT.S34J1DDef
-import MoT.ForOpenDef
+import MoT.Pf.S27_L1g
 
 /-!
 # Pieces 34.J1 and 35.S3b, part E: constant fields, and a.e. properties of the wedge and of the forest
@@ -285,7 +285,7 @@ theorem forest_ae (hγ : Range γ) (e : Side) (hAm : MeasurableSet A)
     rw [this]
     exact ((Measure.measurable_coe hR).comp hMm) (measurableSet_singleton 0)
   unfold forestLaw
-  refine (ae_map_iff (aemeasurable_toForest hγ) hm).2 ?_
+  refine (ae_map_iff (MoT.Pf.S27_L1.aemeasurable_toForest hγ) hm).2 ?_
   filter_upwards [h1] with r hr v
   show (toForest γ e r).disk v ∈ B
   unfold toForest

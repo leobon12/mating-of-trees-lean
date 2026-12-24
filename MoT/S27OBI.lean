@@ -1,7 +1,6 @@
 import MoT.S27OBEDef
 import MoT.S27OBH
 import MoT.ForTest
-import MoT.S27OAB
 
 /-!
 # Piece 27.O1b, part I: a typical forested line is read right

@@ -1,9 +1,6 @@
 import MoT.S27OBB
 import MoT.S27OBDef
-import MoT.S27OAF
-import MoT.S27OADDef
-import MoT.S35S4BB
-import MoT.SRO5A
+import MoT.S27OAFDef
 
 /-!
 # Piece 27.O1b, part C: an equivalence of two records on the bare line keeps the disks, their places and their order (deterministic)

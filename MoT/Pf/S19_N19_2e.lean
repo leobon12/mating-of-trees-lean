@@ -1,6 +1,6 @@
 import IGBlueprint.Lib.N48_1FinLens
 import MoT.Pf.S19_N19_2d
-import MoT.SrfChain
+import MoT.Pf.S19_N19_2a
 
 /-!
 # Node 19.N19.2, helpers: the disks of the future half and their blocks
@@ -14,7 +14,7 @@ noncomputable section
 
 open MeasureTheory ProbabilityTheory Set Filter Topology
 open scoped NNReal ENNReal Real Classical
-open IGBlueprint IGBlueprint.Lib IGBlueprint.Lib.N28_4Fin IGBlueprint.Lib.N29_11Fin MoT
+open IGBlueprint IGBlueprint.Lib IGBlueprint.Lib.N28_4Fin IGBlueprint.Lib.N29_11Fin MoT MoT.Sfc
 open IGBlueprint.Lib.N32_1Fin hiding CodeStep
 open IGBlueprint.Lib.N32_3Fin (ctr)
 open IGBlueprint.Lib.N34_5Fin hiding off fld
@@ -128,6 +128,13 @@ theorem lens_ae : ∀ᵐ g ∂plaw (sd k), ∀ l, Fit k (s.L s.j0 g) (s.R s.j0 g
   filter_upwards [h1] with g hg l hl
   exact hg l hl
 
+theorem typ_ae : ∀ᵐ g ∂plaw (sd k), s.Typ g := by
+  have hk := s.flow
+  have hfine : ∀ᵐ g ∂plaw (sd k), ∀ n, ∃ e, Fine k (s.d n) s.q (s.L · g) (s.R · g) (ctr k g) e :=
+    ae_all_iff.2 fun n => (s.base n).geo.mono fun _ hg => chainStep_of_grow growStep _ _ _ _ _ _ hk (s.base n).sites hg
+  filter_upwards [(s.base 0).geo, hfine, s.lens_ae, ctr_ae hk] with g h1 h2 h3 h4
+  exact ⟨h1, h2, h3, h4.1, h4.2, ⟨h4.1.1, h4.1.2.1⟩⟩
+
 variable {s}
 variable {g : PlaneField}
 
@@ -197,6 +204,43 @@ theorem exists_unique_disk (T : s.Typ g) {U : Set Sph} (hU : IsComp (onSphere ((
   rcases h1.lt_or_eq with h | h
   · exact absurd (hme'.symm ▸ hnC) (hm.2 n h)
   · exact h.symm
+
+/-- **The list of the disks is a list of the future half.** -/
+theorem isHalf_right (γ : ℝ) (φ : PlaneField) (T : s.Typ g) : IsHalf γ φ (ctr k g) 0 .right (s.Rr γ φ g) := by
+  have hA : outward (ctr k g) 0 .right = s.half' g := by
+    rw [outward_right T.cent]
+    unfold half'
+    rw [s.q0]
+  have hW : IGBlueprint.win (halfImage (ctr k g) 0 .right) = (ctr k g).openSide (s.q s.j0) .right := by
+    rw [halfImage_zero T.area T.cent, s.q0]
+    rfl
+  unfold IsHalf
+  simp only [hA, hW]
+  refine ⟨fun n => onSphere (s.win n (s.Wa g)), ?_, ?_⟩
+  · intro n l p hr
+    unfold Rr at hr
+    split_ifs at hr with hocc
+    have h1 := Option.some.inj hr
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj h1
+    obtain ⟨hm, hcomp, hext, hob, hfit⟩ := disk T hocc.1
+    refine ⟨⟨pt (s.d n), ⟨s.d n, (fut_iff T n).1 hocc.1, rfl⟩, ?_⟩, rfl, ?_⟩
+    · show pt '' points (s.win n (s.Wa g)) = _
+      rw [hcomp]
+      exact (image_component pt_embedding ((fut_iff T n).1 hocc.1)).symm
+    · have htr := T.lens _ hfit
+      have hsp := Classical.epsilon_spec (p := (s.lw n (s.Wa g)).inCoordinates (s.q s.j0) (s.half' g)) hob.2.2.2.exists
+      change (s.lw n (s.Wa g)).inCoordinates (s.q s.j0) (s.half' g)
+        ((s.lw n (s.Wa g)).traversalOf (s.q s.j0) (s.half' g)) at hsp
+      rw [htr] at hsp
+      refine ⟨s.chart n (s.Wa g), _, _, ⟨hext, rfl, rfl⟩, rfl, hsp.1, hsp.2.1, hsp.2.2.1, hsp.2.2.2⟩
+  · intro U hU
+    obtain ⟨n, ⟨h1, h2⟩, h3⟩ := exists_unique_disk T hU
+    refine ⟨n, ⟨?_, h2⟩, fun m ⟨hm, hme⟩ => h3 m ⟨?_, hme⟩⟩
+    · unfold Rr; rw [ite_eq_left h1]; rfl
+    · by_contra hcon
+      unfold Rr at hm
+      rw [ite_eq_right hcon] at hm
+      exact Bool.false_ne_true hm
 
 end Setting
 

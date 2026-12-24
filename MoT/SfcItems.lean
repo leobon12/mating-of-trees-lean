@@ -1,4 +1,5 @@
-import MoT.SfcInverse
+import MoT.SfcInverseDef
+import MoT.SfcConeDef
 
 /-!
 # Items 1.9, 1.10, 1.11, 1.12 of Duplantier, Miller and Sheffield (statements)

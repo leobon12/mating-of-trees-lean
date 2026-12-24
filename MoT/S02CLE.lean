@@ -1,6 +1,5 @@
 import MoT.S26TR16A
 import MoT.S02CLB
-import MoT.S24J
 import MoT.S24N5AG
 
 /-!

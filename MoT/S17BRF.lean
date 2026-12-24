@@ -1,6 +1,7 @@
 import MoT.S17BRC
 import MoT.S17BRD
 import MoT.S17BRE
+import MoT.Pf.S17_N17Wa
 
 /-!
 # S17BR, seventh part: the curve at a fixed quantum time
@@ -59,10 +60,10 @@ theorem ae_push {γ : ℝ} (hγ : γ ∈ Ioo 0 2) : ∀ᵐ p ∂pairLaw γ, ∀ 
   obtain ⟨hc, σ, h0, hσ⟩ := h3
   have hfc : Continuous fun z => u * f z := continuous_const.mul f.contDiff.continuous
   have hfs : HasCompactSupport fun z => u * f z := f.hasCompactSupport.mul_left
-  obtain ⟨θ, hθ0, hθ, hθe⟩ := MoT.Sec17N17W.clock_withDensity γ (planeArea γ p.1) (quantumCurve γ p.1 p.2) τ hτ0 hprop.1 hmt _ hfc hfs
+  obtain ⟨θ, hθ0, hθ, hθe⟩ := MoT.Pf.S17_N17W.clock_withDensity γ (planeArea γ p.1) (quantumCurve γ p.1 p.2) τ hτ0 hprop.1 hmt _ hfc hfs
   have hq : quantumCurve γ (push f u p).1 (push f u p).2 = retime (quantumCurve γ p.1 p.2) θ := by
     show clocked (planeArea γ (p.1 + regular ⊤ (fun z => u * f z))) p.2 = _
-    rw [MoT.Sec17N17W.planeArea_add γ p.1 h1 _ hfc hfs, ← hθe, ← hτ]
+    rw [MoT.Pf.S17_N17W.planeArea_add γ p.1 h1 _ hfc hfs, ← hθe, ← hτ]
   refine ⟨θ, hθ0, hθ, hq, fun t => ?_⟩
   show clocked volume (reroot (quantumCurve γ (push f u p).1 (push f u p).2) t) =
     clocked volume (reroot (quantumCurve γ p.1 p.2) (θ t))

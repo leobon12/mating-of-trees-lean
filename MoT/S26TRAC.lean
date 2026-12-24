@@ -1,6 +1,6 @@
 import IGBlueprint.Lib.N9_3_OneLaunch
 import MoT.S26TRAB
-import MoT.Sec23Words
+import MoT.SkBDef
 
 /-!
 # 26.Tr1, part C: records and walks under a similarity (deterministic)
@@ -71,6 +71,9 @@ theorem rec_dilate {ι : Type*} (q : ι → ℝ) (a b : ℝ) {m : ℂ} (hm : m �
     rw [h1, h2, h3]
     exact recValue_mul hm _ _ _ _
   · rfl
+
+theorem recAt_dilate (s d : ℝ) {m : ℂ} (hm : m ≠ 0) (c : Contour) : SkB.recAt s d (dilate m c).η = SkB.recAt s d c.η :=
+  rec_dilate _ _ _ hm c.η
 
 /-! ### Walks -/
 

@@ -1,4 +1,4 @@
-import MoT.SfcCone
+import MoT.SfcConeDef
 import MoT.Sec23Records
 import MoT.SrfCut
 

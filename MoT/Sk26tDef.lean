@@ -40,7 +40,7 @@ def IsStop (e : Mk) (j : Side) (u : ℝ≥0) (h : ℝ) : Prop :=
 variable {Ω : Type} [MeasurableSpace Ω]
 
 /-- **A decoder**: a Borel map which gives, almost surely for all gaps of either colour, the timed disk of the gap as a function of its mark
-`(e, ζ)`. It exists by 26.Tr7 (`Sk26.n26_Tr7`). -/
+`(e, ζ)`. It exists by 26.Tr7 (`S26TR7.n26_Tr7`). -/
 structure Decodes (γ : ℝ) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour) (Ψ : Mk → TDisk) : Prop where
   meas : Measurable Ψ
   reads : ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)

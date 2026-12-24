@@ -3,6 +3,7 @@ import IGBlueprint.S76Quantum
 import IGBlueprint.S77Ordered
 import MoT.S34J1G
 import MoT.Sk26Def
+import MoT.SkBDef
 
 /-!
 # 27.U2, part C: field and curve seen from a time
@@ -19,7 +20,7 @@ open scoped NNReal ENNReal Real Classical
 
 namespace MoT.S27UB
 
-open MoT.Srf MoT.Sfc MoT.Sk26
+open MoT.Srf MoT.Sfc MoT.SkB MoT.Sk26
 
 /-- `(h', c')` is `(h, c)` re-rooted at the time `r` and divided by `s`. -/
 structure Seen (γ : ℝ) (h : PlaneField) (c : Contour) (r : ℝ) (s : ℂ) (h' : PlaneField) (c' : Contour) : Prop where
@@ -72,6 +73,24 @@ theorem Seen.interval (H : Seen γ h c r s h' c') (a b : ℝ) :
     show c'.η '' Icc _ _ = _ '' (c.η '' Icc a b)
     rw [image_aff H, image_const_add_Icc, add_sub_cancel, add_sub_cancel]
   rw [this]
+
+theorem Seen.openHalf (H : Seen γ h c r s h' c') : openHalf c' 0 .left = ah s (c.η r) H.ne '' openHalf c r .left := by
+  show onSphere (win (c'.η '' Iic 0)) = _ '' onSphere (win (c.η '' Iic r))
+  rw [← onSphere_aff, image_aff H, image_const_add_Iic, add_zero]
+
+theorem Seen.outPath (H : Seen γ h c r s h' c') (u : ℝ) : outPath c' 0 .left u = ah s (c.η r) H.ne (outPath c r .left u) := by
+  show pt _ = ah s _ H.ne (pt _)
+  rw [ah_pt, H.curve_eq]
+  congr 5
+  ring
+
+theorem Seen.beadTimes (H : Seen γ h c r s h' c') (E : Region) :
+    beadTimes c' 0 .left (ah s (c.η r) H.ne '' E) = beadTimes c r .left E := by
+  refine congrArg closure ?_
+  ext u
+  show MoT.SkB.outPath c' 0 .left u ∈ ah s (c.η r) H.ne '' E ↔ MoT.SkB.outPath c r .left u ∈ E
+  rw [H.outPath]
+  exact (ah s (c.η r) H.ne).injective.mem_set_image
 
 theorem comp_image (e : Sph ≃ₜ Sph) {A U : Region} (h : IsComp A U) : IsComp (e '' A) (e '' U) := by
   obtain ⟨z, hz, rfl⟩ := h

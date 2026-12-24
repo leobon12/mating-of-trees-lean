@@ -1,11 +1,12 @@
 import MoT.S02C9J
 import MoT.Pf.S02_C6
 import MoT.Pf.S02_B7m
+import MoT.S02BS
 
 /-!
 # 2.C9, part K: the setting holds, and the sampled path is a pair of independent stable processes
 
-* `exists_sett`: for `θ > π/2` the index is `β = p/2 < 1` and the setting `Sett` holds; it uses `Lev.lemma_2_2` and `Sec2.gapMeasure`.
+* `exists_sett`: for `θ > π/2` the index is `β = p/2 < 1` and the setting `Sett` holds; it uses `Lev.lemma_2_2` and `S02BS.gapMeasure`.
 * `path_eq`: almost surely, for all `v`, `Z^b(T_v) = Phi c p (axM b) v`.
 * `pair`: the pair is `IsPosStablePair p c`; `pair_speed`: change of the speed.
 -/
@@ -45,7 +46,7 @@ theorem sett_of (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) (hZ : IsPlanarBM σ ρ 
     β = expo ρ / 2 ∧ Sett σ ρ β Z 𝓕 ℓ n P := by
   have hρ' : -1 < ρ ∧ ρ < 1 := ⟨by linarith [hρ.1], hρ.2⟩
   have h1 := index_lt hσ hρ hZ hβ hℓ
-  obtain ⟨e, hG⟩ := gapMeasure hσ hρ' hZ h𝓕 hβ.1 h1 hℓ hn
+  obtain ⟨e, hG⟩ := MoT.S02BS.gapMeasure hσ hρ' hZ h𝓕 hβ.1 h1 hℓ hn
   obtain ⟨n₀, hs, -, hl, hr, hn₀⟩ := MoT.Pf.S02_B7m.lemma_2_2 (Pf.S02_C5.lemma_2_3 hσ hρ' hZ h𝓕) hZ.cont hβ.1 h1 hℓ
   have hnn : n = n₀ := gap_unique_measure hn hn₀
   refine ⟨e, ⟨hσ, hρ, hZ, h𝓕, hβ.1, h1, hℓ, hn, ⟨expo_gt hρ', by linarith⟩, hG, fun δ hδ => ?_, ?_⟩⟩

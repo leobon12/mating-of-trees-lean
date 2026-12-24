@@ -70,4 +70,23 @@ theorem lemma_27_5_stable : ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Mea
     rw [a2.2 _ hi, e.symm_apply_apply, a3 _ hi]
   exact ((IdentDistrib.of_ae_eq h2 (key.mono fun ω h => h rootPos)).symm.trans h4).trans (IdentDistrib.of_ae_eq h3 (key.mono fun ω h => h rootNeg))
 
+/-- The enumeration of the jumps by bands. -/
+theorem bandJump_bij : ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {p : ℝ} {X : ℝ≥0 → Ω → ℝ} (hp : 1 < p ∧ p < 2) (hX : IsPosStable p 1 X P),
+    ∀ᵐ ω ∂P, BijOn (bandJump (path X ω)) univ (jumps (path X ω)) := by
+  intro Ω _ P _ p X hp hX
+  have hD : HasMarks (Kernel.const ℝ (Measure.dirac ())) X (fun _ _ => ()) P := by
+    refine ⟨measurable_const, fun n V hV hVJ hVi G hG A hA => ?_⟩
+    simp only [Kernel.const_apply, Measure.dirac_apply]
+    by_cases h : ∀ i, () ∈ A i
+    · simp [h]
+    · obtain ⟨i, hi⟩ := not_forall.1 h
+      have h1 : ∏ i, (A i).indicator (1 : Unit → ℝ≥0∞) () = 0 := Finset.prod_eq_zero (Finset.mem_univ i) (indicator_of_notMem hi _)
+      simp [h, h1]
+  obtain ⟨Φ, hΦ, hY, hE, hae⟩ := model hX hD
+  have : IsProbabilityMeasure (P.map Φ) := ⟨by rw [Measure.map_apply hΦ .univ, preimage_univ, measure_univ]⟩
+  filter_upwards [ae_of_ae_map hΦ.aemeasurable (smp_ae hp hY hE), hae] with ω a1 a2
+  have hx : path mX (Φ ω) = path X ω := a2.1.symm
+  have hb := a1.2.bij
+  rwa [hx] at hb
+
 end MoT.S27O3

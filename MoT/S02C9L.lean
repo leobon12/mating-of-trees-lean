@@ -150,6 +150,15 @@ theorem same [SigmaFinite n] (h : Sett σ ρ β Z 𝓕 ℓ n P) (hc0 : 0 < c)
       rw [e]
       exact (ae_map_iff (measurable_id.prodMap measurable_endp).aemeasurable (measurable_snd measurableSet_axes)).2 a6
 
+/-- From measurable functions to σ-algebras up to null sets. -/
+theorem sigma_same {S T : Type*} [MeasurableSpace S] [MeasurableSpace T] {X : Ω → S} {Y : Ω → T} {Φ : T → S}
+    (hΦ : Measurable Φ) (h : ∀ᵐ ω ∂P, X ω = Φ (Y ω)) {A : Set Ω} (hA : MeasurableSet[MeasurableSpace.comap X inferInstance] A) :
+    ∃ B, MeasurableSet[MeasurableSpace.comap Y inferInstance] B ∧ A =ᵐ[P] B := by
+  obtain ⟨A', hA', rfl⟩ := hA
+  refine ⟨Y ⁻¹' (Φ ⁻¹' A'), ⟨_, hΦ hA', rfl⟩, h.mono fun ω hω => propext ?_⟩
+  change X ω ∈ A' ↔ Φ (Y ω) ∈ A'
+  rw [hω]
+
 lemma iSup_comap_eq {E : Type*} [mE : MeasurableSpace E] (X : ℝ≥0 → Ω → E) :
     (⨆ v, MeasurableSpace.comap (X v) mE) = MeasurableSpace.comap (fun ω v => X v ω) MeasurableSpace.pi := by
   rw [MeasurableSpace.pi, MeasurableSpace.comap_iSup]

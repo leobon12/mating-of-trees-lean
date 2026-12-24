@@ -1,4 +1,4 @@
-import MoT.SfcCone
+import MoT.SfcConeDef
 import MoT.ForBase
 import MoT.Anc13Def
 import MoT.Pf.S24_N10

@@ -1,11 +1,12 @@
 import MoT.S24BRBC
 import MoT.S09B2BA
 import MoT.S15A4K
+import MoT.JnH2
 
 /-!
 # 24.N8, part D: lengths and area of the tagged field
 
-`ae_ok`: the bead has them (`Sec24N8.n8_bead`), a dilation keeps them (3.A4), and the formula of part C carries the null set over to the tagged
+`ae_ok`: the bead has them (`JnH2.n8_bead`), a dilation keeps them (3.A4), and the formula of part C carries the null set over to the tagged
 field, for every place `v` of the tag.
 -/
 
@@ -134,7 +135,7 @@ theorem tag_shift (v : ℝ) (G : HField) (u w : ℝ) : shift (tagFld γ a v G u)
 theorem ae_ok (hγ : γ ∈ Ioo 0 2) (ha : 0 < a) (v : ℝ) : ∀ᵐ G ∂freeH, Ok γ (tagFld γ a v G 0) := by
   have hf := (S03S2.fields hγ).2.2.2.2.2.2.1 a ha
   have h1 : ∀ᵐ h ∂beadMeasure γ a, ∀ s : ℝ, 0 < s → Ok γ (dl γ s h) := by
-    filter_upwards [Sec24N8.n8_bead γ hγ a ha, S08L.good_edge hγ S05M4.flat0 hf.2, S08L.good_area hγ hf.1] with h b1 b2 b3 s hs
+    filter_upwards [MoT.JnH2.n8_bead γ hγ a ha, S08L.good_edge hγ S05M4.flat0 hf.2, S08L.good_area hγ hf.1] with h b1 b2 b3 s hs
     exact ok_dl hγ (ok_of_good b1) b2 b3 hs
   -- the bad set of the marked beads, in a Borel null set of fields
   have hd := S24N12.measurable_dilTag γ v

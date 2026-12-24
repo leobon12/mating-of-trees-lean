@@ -2,7 +2,6 @@ import MoT.FullET
 import MoT.FullE
 import MoT.FullEC
 import MoT.FullEK
-import MoT.S16RA
 
 /-!
 # Every embedding, part U: item 1.17 for every embedding of the cone, the theorem

@@ -96,7 +96,7 @@ theorem labels_poisson : ∀ (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (hthin : 2 < γ ^
   refine ⟨a⁻¹, inv_pos.2 ha, ?_⟩
   intro Ω mΩ P h ξ hC Z hZ 𝓕 h𝓕 β' hβ' ℓ hℓ
   have hP := hC.prob
-  obtain ⟨r', hm', hH', hl⟩ := Sfc.prop19_1 γ hγ P h ξ hC 0
+  obtain ⟨r', hm', hH', hl⟩ := MoT.SkB.prop19_1 γ hγ P h ξ hC 0
   set r₀ := r' .right
   have hm : AEMeasurable r₀ P := hm' .right
   have hD := measurable_ar (γ := γ) hR

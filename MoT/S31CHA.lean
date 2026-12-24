@@ -166,7 +166,7 @@ theorem exists_clock (hγ : γ ∈ Ioo (√2) 2) {Ω : Type} [MeasurableSpace Ω
 theorem exists_half (hγ : γ ∈ Ioo (√2) 2) {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → PlaneField} {ξ : Ω → Contour}
     (hC : Coupled γ P h ξ) : ∃ r : Ω → RawChain (Dec hWin 1), (∀ᵐ x ∂P, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) 0 .right (r x)) ∧
       HasLawOn P (fun x => beads γ (Sk25.chorded (r x))) ((critWedge γ).map (beads γ)) := by
-  obtain ⟨r, hr, hh, hl⟩ := prop19_1 γ (range_pos hγ) P h ξ hC 0
+  obtain ⟨r, hr, hh, hl⟩ := MoT.SkB.prop19_1 γ (range_pos hγ) P h ξ hC 0
   obtain ⟨C, hC1, hC2, -, hC3⟩ := MoT.S25BRB.n25_Fl2_read hγ
   have hP := hC.prob
   have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hr e)

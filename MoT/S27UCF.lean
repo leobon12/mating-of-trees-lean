@@ -1,5 +1,4 @@
 import MoT.S27UCE
-import MoT.S26DAI
 
 /-!
 # 27.U3a, part F: the timed disk of one gap in the chart of its component (deterministic)

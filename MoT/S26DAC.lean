@@ -95,7 +95,7 @@ theorem ae_chord_in (hγ : γ ∈ Ioo (√2) 2) (hE : MeasurableSet E) (hM : ∀
         (p.1, fun _ : Fin 1 => (inChord p).map exchange) ∈ Smear γ E := by
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
   obtain ⟨C, hCm, hClaw, -, hCr⟩ := MoT.S25BRB.n25_Fl2_read hγ
-  obtain ⟨r, hrm, hr, hlaw⟩ := Sfc.prop19_1 γ hγ' P h ξ hC a
+  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.SkB.prop19_1 γ hγ' P h ξ hC a
   have hb : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hrm e)
   have hprob : IsProbabilityMeasure (halfLaw γ) := by unfold halfLaw; infer_instance
   have h1 : P.map (fun x => beads γ (r .right x)) = halfLaw γ := by

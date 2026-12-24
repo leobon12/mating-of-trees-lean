@@ -1,5 +1,4 @@
 import MoT.S24N5AF
-import MoT.S24JA
 
 /-!
 # 24.N5a, part K: the limit law `x e^{-x} dx ⊗ (gap path)` on the reference space

@@ -1,13 +1,9 @@
 import MoT.S26TR13E
-import MoT.S26TR5
-import MoT.S26TRH
 import MoT.S26TR14D
-import MoT.Pf.S27_G1
+import MoT.S26TR11T
 import MoT.S26TR13A
 import MoT.S26TR13C
 import MoT.S26TR13Def
-import MoT.S26TRHA
-import MoT.Sk26ta
 
 /-!
 # 26.Tr13, part F: the coupling
@@ -72,10 +68,10 @@ theorem coupled_fits (hγ : γ ∈ Ioo (√2) 2) (hS : Sample γ σ P h ξ ℓ) 
         ∃ u ∈ Icc (0 : ℝ) (selMark ℓ Z w).2, 1 / ((i.2 : ℝ) + 1) ≤ ‖tagCurve m Z (R n) (w.2 n) q' u - q.curve u‖}
     | some φ => {w | ∃ q q', IsSelDisk γ h η ℓ w q ∧ IsTagDisk γ h η m Z (R n) (w.2 n) q' ∧
         1 / ((i.2 : ℝ) + 1) ≤ |∫ y, T φ (realPt y) ∂rootLen γ q'.1 - ∫ y, T φ (realPt y) ∂rootLen γ q.1|}
-  obtain ⟨hlen, htest⟩ := n26_Tr11b hγ hS hm hv hN hQ
+  obtain ⟨hlen, htest⟩ := MoT.S26TR11.n26_Tr11b hγ hS hm hv hN hQ
   have hB : ∀ i, Tendsto (fun n => Q (B i n)) atTop (𝓝 0) := by
     rintro ⟨_ | φ, p⟩
-    · exact n26_Tr11a hγ hS hm hv hN hQ _ (by positivity)
+    · exact MoT.S26TR11.n26_Tr11a hγ hS hm hv hN hQ _ (by positivity)
     · exact htest (T φ) _ (by positivity)
   obtain ⟨φ, hφ, hsub⟩ := exists_seq hB
   filter_upwards [(tr hS.bm.cont).1, (tr hS.clock).1, (tr (S26TR5.n26_Tr5 hS.pos (S26TRH.corr_mem hγ) hS.bm)).1,

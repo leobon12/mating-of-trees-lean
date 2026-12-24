@@ -1,5 +1,5 @@
 import MoT.Pf.S17_N17_3c
-import MoT.SfcCone
+import MoT.SfcConeDef
 
 /-!
 # N17.3, the quantum clock

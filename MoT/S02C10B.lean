@@ -1,6 +1,4 @@
 import MoT.S02C10BB
-import MoT.Sk02x
-import MoT.S02C10BA
 import MoT.S02C9K
 
 /-!
@@ -301,7 +299,7 @@ theorem n2_C10b : ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [
     {μ : Bool → Measure Mk} (hμ : IsShape ρ c n μ) (b : Bool) {l : ℝ} (hl : 0 < l),
     IsConeExc σ ρ (axPt b l) (shapeLaw μ (axPt b l)) := by
   intro Ω mΩ P _ σ ρ Z 𝓕 hσ hρ hZ h𝓕 β hβ ℓ hℓ n _ hn c hc μ hμ b l hl
-  obtain ⟨H, hH, hE⟩ := Sk02x.n2_C8b_x hσ ⟨by linarith [hρ.1], hρ.2⟩ hZ h𝓕 hβ.1 (index_lt hσ hρ hZ hβ hℓ) hℓ hn
+  obtain ⟨H, hH, hE⟩ := MoT.S02BS.n2_C8b_x hσ ⟨by linarith [hρ.1], hρ.2⟩ hZ h𝓕 hβ.1 (index_lt hσ hρ hZ hβ hℓ) hℓ hn
   exact of_C8b hσ hρ hZ h𝓕 hℓ hn hH hE hc hμ b hl
 
 end MoT.S02C10B

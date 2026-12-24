@@ -11,7 +11,7 @@ so the lower bank is `(0,∞)`, the horizontal translation by `x` is the coordin
 
 `S24N8A.n8_rooted` is (a) (at `v = 0`) and (b) (with one constant for all `v`): the measure `n_{(a)}(dh) ν_h(dt)` of a bead with a point `t` of the
 lower bank, seen from the point, is a constant times the law of `h_v` seen from `v`, weighted by `e^{b(b-a)v} e^{(b-a)u} du`.
-`n8_bead` and `S24N8B.n8_rootedField` are (c) for the bead and for `h_v`.
+`JnH2.n8_bead` and `S24N8B.n8_rootedField` are (c) for the bead and for `h_v`.
 
 Words used, not typed again: `beadMeasure`, `fieldSample`, `latH`, `radField`, `chg`, `qLen`, `qArea`, `bankTotal` (drafts `Srf*`), `twoBM`
 (the reading of 3.F3).
@@ -41,9 +41,5 @@ def Good (γ : ℝ) (h : HField) : Prop :=
   (∀ s : Side, bankTotal γ h s < ⊤) ∧ qArea γ h univ < ⊤ ∧ (∀ t : ℝ, qLen γ h {t} = 0) ∧ (∀ z : ℂ, qArea γ h {z} = 0) ∧
     (∀ p q : ℝ, p < q → 0 < qLen γ h (Ioo p q)) ∧
     ∀ V : Set ℂ, IsOpen V → V.Nonempty → V ⊆ {z | 0 < z.im} → 0 < qArea γ h V
-
-/-- **24.N8 (c), for the bead** (Lemma 24.4). Almost every bead has finite bank lengths and finite area, without atoms and with full support. -/
-theorem n8_bead (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (a : ℝ) (ha : 0 < a) : ∀ᵐ h ∂beadMeasure γ a, Good γ h := by
-  sorry
 
 end MoT.Sec24N8

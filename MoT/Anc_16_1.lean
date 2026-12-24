@@ -30,4 +30,10 @@ theorem anc_16_1 (γ W : ℝ) (hγ : γ ∈ Ioo 0 2) (hW : 0 < W) (μ : Measure 
     ∀ᵐ q ∂P, (∃ d, IsSlitCut γ q d) ∧ ∀ d, IsSlitCut γ q d → SlitMatches γ (q.2 0) d :=
   MoT.Sk16.j16_1 γ W hγ hW μ hμ
 
+/-- The outward case, in the word `coneSlit` of the items. -/
+theorem anc_16_1_outward (γ W : ℝ) (hγ : γ ∈ Ioo 0 2) (hW : 0 < W) :
+    HasLawOn (coneSlit γ W) (coneCut γ) (wedge γ W) ∧
+    ∀ᵐ q ∂coneSlit γ W, (∃ d, IsSlitCut γ q d) ∧ ∀ d, IsSlitCut γ q d → SlitMatches γ (q.2 0) d :=
+  MoT.Sk16.j16_1 γ W hγ hW _ (Or.inr rfl)
+
 end MoT.Anc

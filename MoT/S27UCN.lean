@@ -1,10 +1,5 @@
-import IGBlueprint.Lib.N74_3Fin
-import IGBlueprint.Lib.N78_MzkUnc
 import IGBlueprint.Lib.N9_4Redraw
-import IGBlueprint.S17Reversal
-import IGBlueprint.S53Dual
 import MoT.S27UCDef
-import MoT.ZipItemsDef
 
 /-!
 # 27.U3a, part N: the sample on a standard Borel space

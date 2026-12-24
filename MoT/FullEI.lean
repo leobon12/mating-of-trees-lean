@@ -174,7 +174,7 @@ theorem item1_9_any (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : (kappa' γ ∈ Ioc 4 8 �
     refine ⟨X.time, ?_, ?_, X.clock⟩
     · rw [X.curve]; show m * _ = 0; rw [X.zero, mul_zero]
     · rw [X.curve]; exact proper_dilate X.proper X.ne
-  · obtain ⟨g1, g2, g3⟩ := Sfc.thm17_1 γ hγ _ h₀ ξ₀ hC₀ t
+  · obtain ⟨g1, g2, g3⟩ := MoT.SkB.thm17_1 γ hγ _ h₀ ξ₀ hC₀ t
     have e1 := map_strip (F := fun x => onSphere₁ γ (h x) (quantumCurve γ (h x) (ξ x))) g1 (H.mono fun q ⟨m, X⟩ => by
       rw [X.curve, X.field]; exact onSphere₁_mul γ X.ne _ X.proper)
     have e2 := map_strip (F := fun x => onSphere₁ γ (rerootField γ (h x) (quantumCurve γ (h x) (ξ x)) t) (reroot (quantumCurve γ (h x) (ξ x)) t)) g2 (by

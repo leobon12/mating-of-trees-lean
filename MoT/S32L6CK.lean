@@ -68,4 +68,15 @@ theorem sigmaFinite_enc (hp : 1 < p) {M : Measure (ℝ≥0 × Rec 𝓓)} (hM : �
   rw [Measure.map_apply measurable_enc (measurableSet_lvl n), ← lintegral_indicator_one hm, hM _ (measurable_one.indicator hm)]
   exact ladder_lvl K hp n
 
+omit [IsProbabilityMeasure P] in
+/-- The intensity depends on the paths up to null sets only. -/
+theorem ladderInt_congr {Y' : ℝ≥0 → Ω → ℝ} (h : ∀ᵐ ω ∂P, path Y' ω = path Y ω) (f : ℝ≥0 × Rec 𝓓 → ℝ≥0∞) :
+    ladderInt p K Y' P f = ladderInt p K Y P f := by
+  refine lintegral_congr fun v => lintegral_congr fun a => lintegral_congr fun d => ?_
+  congr 1
+  refine lintegral_congr_ae ?_
+  filter_upwards [h] with ω hω
+  have : ∀ t, Y' t ω = Y t ω := fun t => congrFun hω t
+  simp only [this]
+
 end MoT.S32L6C

@@ -1,6 +1,5 @@
 import MoT.S27UCDef
 import MoT.S26TR7A
-import MoT.S16C2LB
 import MoT.S26TR15A
 
 /-!

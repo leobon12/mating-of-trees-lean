@@ -1,6 +1,8 @@
 import IGBlueprint.Lib.N11_4SriLan
 import IGBlueprint.Lib.N36_3Pair
 import IGBlueprint.Lib.N72_7FinAcs
+import IGBlueprint.Lib.N79_1Standard
+import IGBlueprint.Lib.N79_1Transfer
 import IGBlueprint.S48Reverse
 import IGBlueprint.S51Boundary
 import IGBlueprint.S60Lap

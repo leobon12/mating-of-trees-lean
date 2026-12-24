@@ -1,5 +1,5 @@
 import MoT.S27OBI
-import MoT.S27OA
+import MoT.S27OADef
 import MoT.S27OAC
 import MoT.S27OBBase
 import MoT.S27OBE
@@ -69,7 +69,7 @@ theorem n27_O1b (hγ : γ ∈ Ioo (√2) 2) (s : Side) :
     · have h0' : R'.1 ≠ default := fun h0' => h0 (no_chain h' h hr' hr hs.symm h0')
       rw [hout fun hR => h0 hR.1, hout fun hR => h0' hR.1]
   · have h1 := ae_reg (s := s) hγ
-    have h2 : ∀ᵐ F ∂forestLaw γ s, Fit ϖ F := (ae_map_iff (aemeasurable_toForest hγ) (hfit s)).2 (ae_fit hγ s hϖ')
+    have h2 : ∀ᵐ F ∂forestLaw γ s, Fit ϖ F := (ae_map_iff (MoT.Pf.S27_L1.aemeasurable_toForest hγ) (hfit s)).2 (ae_fit hγ s hϖ')
     filter_upwards [h1, h2, hae, S27OA.ae_stack (index_range hγ) (MoT.S27FO.path_isPosStable (s := s) hγ) (h1.mono fun F h => h.path),
       S27OA.ae_clocked (s := s) hγ] with F a b c d e
     have hwf : ∀ t G, only s F t = some G → Reg G := fun t G hG => by

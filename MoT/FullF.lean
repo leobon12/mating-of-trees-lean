@@ -1,5 +1,4 @@
 import MoT.Sk25Join
-import MoT.S06P8R
 
 /-!
 # Theorem 25.1: the insertions are tied to the filling, and every chart of a bead has its path

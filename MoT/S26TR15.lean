@@ -1,8 +1,4 @@
 import MoT.S26TR15D
-import MoT.S26DU
-import MoT.S02C10C
-import MoT.Pf.S27_G1
-import MoT.Sk26a
 
 /-!
 # 26.Tr15: given the sampled path the rooted disks at the jumps are independent, with the law of the disk of the size of the jump
@@ -97,7 +93,7 @@ theorem n26_Tr15b : ∀ {γ σ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Meas
   have hσ := hS.pos
   have hρ := corr_mem hγ
   have hρ' : -1 < Sk26t.corr γ ∧ Sk26t.corr γ < 1 := ⟨by linarith [hρ.1], hρ.2⟩
-  obtain ⟨Ψ, hΨm, hΨ⟩ := Sk26.n26_Tr7 γ hγ
+  obtain ⟨Ψ, hΨm, hΨ⟩ := MoT.S26TR7.n26_Tr7 γ hγ
   have hdec : Sk26t.Decodes γ P h ξ Ψ := ⟨hΨm, (hΨ P h ξ hS.coupled).mono fun x hx a b hab => (hx a b hab).1⟩
   have hdm : Measurable fun q => (Ψ q).disk γ := (measurable_disk γ).comp hΨm
   -- versions adapted to a filtration

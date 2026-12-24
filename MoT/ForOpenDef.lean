@@ -1,6 +1,9 @@
+import IGBlueprint.Lib.N21_2FinPush
+import IGBlueprint.Lib.N25_6WindowReadMeas
+import IGBlueprint.Lib.N73_1FinSym
 import IGBlueprint.S17CutData
 import IGBlueprint.S76WeldingData
-import MoT.ForBase
+import Mathlib
 
 /-! # Definitions and lemmas for `ForOpen` -/
 
@@ -15,9 +18,6 @@ namespace MoT.For
 variable {γ : ℝ} {s : Side}
 
 /-! ## 1. -/
-
-/-- The record of a forested line (path and disks at its jumps) is a measurable function of the sample from which it is made. -/
-theorem aemeasurable_toForest (hγ : γ ∈ Ioo (√2) 2) : AEMeasurable (toForest γ s) (rawForest γ) := by sorry
 
 theorem index_range (hγ : γ ∈ Ioo (√2) 2) : 1 < 4 / γ ^ 2 ∧ 4 / γ ^ 2 < 2 := by
   have h0 : 0 < γ := (Real.sqrt_nonneg 2).trans_lt hγ.1

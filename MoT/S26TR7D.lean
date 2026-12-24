@@ -27,7 +27,98 @@ theorem continuous_coord (c : Side) : Continuous fun p : ℝ × ℝ => coord c p
   · exact continuous_fst
   · exact continuous_snd
 
+/-- A link of the colour `c` between two times. -/
+def Lk (c : Side) : Set (Pt × ℝ≥0 × ℝ≥0) := {q | ((q.2.1 : ℝ), (q.2.2 : ℝ)) ∈ treeRel fun v => coord c (ext q.1.1.1 v)}
+
+theorem closed_lk (c : Side) : IsClosed (Lk c) := by
+  have h0 : ∀ g : Pt × ℝ≥0 × ℝ≥0 → ℝ, Continuous g → Continuous fun q => coord c (ext q.1.1.1 (g q)) := fun g hg => by
+    refine (continuous_coord c).comp ?_
+    exact (by fun_prop : Continuous fun q : C(ℝ≥0, ℝ × ℝ) × ℝ≥0 => q.1 q.2).comp
+      ((by fun_prop : Continuous fun q : Pt × ℝ≥0 × ℝ≥0 => q.1.1.1).prodMk (continuous_real_toNNReal.comp hg))
+  have e : Lk c = {q | coord c (ext q.1.1.1 q.2.1) = coord c (ext q.1.1.1 q.2.2)} ∩
+      ⋂ θ : I, {q | coord c (ext q.1.1.1 q.2.1) ≤ coord c (ext q.1.1.1 ((1 - (θ : ℝ)) * q.2.1 + θ * q.2.2))} := by
+    ext q
+    simp only [Lk, treeRel, mem_ofPred_eq, mem_inter_iff, mem_iInter]
+    refine and_congr_right fun _ => ?_
+    rw [← segment_eq_uIcc, segment_eq_image]
+    simp only [mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, smul_eq_mul]
+    exact ⟨fun h θ => h θ θ.2, fun h θ hθ => h ⟨θ, hθ⟩⟩
+  rw [e]
+  refine (isClosed_eq (h0 _ (by fun_prop)) (h0 _ (by fun_prop))).inter (isClosed_iInter fun θ => ?_)
+  exact isClosed_le (h0 _ (by fun_prop)) (h0 _ (by fun_prop))
+
+/-- The two times are joined by `m` links. -/
+def Ch (m : ℕ) (q : Pt × I × I) (w : ℕ → I) : Prop :=
+  tm q.1 (w 0) = tm q.1 q.2.1 ∧ tm q.1 (w m) = tm q.1 q.2.2 ∧ ∀ i < m, ∃ c, (q.1, tm q.1 (w i), tm q.1 (w (i + 1))) ∈ Lk c
+
+theorem closed_ch (m : ℕ) : IsClosed {q : Pt × I × I | ∃ w, Ch m q w} := by
+  have ht : ∀ f : (Pt × I × I) × (ℕ → I) → I, Continuous f → Continuous fun r => tm r.1.1 (f r) := fun f hf =>
+    continuous_tm.comp ((by fun_prop : Continuous fun r : (Pt × I × I) × (ℕ → I) => r.1.1).prodMk hf)
+  refine closed_proj (C := {r : (Pt × I × I) × (ℕ → I) | Ch m r.1 r.2}) ?_
+  have e : {r : (Pt × I × I) × (ℕ → I) | Ch m r.1 r.2} = {r | tm r.1.1 (r.2 0) = tm r.1.1 r.1.2.1} ∩
+      ({r | tm r.1.1 (r.2 m) = tm r.1.1 r.1.2.2} ∩
+        ⋂ (i : ℕ) (_ : i < m), ⋃ c, (fun r : (Pt × I × I) × (ℕ → I) => (r.1.1, tm r.1.1 (r.2 i), tm r.1.1 (r.2 (i + 1)))) ⁻¹' Lk c) := by
+    ext r
+    simp only [Ch, mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_iUnion, mem_preimage]
+  rw [e]
+  refine (isClosed_eq (ht _ (by fun_prop)) (ht _ (by fun_prop))).inter ((isClosed_eq (ht _ (by fun_prop)) (ht _ (by fun_prop))).inter ?_)
+  refine isClosed_iInter fun i => isClosed_iInter fun _ => ?_
+  have hfin : Finite Side := Finite.of_injective (fun s : Side => s.select true false) (by intro a b; cases a <;> cases b <;> simp [Side.select])
+  exact isClosed_iUnion_of_finite fun c => (closed_lk c).preimage
+    ((by fun_prop : Continuous fun r : (Pt × I × I) × (ℕ → I) => r.1.1).prodMk ((ht _ (by fun_prop)).prodMk (ht _ (by fun_prop))))
+
+/-- The points at which the bound fails. -/
+def BadF (M : ℕ) : Set Pt := {x | ∃ v : I × I, x.2 (tm x v.1) = x.2 (tm x v.2) ∧
+  (x.2 (tm x v.1) ∈ half ∧ ¬ ∃ m ∈ Finset.range (6 * M + 1), ∃ w, Ch m (x, v) w)}
+
+theorem meas_badF (M : ℕ) : MeasurableSet (BadF M) := by
+  have h1 : Continuous fun q : Pt × I × I => q.1.2 (tm q.1 q.2.1) :=
+    continuous_at_tm.comp (by fun_prop : Continuous fun q : Pt × I × I => (q.1, q.2.1))
+  have h2 : Continuous fun q : Pt × I × I => q.1.2 (tm q.1 q.2.2) :=
+    continuous_at_tm.comp (by fun_prop : Continuous fun q : Pt × I × I => (q.1, q.2.2))
+  refine meas_proj (C := {q : Pt × I × I | q.1.2 (tm q.1 q.2.1) = q.1.2 (tm q.1 q.2.2)})
+    (O := {q | q.1.2 (tm q.1 q.2.1) ∈ half ∧ ¬ ∃ m ∈ Finset.range (6 * M + 1), ∃ w, Ch m q w}) (isClosed_eq h1 h2) ?_
+  refine (isOpen_half.preimage h1).inter (isOpen_compl_iff.2 ?_)
+  have e : {q : Pt × I × I | ∃ m ∈ Finset.range (6 * M + 1), ∃ w, Ch m q w} =
+      ⋃ m ∈ Finset.range (6 * M + 1), {q | ∃ w, Ch m q w} := by ext q; simp only [mem_ofPred_eq, mem_iUnion, exists_prop]
+  exact (congrArg IsClosed e).mpr (isClosed_biUnion_finset fun m _ => closed_ch m)
+
 theorem coe_tm_mem (x : Pt) (v : I) : ((tm x v : ℝ≥0) : ℝ) ∈ Icc (0 : ℝ) x.1.2 := ⟨NNReal.coe_nonneg _, NNReal.coe_le_coe.2 (tm_le x v)⟩
+
+theorem fib_iff (M : ℕ) {x : Pt} (hx : ∀ u, x.2 u ∈ closure half) : FibreBound M (ext x.1.1) 0 x.1.2 (crv x.2) ↔ x ∉ BadF M := by
+  have hcr : ∀ v, crv x.2 (tm x v) = cayley (x.2 (tm x v)) := fun v => by unfold crv; rw [Real.toNNReal_coe]
+  constructor
+  · rintro h ⟨⟨v, v'⟩, h1, h2, h3⟩
+    obtain ⟨m, hm, p, hp0, hpm, hp, hl⟩ := h _ (coe_tm_mem x v) _ (coe_tm_mem x v') (by rw [hcr, hcr]; exact congrArg cayley h1)
+      (by rw [hcr]; exact norm_cayley h2)
+    refine h3 ⟨m, by simpa [Nat.lt_succ_iff] using hm, ?_⟩
+    have h4 : ∀ q, ∃ w, q ≤ m → ((tm x w : ℝ≥0) : ℝ) = p q := fun q => by
+      by_cases hq : q ≤ m
+      · obtain ⟨w, hw⟩ := exists_tm x (u := (p q).toNNReal) (Real.toNNReal_le_iff_le_coe.2 (hp q hq).2)
+        exact ⟨w, fun _ => by rw [hw, Real.coe_toNNReal _ (hp q hq).1]⟩
+      · exact ⟨0, fun h => absurd h hq⟩
+    choose w hw using h4
+    refine ⟨w, NNReal.coe_injective ((hw 0 bot_le).trans hp0), NNReal.coe_injective ((hw m le_rfl).trans hpm), fun i hi => ?_⟩
+    obtain ⟨c, hc⟩ := hl i hi
+    refine ⟨c, ?_⟩
+    show (((tm x (w i) : ℝ≥0) : ℝ), ((tm x (w (i + 1)) : ℝ≥0) : ℝ)) ∈ treeRel fun v => coord c (ext x.1.1 v)
+    rw [hw i hi.le, hw (i + 1) hi]
+    exact hc
+  · intro h s hs t ht hst hlt
+    obtain ⟨v, hv⟩ := exists_tm x (u := s.toNNReal) (Real.toNNReal_le_iff_le_coe.2 hs.2)
+    obtain ⟨v', hv'⟩ := exists_tm x (u := t.toNNReal) (Real.toNNReal_le_iff_le_coe.2 ht.2)
+    by_contra hn
+    refine h ⟨(v, v'), ?_, ?_, ?_⟩
+    · show x.2 (tm x v) = x.2 (tm x v')
+      rw [hv, hv']; exact (crv_eq hx s t).1 hst
+    · show x.2 (tm x v) ∈ half
+      rw [hv]; exact (crv_lt hx s).1 hlt
+    · rintro ⟨m, hm, w, h1, h2, h3⟩
+      refine hn ⟨m, by simpa [Nat.lt_succ_iff] using hm, fun q => (tm x (w q) : ℝ≥0), ?_, ?_, fun q _ => coe_tm_mem x _, h3⟩
+      · show ((tm x (w 0) : ℝ≥0) : ℝ) = s
+        rw [h1]; show ((tm x v : ℝ≥0) : ℝ) = s; rw [hv, Real.coe_toNNReal _ hs.1]
+      · show ((tm x (w m) : ℝ≥0) : ℝ) = t
+        rw [h2]; show ((tm x v' : ℝ≥0) : ℝ) = t; rw [hv', Real.coe_toNNReal _ ht.1]
 
 /-! ## The closed-disk curve -/
 
@@ -127,5 +218,21 @@ theorem disk_iff {x : Pt} (hx : ∀ u, x.2 u ∈ closure half) (hpos : 0 < x.1.2
           rw [h8]; exact hr3
         · rw [Real.dist_eq, abs_lt]; constructor <;> linarith
       exact (closure_Ioo hpos'.ne).symm.subset.trans (closure_minimal h2 isClosed_closure)
+
+/-- **The candidates are a Borel relation.** -/
+theorem meas_cand (M : ℕ) (Δ : ℝ) {Φ : ℚ → C(ℝ, ℝ × ℝ) → (ℚ × ℚ × ℚ → OnePoint ℂ)} (hΦ : ∀ d, Measurable (Φ d)) :
+    MeasurableSet {x : Pt | Cand M Δ Φ x.1 x.2} := by
+  have h1 : MeasurableSet {x : Pt | 0 < x.1.2} := measurableSet_lt measurable_const (by fun_prop)
+  have h2 : MeasurableSet {x : Pt | x.2 0 = pole} :=
+    (isClosed_eq (by fun_prop : Continuous fun x : Pt => x.2 0) continuous_const).measurableSet
+  convert (meas_recs Δ hΦ).inter (h1.inter (h2.inter (closed_stop.measurableSet.inter (closed_onto.measurableSet.inter
+    (meas_once.inter (meas_dense.inter ((meas_badF M).compl.inter meas_bal))))))) using 1
+  ext x
+  constructor
+  · intro H
+    obtain ⟨k1, k2, k3⟩ := (disk_iff H.mem H.pos H.zero H.stop).1 H.disk
+    exact ⟨⟨H.mem, H.recs⟩, H.pos, H.zero, H.stop, k1, k2, k3, (fib_iff M H.mem).1 H.fib, H.bal⟩
+  · rintro ⟨⟨a1, a2⟩, a3, a4, a5, k1, k2, k3, a6, a7⟩
+    exact ⟨a3, a1, a4, a5, (disk_iff a1 a3 a4 a5).2 ⟨k1, k2, k3⟩, (fib_iff M a1).2 a6, a7, a2⟩
 
 end MoT.S26TR7

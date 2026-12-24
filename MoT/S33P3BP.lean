@@ -117,7 +117,7 @@ theorem enc_side (hγ : Range γ) (e : Side) {K : Kernel ℝ HField} [IsMarkovKe
 theorem aemeasurable_enc (hγ : Range γ) (e : Side) : AEMeasurable (fun F : Forest γ e => encList F) (forestLaw γ e) := by
   obtain ⟨R, hR, hR'⟩ := S33P3A.exists_perim γ
   obtain ⟨hfit, -⟩ := S33P3A.exists_circles (γ := γ) (e := e) hR
-  have h1 : ∀ᵐ F ∂forestLaw γ e, S33P3A.Fit R F := (ae_map_iff (aemeasurable_toForest hγ) hfit).2 (S33P3A.ae_fit hγ e hR')
+  have h1 : ∀ᵐ F ∂forestLaw γ e, S33P3A.Fit R F := (ae_map_iff (MoT.Pf.S27_L1.aemeasurable_toForest hγ) hfit).2 (S33P3A.ae_fit hγ e hR')
   have hg : Measurable fun q : ℝ≥0 × RDisk γ => (q.1, (R q.2).toReal, q.2) :=
     measurable_fst.prodMk ((hR.comp measurable_snd).ennreal_toReal.prodMk measurable_snd)
   refine ((Measure.measurable_map _ hg).comp S33P3A.measurable_marks).aemeasurable.congr ?_

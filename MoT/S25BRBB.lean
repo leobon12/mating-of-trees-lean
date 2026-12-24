@@ -1,8 +1,7 @@
 import MoT.S25BRBA
-import MoT.S13XE
-import MoT.Pf.S19_N19_U
 import MoT.S25FL3C
 import MoT.Sk25Test
+import MoT.SkBJoinDef
 
 /-!
 # 25.Fl2, `_transfer` and `_read`, part B: the chain and the actual half
@@ -96,7 +95,7 @@ theorem Nice.ae_half (H : Nice γ Q S Ψ) (hl : (∀ (γ : ℝ) (hγ : γ ∈ Io
     ∀ᵐ x ∂P, (∃ r, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) a .right r) ∧
       ∀ r, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) a .right r → ∀ n l p, r n = some (l, p) → p ∈ Smear S := by
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
-  obtain ⟨r, hrm, hr, hlaw⟩ := Sfc.prop19_1 γ hγ' P h ξ hC a
+  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.SkB.prop19_1 γ hγ' P h ξ hC a
   have hb : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hrm e)
   obtain ⟨hl1, hl2⟩ := (hl γ hγ).1
   have hprob : IsProbabilityMeasure (halfLaw γ) := by unfold halfLaw; infer_instance

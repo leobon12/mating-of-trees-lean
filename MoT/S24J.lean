@@ -1,8 +1,5 @@
+import MoT.S24JA
 import MoT.S24JB
-import MoT.Pf.S02_C8a
-import MoT.S02C10BA
-import MoT.S02CEB
-import MoT.Sk24Def
 
 /-!
 # 24.J2: the lifetime of the excursion to `A(0,l)`
@@ -217,5 +214,11 @@ theorem life_of_isConeExc (hσ : 0 < σ) (hρ : -1 < ρ ∧ ρ < 1) {l : ℝ} (h
     rw [withDensity_apply _ measurableSet_Ioi]
     exact hpos _ (he n)
   · exact hpos t (pos_iff_ne_zero.2 ht)
+
+/-- **24.J2, the lifetime of the excursion to `A(0,l)`** (; text 34-potential 222-229). It has the density
+`(π b_p/2) t^{-p-1} r^{2p} e^{-r²/(2t)}`, `r = |A(0,l)|`. -/
+theorem n24_J2 {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) {l : ℝ} (hl : 0 < l) (t : ℝ≥0) :
+    coneExc σ ρ (0, l) {q | t < q.2} = ∫⁻ s in Ioi (t : ℝ), ENNReal.ofReal (Sk24.lifeDens (expo ρ) ‖whiten σ ρ (0, l)‖ s) :=
+  life_of_isConeExc hσ ⟨by linarith [hρ.1], hρ.2⟩ hl (coneExc_spec hσ hρ (.inr ⟨rfl, hl⟩)) t
 
 end MoT.S24J

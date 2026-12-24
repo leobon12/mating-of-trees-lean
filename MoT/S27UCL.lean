@@ -1,4 +1,3 @@
-import IGBlueprint.S77Ordered
 import MoT.S27UCDef
 
 /-!

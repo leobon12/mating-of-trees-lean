@@ -1,4 +1,5 @@
 import MoT.S22G6AC
+import MoT.SkBJoinDef
 
 /-!
 # 22.G6a: the chord in the future half
@@ -20,7 +21,7 @@ ordinary chordal `SLE_K` in capacity time. Text 29-records 104-118. -/
 theorem half_chord : ∀ {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → PlaneField} {ξ : Ω → Contour} (hγ : γ ∈ Ioo 0 2) (hk : γ ^ 2 ≤ 2) (hC : MoT.Sfc.Coupled γ P h ξ),
     ∃ (h₀ : Ω → HField) (X : Ω → Stage), MoT.Sk22.HalfChord γ P h ξ h₀ X := by
   intro γ Ω _ P h ξ hγ hk hC
-  obtain ⟨r, hr, hH, hl⟩ := Sfc.prop19_1 γ hγ P h ξ hC 0
+  obtain ⟨r, hr, hH, hl⟩ := MoT.SkB.prop19_1 γ hγ P h ξ hC 0
   have hp := hC.prob
   have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hr e)
   have hprob : IsProbabilityMeasure (Sfc.halfLaw γ) := by

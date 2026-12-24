@@ -53,7 +53,7 @@ theorem n17_6 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → Pla
         (rerootField γ (h x) η (τ x), reroot η (τ x)) = similar γ (s x : ℂ) (h' x, quantumCurve γ (h' x) (ξ' x)) := by
   have := hC.prob
   obtain ⟨g, hg, hg'⟩ := exists_readClock
-  obtain ⟨hZ, a, ha, H, HJ⟩ := MoT.S17.n17_6_flow γ hγ P h ξ hC
+  obtain ⟨hZ, a, ha, H, HJ⟩ := MoT.Pf.S17_N17_6.n17_6_flow γ hγ P h ξ hC
   set Z : Ω → PlaneField × Contour := fun x => (h x, quantumCurve γ (h x) (ξ x)) with hZd
   have hlaw := pair_law hC
   have : IsProbabilityMeasure (P.map Z) := inferInstance
@@ -141,6 +141,6 @@ theorem n17_6_meas (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
     AEMeasurable (fun p : PlaneField × Contour => quantumCurve γ p.1 p.2) ((coneField γ (4 - γ ^ 2)).prod (curveLaw γ)) ∧
       AEMeasurable (fun p : PlaneField × Contour => onSphere₁ γ p.1 (quantumCurve γ p.1 p.2))
         ((coneField γ (4 - γ ^ 2)).prod (curveLaw γ)) :=
-  ⟨meas_curve hγ, (MoT.Sfc.thm17_1 γ hγ _ _ _ (coupled_pair hγ) 0).1⟩
+  ⟨meas_curve hγ, (MoT.Pf.S17_N17_6.n17_6 γ hγ _ _ _ (coupled_pair hγ) 0).1⟩
 
 end MoT.S17BR

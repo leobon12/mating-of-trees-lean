@@ -2,7 +2,6 @@ import MoT.S24N5AA
 import MoT.S24N5AE
 import MoT.S24J
 import MoT.S24N5BA
-import MoT.S02C10B
 
 /-!
 # 24.N5a, part F: the limit law on one reference space

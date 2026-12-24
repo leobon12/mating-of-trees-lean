@@ -1,8 +1,6 @@
-import IGBlueprint.S36Jordan
-import IGBlueprint.Lib.N77_3FinFac
 import MoT.S19BRAA
 import MoT.S22C1D
-import MoT.S06P8AD
+import MoT.SkBJoinDef
 
 /-!
 # S19BRA, part C: what the law of a half says of every list of it
@@ -308,7 +306,7 @@ theorem ae_shp {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω
     ∀ᵐ x ∂P, (∃ r, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) a e r) ∧ ∀ r, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) a e r →
       Shp (2 < γ ^ 2) (fun p : Dec hWin 1 => Ends (p.2 0)) r := by
   have hP := hC.prob
-  obtain ⟨r, hr, hH, hlaw⟩ := Sfc.prop19_1 γ hγ P h ξ hC a
+  obtain ⟨r, hr, hH, hlaw⟩ := MoT.SkB.prop19_1 γ hγ P h ξ hC a
   set S : Set (Chain (DBead γ 1)) := {c | Quotient.lift (fun r : RawChain (DBead γ 1) => Shp (2 < γ ^ 2) (EndsB γ) r)
     (fun _ _ h => propext ⟨Shp.congr h, Shp.congr (SameChain.symm h)⟩) c} with hS
   have hSm : MeasurableSet S := by

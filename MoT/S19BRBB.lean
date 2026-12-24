@@ -1,5 +1,5 @@
 import MoT.S19BRBA
-import MoT.SfcCone
+import MoT.SfcConeDef
 
 /-!
 # 19.N19.7, part B: the net lengths of three walks add up

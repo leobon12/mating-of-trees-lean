@@ -95,6 +95,15 @@ theorem g2_circle : ∀ {γ : ℝ} {s : Side} (F : Forest γ s) (hF : F.Good) (v
         rw [this]
     · unfold Forest.onCircle; rw [ite_eq_right hr, ite_eq_right hr]
 
+/-- 27.G2, the chord. -/
+theorem g2_chord : ∀ {γ : ℝ} (m : RawChain (Dec hWin 1)) (F : (s : Side) → Forest γ s) (φ : Side → Pos → Pos)
+    (h : Welding γ m F φ) (t : ℝ≥0),
+    φ .left (contourPt γ bare (F .left) t) = φ .right (contourPt γ bare (F .right) t) := by
+  intro γ m F φ h t
+  have hm : ∀ s, contourPt γ bare (F s) t ∈ filled (F s) := fun s =>
+    Or.inr (Or.inl (Or.inr ⟨s, F s, t, by simp [only], rfl⟩))
+  exact (h.fibres (.left, _) (.right, _) (hm .left) (hm .right)).2 (.rel _ _ ⟨t, rfl, rfl⟩)
+
 theorem onCircle_mem (F : Forest γ s) (v : ℝ≥0) (u : ℝ) : F.onCircle v u ∈ closure (pt '' {z : ℂ | 0 < z.im}) := by
   unfold Forest.onCircle bdryPt
   split_ifs

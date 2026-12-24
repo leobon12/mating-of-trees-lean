@@ -97,7 +97,7 @@ theorem AllTimes.dilate {m : ℂ} (hm : m ≠ 0) {c : Contour} {Z : ℝ → ℝ 
 
 theorem ae_allTimes (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → PlaneField} {ξ : Ω → Contour} (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, AllTimes (quantumCurve γ (h x) (ξ x)) (lengthPair γ (h x) (quantumCurve γ (h x) (ξ x))) := by
-  filter_upwards [thm20_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)] with x hx
+  filter_upwards [MoT.JNH.thm20_1 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)] with x hx
   refine ⟨fun i s t => ?_, hx.2⟩
   obtain ⟨u, hu, v, hv, h1, -, h3⟩ := (hx.1 i).merge s t
   exact ⟨u, hu, v, hv, h1, h3⟩

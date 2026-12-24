@@ -1,8 +1,6 @@
 import MoT.S26TR15A
 import MoT.S26TRAD
-import MoT.Pf.S02_B6
 import MoT.S02C9K
-import MoT.S19BRB
 import MoT.Sk26tDef
 
 /-!
@@ -22,7 +20,7 @@ open scoped NNReal ENNReal Real Classical
 namespace MoT.S26TR15
 
 open MoT.Sfc MoT.Lev MoT.Sk26 MoT.Sk26t MoT.Pf.S02_C0
-open MoT.S26TRA
+open MoT.S26TRA hiding Decodes
 open MoT.Sec2 (scaleMark)
 open MoT.S02C9 (Mk scaleMark_eq measurable_scaleMark)
 
@@ -83,7 +81,7 @@ theorem exists_scaled (hγ : γ ∈ Ioo (√2) 2) (hS : Sample γ σ P h ξ ℓ)
   have e3 : Real.exp (γ * b / 2) = c := by
     have h1 : Real.exp (γ * b / 2) ^ 2 = (c : ℝ) ^ 2 := by rw [← Real.exp_nat_mul, ← e1]; congr 1; push_cast; ring
     exact (pow_left_inj₀ (Real.exp_pos _).le hc'.le two_ne_zero).1 h1
-  obtain ⟨h', ξ', s, hC', -, hs, -, h1⟩ := SkB.n17_7 γ hγ0 P h ξ hC (fun _ => b) aemeasurable_const (indepFun_const_left _ _)
+  obtain ⟨h', ξ', s, hC', -, hs, -, h1⟩ := MoT.S17BS.n17_7_check γ hγ0 P h ξ hC (fun _ => b) aemeasurable_const (indepFun_const_left _ _)
   have h2 : ∀ᵐ x ∂P, (shift (h x) b, retime (quantumCurve γ (h x) (ξ x)) fun t => Real.exp (-(γ * b)) * t) =
       similar γ (s x : ℂ) (h' x, quantumCurve γ (h' x) (ξ' x)) := h1.mono fun x hx => by rw [← hx.1]; exact hx.2
   have h3 := lengthPair_similar hγ0 hC hC' (Real.exp_pos _) hs h2

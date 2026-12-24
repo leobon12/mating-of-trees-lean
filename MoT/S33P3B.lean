@@ -53,7 +53,7 @@ theorem side_law : ∀ {γ : ℝ} (hγ : Range γ) (e : Side),
   refine ⟨hm, hE, Measure.ext fun B hB => ?_⟩
   obtain ⟨B', hB', hBB⟩ := event_vals hB
   rw [Measure.map_apply_of_aemeasurable hm hB, Measure.map_apply_of_aemeasurable hE hB]
-  have hf := aemeasurable_toForest (s := e) hγ
+  have hf := MoT.Pf.S27_L1.aemeasurable_toForest (s := e) hγ
   have e1 : forestLaw γ e {F | encList F ∈ B} = rawForest γ {r | encList (toForest γ e r) ∈ B} := by
     rw [forestLaw]
     refine Measure.map_apply₀ hf ?_

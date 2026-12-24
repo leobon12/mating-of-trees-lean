@@ -1,6 +1,6 @@
 import MoT.S19BRBB
 import MoT.S26TRAC
-import MoT.S17BR
+import MoT.SkBJoinDef
 
 /-!
 # 19.N19.7, part D: the sample at almost every time
@@ -84,7 +84,7 @@ theorem ae_fix (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (t : ℝ) {N : Co
 /-- `0` and almost every pair of times are good. -/
 theorem ae_good2 (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, ∀ᵐ s : ℝ, ∀ᵐ t : ℝ, ∃ S : Set ℝ, (0 : ℝ) ∈ S ∧ s ∈ S ∧ t ∈ S ∧ GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x)) S := by
-  have h1 := (Sfc.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 2).1
+  have h1 := (MoT.SkB.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 2).1
   have h2 := ((volume_preserving_finTwoArrow ℝ).symm _).quasiMeasurePreserving
   filter_upwards [h1] with x hx
   have h3 : ∀ᵐ q : ℝ × ℝ, ∃ S : Set ℝ, (0 : ℝ) ∈ S ∧ q.1 ∈ S ∧ q.2 ∈ S ∧ GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x)) S := by
@@ -94,7 +94,7 @@ theorem ae_good2 (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
 
 theorem ae_goodfix (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) (t : ℝ) :
     ∀ᵐ x ∂P, ∃ S : Set ℝ, (0 : ℝ) ∈ S ∧ t ∈ S ∧ GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x)) S := by
-  filter_upwards [(Sfc.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun n => if n = 0 then 0 else t) 0).1] with x hx
+  filter_upwards [(MoT.SkB.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun n => if n = 0 then 0 else t) 0).1] with x hx
   obtain ⟨s, hs⟩ := hx.exists
   exact ⟨_, Or.inl (Or.inr ⟨0, rfl⟩), Or.inl (Or.inr ⟨1, rfl⟩), hs⟩
 

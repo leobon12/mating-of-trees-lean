@@ -1,10 +1,9 @@
-import MoT.S26TRAC
-import MoT.S17BR
+import MoT.S19BRB
 
 /-!
 # 26.Tr1, part D: the decoder of one duration, forwards at all scales, and the reversed order
 
-* Forwards at the scale `c` (`right_case`): by `SkB.n17_7` with the constant `b = (2/γ) log c` the sample with lengths multiplied by `c` is `s x` times a
+* Forwards at the scale `c` (`right_case`): by `S17BS.n17_7_check` with the constant `b = (2/γ) log c` the sample with lengths multiplied by `c` is `s x` times a
   new coupling; records do not see the similarity (`recAt_dilate`), nor does the path of lengths (`lengthPair_similar`), although the factor `s x`
   is random and `lengthPair` is read from walks which are defined for almost every curve only.
 * Backwards: the reversed curve is again a coupling (`rev_coupled`), and its path is the exchanged one (`S19BRB.n19_7_moves`).
@@ -69,7 +68,7 @@ theorem ae_clockable (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
 
 theorem ae_goodWalks (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, ∀ᵐ t : ℝ, ∃ S : Set ℝ, (0 : ℝ) ∈ S ∧ t ∈ S ∧ GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x)) S := by
-  have h1 := (MoT.Sfc.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
+  have h1 := (MoT.Pf.S19_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
   have h2 := ((volume_preserving_funUnique (Fin 1) ℝ).symm _).quasiMeasurePreserving
   filter_upwards [h1] with x hx
   filter_upwards [h2.ae hx] with t ht
@@ -103,5 +102,86 @@ theorem lengthPair_similar (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) {h' :
     · filter_upwards [h1, key] with t c1 c2 i using (c1 i).trans (c2 i).symm
   unfold lengthPair
   rw [e]
+
+/-! ### The two orders -/
+
+/-- The property of the decoder of the duration `d`: the conclusion of `S21BS.n23_T8_at_check`. -/
+def Decodes (γ d : ℝ) (Φ : C(ℝ, ℝ × ℝ) → (ℚ × ℚ × ℚ → OnePoint ℂ)) : Prop :=
+  ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
+    ∀ τ : Ω → ℝ, AEMeasurable τ P → IndepFun τ (fun x => (h x, ξ x)) P → ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+      ∀ z : C(ℝ, ℝ × ℝ), ⇑z = lengthPair γ (h x) η → SkB.recAt (τ x) d η.η = Φ (SkB.incAt (τ x) d z)
+
+/-- The decoder at almost every start. -/
+theorem decodes_ae {d : ℝ} {Φ : C(ℝ, ℝ × ℝ) → (ℚ × ℚ × ℚ → OnePoint ℂ)} (H : Decodes γ d Φ) (hC : Coupled γ P h ξ) :
+    ∀ᵐ p ∂P.prod volume, let η := quantumCurve γ (h p.1) (ξ p.1)
+      ∀ z : C(ℝ, ℝ × ℝ), ⇑z = lengthPair γ (h p.1) η → SkB.recAt p.2 d η.η = Φ (SkB.incAt p.2 d z) := by
+  have := hC.prob
+  obtain ⟨hC1, hi⟩ := coupled_prod hC (gaussianReal 0 1)
+  exact (Measure.AbsolutelyContinuous.rfl.prod ac_gauss).ae_le (H _ _ _ hC1 (fun q => q.2) measurable_snd.aemeasurable hi)
+
+/-- **Forwards, at the scale `c`.** -/
+theorem right_case (hγ : γ ∈ Ioo 0 2) {d : ℝ} {Φ : C(ℝ, ℝ × ℝ) → (ℚ × ℚ × ℚ → OnePoint ℂ)} (H : Decodes γ d Φ) (hC : Coupled γ P h ξ)
+    {c : ℝ} (hc : 0 < c) :
+    ∀ᵐ p ∂P.prod volume, let η := quantumCurve γ (h p.1) (ξ p.1)
+      ∀ Z : C(ℝ, ℝ × ℝ), (∀ t, Z t = c • lengthPair γ (h p.1) η (t / c ^ 2)) →
+        SkB.recAt p.2 d (retime η fun t => t / c ^ 2).η = Φ (SkB.incAt p.2 d Z) := by
+  have := hC.prob
+  set b : ℝ := 2 / γ * Real.log c with hb
+  have hγ0 : γ ≠ 0 := hγ.1.ne'
+  have e1 : γ * b = 2 * Real.log c := by rw [hb]; field_simp
+  have e2 : Real.exp (-(γ * b)) = (c ^ 2)⁻¹ := by
+    rw [Real.exp_neg, e1, two_mul, Real.exp_add, Real.exp_log hc, pow_two]
+  have e3 : Real.exp (γ * b / 2) = c := by rw [e1, mul_div_cancel_left₀ _ two_ne_zero, Real.exp_log hc]
+  obtain ⟨h', ξ', s, hC', -, hs, -, h1⟩ := MoT.S17BS.n17_7_check γ hγ P h ξ hC (fun _ => b) aemeasurable_const (indepFun_const_left _ _)
+  have h2 : ∀ᵐ x ∂P, (shift (h x) b, retime (quantumCurve γ (h x) (ξ x)) fun t => Real.exp (-(γ * b)) * t) =
+      similar γ (s x : ℂ) (h' x, quantumCurve γ (h' x) (ξ' x)) := h1.mono fun x hx => by rw [← hx.1]; exact hx.2
+  have h3 := lengthPair_similar hγ hC hC' (Real.exp_pos _) hs h2
+  have h4 : ∀ᵐ x ∂P, dilate (s x) (quantumCurve γ (h' x) (ξ' x)) = (retime (quantumCurve γ (h x) (ξ x)) fun t => t / c ^ 2) ∧
+      lengthPair γ (h' x) (quantumCurve γ (h' x) (ξ' x)) = fun t => c • lengthPair γ (h x) (quantumCurve γ (h x) (ξ x)) (t / c ^ 2) := by
+    filter_upwards [h1, h2, h3, MoT.S19BRB.n19_7_moves γ hγ P h ξ hC b 1 one_ne_zero] with x k1 k2 k3 k4
+    refine ⟨(congrArg Prod.snd k2).symm.trans ?_, ?_⟩
+    · refine congrArg (retime _) (funext fun t => ?_)
+      rw [e2, div_eq_inv_mul]
+    · rw [← k3, ← k1.1, k4.2.2.1, e3, e2]
+      funext t
+      rw [div_eq_inv_mul]
+  filter_upwards [decodes_ae H hC', Measure.quasiMeasurePreserving_fst.ae h4] with p k1 k2
+  dsimp only
+  intro Z hZ
+  rw [← k2.1, recAt_dilate _ _ (ne_of (hs p.1))]
+  exact k1 Z (by rw [k2.2]; exact funext hZ)
+
+/-- The reversed curve is again a coupling, and its quantum curve is the reversed one. -/
+theorem rev_coupled (hγ : γ ∈ Ioo 0 2) (hC : Coupled γ P h ξ) :
+    Coupled γ P h (fun x => retime (ξ x) fun t => -t) ∧
+      ∀ᵐ x ∂P, quantumCurve γ (h x) (retime (ξ x) fun t => -t) = retime (quantumCurve γ (h x) (ξ x)) fun t => -t := by
+  obtain ⟨r1, r2⟩ := MoT.Pf.S17_N17_2.curveLaw_reverse γ hγ
+  have r1' : AEMeasurable (fun c : Contour => retime c fun t => -t) (P.map ξ) := by rw [hC.curve.2]; exact r1
+  refine ⟨⟨hC.prob, hC.field, ⟨r1'.comp_aemeasurable hC.curve.1, ?_⟩, ?_⟩, ?_⟩
+  · have h1 := AEMeasurable.map_map_of_aemeasurable r1' hC.curve.1
+    rw [hC.curve.2, r2] at h1
+    exact h1.symm
+  · exact hC.indep.comp₀ hC.field.1 hC.curve.1 aemeasurable_id r1'
+  · filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x hx
+    obtain ⟨h1, -, -, -, -, τ, -, h2, h3⟩ := hx
+    have h1 : MeasureTime (planeArea γ (h x)) (quantumCurve γ (h x) (ξ x)) := h1
+    have h3 : ξ x = retime (quantumCurve γ (h x) (ξ x)) τ := h3
+    set η := quantumCurve γ (h x) (ξ x) with hη
+    have h4 : MeasureTime (planeArea γ (h x)) (retime η fun t => -t) := by
+      intro a b hab
+      have e : (retime η fun t => -t).interval a b = η.interval (-b) (-a) := by
+        show (η.η ∘ fun t => -t) '' Icc a b = η.η '' Icc (-b) (-a)
+        rw [image_comp]; congr 1
+        exact image_neg_Icc a b
+      rw [e, h1 _ _ (neg_le_neg hab)]
+      congr 1; ring
+    let σ : ℝ ≃o ℝ := StrictMono.orderIsoOfSurjective (fun t => -τ (-t)) (fun a b hab => neg_lt_neg (τ.strictMono (neg_lt_neg hab)))
+      fun t => ⟨-τ.symm (-t), by simp⟩
+    have hσ : ∀ t, σ t = -τ (-t) := fun _ => rfl
+    refine clocked_unique h4 σ (by rw [hσ, neg_zero, h2, neg_zero]) ?_
+    rw [h3]
+    refine congrArg Contour.mk (funext fun t => ?_)
+    show η.η (τ (-t)) = η.η (-σ t)
+    rw [hσ, neg_neg]
 
 end MoT.S26TRA

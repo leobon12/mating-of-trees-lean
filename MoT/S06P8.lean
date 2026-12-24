@@ -83,4 +83,25 @@ theorem joint_law (hγ : γ ∈ Ioo 0 2) (hw : 0 < w) (hw' : w < γ ^ 2 / 2) (E 
   · refine ae_restrict_of_ae ((ae_full hγ hw hw' E).mono fun p hp N n hn => hp N _ (hlt N n hn))
   · exact Measure.ae_smul_measure ((ae_chain hγ hw hw').mono fun r hr N n hn => (hr N).2 _ (hlt N n hn)) _
 
+/-- **6.P8.** -/
+theorem lists : ∀ {γ w : ℝ} {Ω : Type} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {𝒢 : Filtration ℝ≥0 mΩ} {D : ℝ≥0 → Ω → ℝ} {S : ℕ → Ω → ℝ≥0} {H : ℝ≥0 → Ω → Fld quantumStrip} {pos : ℝ≥0 → Ω → ℝ} (hγ : γ ∈ Ioo 0 2) (hw : 0 < w) (hw' : w < γ ^ 2 / 2) (E : Exploration γ w P 𝒢 D S H pos),
+    HasLawOn (P.prod (thinRaw γ w)) (fun p (n k : ℕ) => fullMark γ D S H (-(n : ℝ)) k p)
+      ((thinRaw γ w).map fun r (n k : ℕ) => chainMark γ (-(n : ℝ)) r k) ∧
+    Indep ((E.stop 0).measurableSpace.comap Prod.fst)
+      (MeasurableSpace.comap (fun p (n k : ℕ) => fullMark γ D S H (-(n : ℝ)) k p) inferInstance) (P.prod (thinRaw γ w)) := by
+  intro γ w Ω mΩ P _ 𝒢 D S H pos hγ hw hw' E
+  have hm := aemeasurable_full hγ hw hw' E
+  have h1 : (P.prod (thinRaw γ w)).map (fun p (n k : ℕ) => fullMark γ D S H (-(n : ℝ)) k p) =
+      (thinRaw γ w).map fun r (n k : ℕ) => chainMark γ (-(n : ℝ)) r k := by
+    have := joint_law hγ hw hw' E MeasurableSet.univ
+    rwa [preimage_univ, Measure.restrict_univ, measure_univ, one_smul] at this
+  refine ⟨⟨hm, h1⟩, ?_⟩
+  rw [Indep_iff]
+  rintro _ _ ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩
+  have h2 := congrArg (fun μ => μ B) (joint_law hγ hw hw' E hA)
+  have hA' : MeasurableSet A := (E.stop 0).measurableSpace_le _ hA
+  rw [Measure.map_apply_of_aemeasurable hm.restrict hB, Measure.restrict_apply' (measurable_fst hA'), Measure.smul_apply, ← h1,
+    Measure.map_apply_of_aemeasurable hm hB, smul_eq_mul, inter_comm] at h2
+  rw [h2, measurePreserving_fst.measure_preimage hA'.nullMeasurableSet]
+
 end MoT.S06P8

@@ -90,4 +90,57 @@ theorem ae_rootLen (hγ : γ ∈ Ioo (√2) 2) {l : ℝ} (hl : 0 < l) :
   have e : edgeSeq γ h = lenSeq γ h := edgeSeq_half γ h
   rwa [e] at h1
 
+/-- The boundary point follows the affine charts. -/
+theorem bdryPt_aff (hγ : γ ∈ Ioo 0 2) (H : S33P1.Nice γ h) {a : ℝ} (b : ℝ) (ha : 0 < a) (v : ℝ) :
+    bdryPt γ h v = atInfinity (affChart a b) (bdryPt γ (chg γ hWin (affChart a b) h) v) := by
+  have : IsFiniteMeasure (rootLen γ h) := ⟨H.fin⟩
+  have e := (S33P1.root_aff hγ H.ev b ha).2
+  have hm : Measurable fun x : ℝ => (x - b) / a := by fun_prop
+  have e1 : rootLen γ (chg γ hWin (affChart a b) h) univ = rootLen γ h univ := by
+    rw [e, Measure.map_apply hm MeasurableSet.univ, preimage_univ]
+  have e2 : ∀ x, rootLen γ (chg γ hWin (affChart a b) h) (Iic x) = rootLen γ h (Iic (a * x + b)) := fun x => by
+    rw [e, Measure.map_apply hm measurableSet_Iic]
+    congr 1; ext y
+    simp only [mem_preimage, mem_Iic, div_le_iff₀ ha]
+    constructor <;> intro h <;> linarith
+  unfold bdryPt
+  rw [e1]
+  by_cases hv : 0 < v ∧ ENNReal.ofReal v < rootLen γ h univ
+  · rw [ite_eq_left hv, ite_eq_left hv]
+    set S := {x : ℝ | ENNReal.ofReal v ≤ rootLen γ h (Iic x)} with hS
+    have hn : S.Nonempty := by
+      obtain ⟨x, hx⟩ := ((tendsto_measure_Iic_atTop (rootLen γ h)).eventually (eventually_gt_nhds hv.2)).exists
+      exact ⟨x, hx.le⟩
+    have hb : BddBelow S := by
+      have h0 : Tendsto (fun x : ℝ => rootLen γ h (Iic x)) atBot (𝓝 0) := by
+        have h1 := tendsto_measure_iInter_atBot (μ := rootLen γ h) (s := fun x : ℝ => Iic x) (fun _ => measurableSet_Iic.nullMeasurableSet)
+          (fun _ _ hxy => Iic_subset_Iic.2 hxy) ⟨0, measure_ne_top _ _⟩
+        rwa [show (⋂ x : ℝ, Iic x) = ∅ from eq_empty_iff_forall_notMem.2 fun y hy => by
+          have := mem_iInter.1 hy (y - 1); rw [mem_Iic] at this; linarith, measure_empty] at h1
+      obtain ⟨x, hx⟩ := (h0.eventually (eventually_lt_nhds (ENNReal.ofReal_pos.2 hv.1))).exists
+      exact ⟨x, fun y hy => le_of_not_gt fun hyx => absurd (hy.trans (measure_mono (Iic_subset_Iic.2 hyx.le))) (not_le.2 hx)⟩
+    have e3 : {x : ℝ | ENNReal.ofReal v ≤ rootLen γ (chg γ hWin (affChart a b) h) (Iic x)} = (fun y => (y - b) / a) '' S := by
+      ext x
+      simp only [e2, mem_ofPred_eq, mem_image, hS]
+      constructor
+      · exact fun hx => ⟨a * x + b, hx, by field_simp; ring⟩
+      · rintro ⟨y, hy, rfl⟩
+        have : a * ((y - b) / a) + b = y := by field_simp; ring
+        rwa [this]
+    have hmono : Monotone fun y : ℝ => (y - b) / a := fun x y hxy => by
+      show (x - b) / a ≤ (y - b) / a
+      gcongr
+    have e4 := hmono.map_csInf_of_continuousAt (f := fun y : ℝ => (y - b) / a) (A := S) (by fun_prop) hn hb
+    rw [e3, ← e4]
+    show realPt _ = ((affChart a b (((sInf S - b) / a : ℝ) : ℂ) : ℂ) : Sph)
+    rw [S35S4B.aff_real, mul_div_cancel₀ _ ha.ne', sub_add_cancel]
+    rfl
+  · rw [ite_eq_right hv, ite_eq_right hv]; rfl
+
+/-- **`Sk27.rootLen_chart` on the range of the text.** -/
+theorem rootLen_chart (hγ : γ ∈ Ioo (√2) 2) {l : ℝ} (hl : 0 < l) :
+    ∀ᵐ h ∂diskAt γ 2 l, ∀ a b : ℝ, 0 < a → ∀ v,
+      bdryPt γ h v = atInfinity (affChart a b) (bdryPt γ (chg γ hWin (affChart a b) h) v) :=
+  (disk_nice hγ hl).mono fun _ hh _ b ha v => bdryPt_aff (S33P1.range_mem hγ) hh.1 b ha v
+
 end MoT.Sk27

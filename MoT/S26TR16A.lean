@@ -1,4 +1,4 @@
-import MoT.S24JA
+import MoT.S24J
 
 /-!
 # 26.Tr16, part A: the law of the lifetime
@@ -121,6 +121,40 @@ theorem expo_pos' (hρ : 0 < ρ ∧ ρ < 1) : 0 < expo ρ := by
   linarith
 
 theorem measurable_life : Measurable fun q : Mk => (q.2 : ℝ≥0∞) := measurable_coe_nnreal_ennreal.comp measurable_snd
+
+/-- **The law of the lifetime**, from 24.J2. -/
+theorem life_map (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) {l : ℝ} (hl : 0 < l) :
+    (coneExc σ ρ (0, l)).map (fun q => (q.2 : ℝ≥0∞)) = (densLaw (expo ρ) ‖whiten σ ρ (0, l)‖).map ENNReal.ofReal := by
+  have hP : IsProbabilityMeasure (coneExc σ ρ (0, l)) := (S24J.coneExc_spec hσ hρ (.inr ⟨rfl, hl⟩)).prob
+  have h1 := densLaw_univ (expo_pos' hρ) (whiten_pos (ρ := ρ) hσ hl)
+  set μ := densLaw (expo ρ) ‖whiten σ ρ (0, l)‖ with hμ
+  have hμP : IsProbabilityMeasure μ := ⟨h1⟩
+  have hm : Measurable fun q : Mk => (q.2 : ℝ) := measurable_snd.coe_nnreal_real
+  have hN : IsProbabilityMeasure ((coneExc σ ρ (0, l)).map fun q => (q.2 : ℝ)) := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).2 hP
+  have key : ∀ x : ℝ, 0 ≤ x → (coneExc σ ρ (0, l)).map (fun q => (q.2 : ℝ)) (Ioi x) = μ (Ioi x) := fun x hx => by
+    lift x to ℝ≥0 using hx
+    have h2 := S24J.n24_J2 hσ hρ hl x
+    rw [Measure.map_apply hm measurableSet_Ioi, hμ, densLaw, withDensity_apply _ measurableSet_Ioi, Measure.restrict_restrict measurableSet_Ioi,
+      show Ioi (x : ℝ) ∩ Ioi 0 = Ioi (x : ℝ) from inter_eq_left.2 (Ioi_subset_Ioi x.coe_nonneg), ← h2]
+    rfl
+  have k0 : μ (Ioi 0) = 1 := by
+    have : μ (Ioi 0)ᶜ = 0 := by
+      refine withDensity_absolutelyContinuous _ _ ?_
+      rw [Measure.restrict_apply measurableSet_Ioi.compl, compl_inter_self, measure_empty]
+    exact (prob_compl_eq_zero_iff measurableSet_Ioi).1 this
+  have e : (coneExc σ ρ (0, l)).map (fun q => (q.2 : ℝ)) = μ := by
+    refine Measure.ext_of_Iic _ _ fun x => ?_
+    rw [← compl_Ioi, prob_compl_eq_one_sub measurableSet_Ioi, prob_compl_eq_one_sub measurableSet_Ioi]
+    congr 1
+    rcases le_or_gt 0 x with hx | hx
+    · exact key x hx
+    · have a1 : 1 ≤ (coneExc σ ρ (0, l)).map (fun q => (q.2 : ℝ)) (Ioi x) := (k0.symm.trans (key 0 le_rfl).symm).le.trans (measure_mono (Ioi_subset_Ioi hx.le))
+      have a2 : 1 ≤ μ (Ioi x) := k0.symm.le.trans (measure_mono (Ioi_subset_Ioi hx.le))
+      exact (prob_le_one.antisymm a1).trans (prob_le_one.antisymm a2).symm
+  rw [← e, Measure.map_map ENNReal.measurable_ofReal hm]
+  congr 1
+  funext q
+  exact (ENNReal.ofReal_coe_nnreal).symm
 
 /-- **Scaling of the lifetime**, from 24.J1. -/
 theorem life_scale (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) {l : ℝ} (hl : 0 < l) :

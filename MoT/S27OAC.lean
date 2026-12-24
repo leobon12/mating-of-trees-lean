@@ -1,6 +1,5 @@
 import MoT.S27OAB
 import MoT.S33M1C
-import MoT.S27F6A
 
 /-!
 # Piece 27.O1, part C: the stack property holds almost surely

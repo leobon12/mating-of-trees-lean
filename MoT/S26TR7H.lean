@@ -1,10 +1,8 @@
-import IGBlueprint.Lib.N11_4SriLan
-import IGBlueprint.S48Reverse
-import IGBlueprint.S51Boundary
-import IGBlueprint.S60Lap
-import IGBlueprint.S77Ordered
+import MoT.S26TR7F
+import MoT.S26TR7G
+import MoT.S26TR5
+import MoT.S26F
 import MoT.Sk22Join
-import MoT.Sk26Def
 
 /-!
 # 26.Tr7, part H: the sample
@@ -113,5 +111,46 @@ theorem all_gaps (hσ : 0 < σ) (hZ : IsPlanarBM σ ρ Z P) : ∀ᵐ x ∂P, ∀
   exact ⟨n, h1, h2⟩
 
 end Marks
+
+/-! ## The offset -/
+
+/-- **One offset for all gaps**: a property of almost every (sample, time) holds at all times `op n + Δ + i`. -/
+theorem exists_offset {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {T : ℕ → Ω → ℝ} (hT : ∀ n, AEMeasurable (T n) P)
+    {G : Ω × ℝ → Prop} (hG : ∀ᵐ p ∂P.prod volume, G p) : ∃ Δ : ℝ, ∀ᵐ x ∂P, ∀ n, ∀ i : ℚ, G (x, T n x + Δ + i) := by
+  have h1 : ∀ᵐ p ∂P.prod (volume.restrict (Icc (0 : ℝ) 1)), ∀ n, ∀ i : ℚ, G (p.1, T n p.1 + p.2 + i) :=
+    ae_all_iff.2 fun n => S26J2.ae_offset (f := id) aemeasurable_id (by rw [Measure.map_id]) (hT n) hG
+  have h2 : ∀ᵐ p ∂(volume.restrict (Icc (0 : ℝ) 1)).prod P, ∀ n, ∀ i : ℚ, G (p.2, T n p.2 + p.1 + i) :=
+    (Measure.measurePreserving_swap (μ := volume.restrict (Icc (0 : ℝ) 1)) (ν := P)).quasiMeasurePreserving.ae h1
+  have h3 := Measure.ae_ae_of_ae_prod h2
+  have h4 : (volume.restrict (Icc (0 : ℝ) 1)) ≠ 0 := by
+    rw [Ne, Measure.restrict_eq_zero]; simp
+  have := ae_neBot.2 h4
+  exact h3.exists
+
+/-! ## All gaps -/
+
+/-- The records at all starts `op n + Δ + i` are read by `Φ` from the increments. -/
+def Reads (γ Δ : ℝ) (Φ : ℚ → C(ℝ, ℝ × ℝ) → (ℚ × ℚ × ℚ → OnePoint ℂ)) (h : PlaneField) (η : Contour) (a : ℝ) : Prop :=
+  ∀ i d : ℚ, 0 < d → ∀ Z : C(ℝ, ℝ × ℝ), (∀ t, Z t = lengthPair γ h η t) →
+    SkB.recAt (a + Δ + i) d η.η = Φ d (SkB.incAt (a + Δ + i) d Z)
+
+/-- **All gaps of a sample.** -/
+theorem ae_true (hγ : γ ∈ Ioo (√2) 2) : ∃ (M : ℕ) (Rec : Measure ℂ → HField), Measurable Rec ∧
+    ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), Coupled γ P h ξ →
+      ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+        ∃ Z : C(ℝ, ℝ × ℝ), (∀ t, Z t = lengthPair γ (h x) η t) ∧ ∀ a b : ℝ≥0, IsGap (ancFree (futPath γ (h x) η)) a b →
+          ∃ q, Rec (qArea γ q.1) = q.1 ∧ IsTimedDisk γ (h x) η a b q ∧ ∀ Δ Φ, Reads γ Δ Φ (h x) η a → True7 γ M Δ Φ (h x) η Z a b q := by
+  obtain ⟨M, hM⟩ := S26F.n26_F γ hγ
+  obtain ⟨Rec, hRec, hR⟩ := exists_rec hγ
+  obtain ⟨σ, ρ, hσ, hρ, hB⟩ := exists_bm hγ
+  refine ⟨M, Rec, hRec, fun P h ξ hC => ?_⟩
+  have := hC.prob
+  obtain ⟨hcZ, hZ⟩ := hB P h ξ hC
+  filter_upwards [hM P h ξ hC, hR P h ξ hC, hcZ, S26TR5.n26_Tr5 hσ hρ hZ] with x h1 h2 h3 h4
+  refine ⟨⟨_, h3⟩, fun _ => rfl, fun a b hab => ?_⟩
+  obtain ⟨q, hq, hl, hd, hr⟩ := h2 a b hab
+  obtain ⟨f1, f2⟩ := h1.1 a b hab q hq
+  obtain ⟨j, j1, j2, j3, j4⟩ := h4 a b hab
+  exact ⟨q, hr, hq, fun Δ Φ hΦ => ⟨hq, hl, hd, f1, f2, ⟨j, j1.2, j2, j3, j4⟩, fun i d hd' => hΦ i d hd' _ fun _ => rfl⟩⟩
 
 end MoT.S26TR7

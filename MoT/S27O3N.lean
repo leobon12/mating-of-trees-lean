@@ -44,7 +44,7 @@ theorem lemma27_5 : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (√2) 2),
   have hp := index_range hγ
   have hX := (MoT.S27FO.l1_path hγ).2
   have hB := smp_ae hp hX hD
-  have hT : ∀ s : Side, AEMeasurable (toForest γ s) (rawForest γ) := fun s => aemeasurable_toForest hγ
+  have hT : ∀ s : Side, AEMeasurable (toForest γ s) (rawForest γ) := fun s => MoT.Pf.S27_L1.aemeasurable_toForest hγ
   let Gd (s : Side) (r : RawForest) : Prop := Reg (toForest γ s r) ∧ (toForest γ s r).Good ∧ Bands (rawPath (4 / γ ^ 2) r) ∧
     ∀ v ∈ jumps (rawPath (4 / γ ^ 2) r), (toForest γ s r).disk v = RDisk.mk γ (D v r)
   have hG : ∀ s, ∀ᵐ r ∂rawForest γ, Gd s r := fun s => by

@@ -73,6 +73,11 @@ end S31
 section S32
 open MoT.Lev
 
+theorem infSet_regen : ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {p : ℝ} {Y : ℝ≥0 → Ω → ℝ} {𝓕 : Filtration ℝ≥0 mΩ} (hp : 1 < p ∧ p < 2) (hY : IsPosStable p 1 (fun t ω => -Y t ω) P) (h𝓕 : IsIncrFilt 𝓕 Y P),
+    IsRegen 𝓕 (fun ω => infSet (path Y ω)) Y P := by
+  intro Ω _ P _ p Y 𝓕 hp hY h𝓕
+  exact MoT.S32L1A.n32_L1a hp hY h𝓕
+
 /-- The clock at the end of the excursion `v` is `v`. -/
 theorem clock_invR {F : Set ℝ≥0} {ℓ : ℝ≥0 → ℝ≥0} (h : IsClock F ℓ) (v : ℝ≥0) : ℓ (invR ℓ v) = v := by
   have hne : {t | v < ℓ t}.Nonempty := ((h.top.eventually_gt_atTop v).exists)

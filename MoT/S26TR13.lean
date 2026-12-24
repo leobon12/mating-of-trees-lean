@@ -1,6 +1,4 @@
 import MoT.S26TR13H
-import MoT.S27GDBBase
-import MoT.S26DA
 import MoT.S26TR13G
 
 /-!

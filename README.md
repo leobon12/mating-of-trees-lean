@@ -8,9 +8,11 @@ qualifications that the proof in [`paper/`](paper) makes to them. One sentence i
 the proof).
 
 **State (24 December 2026).** The folder [`MoT/`](MoT) has the whole proof as one Lean library, with the work of both groups: every
-definition, every numbered statement, and every finished proof. 35 statements have no proof yet; the word `sorry` stands only there.
-[`OPEN.md`](OPEN.md) lists them, and says for each numbered statement whether it is proved or on which open statements it rests: 100 of
-153 are proved completely. How to build it: [`MoT/README.md`](MoT/README.md). New files are written in [`drafts/`](drafts) first; a program puts
+definition, every numbered statement, and every finished proof. 16 statements have no proof yet; the word `sorry` stands only there.
+[`OPEN.md`](OPEN.md) lists them, and says for each numbered statement whether it is proved or on which open statements it rests: 114 of
+153 are proved completely. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the
+19 items and of all words which their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
+`MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md). New files are written in [`drafts/`](drafts) first; a program puts
 them in their places in `MoT/`.
 
 ## The text

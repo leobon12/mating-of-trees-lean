@@ -1,12 +1,11 @@
 import MoT.S26TR14C
-import MoT.SkBa
 import MoT.Sk26Def
+import MoT.S21BS
 
 /-!
 # 26.Tr14, part D: the visits of a boundary point (first statement)
 
-`r(v)` and `τ(v)` are the two passages of part A.the
-statement speaks of all real times, so the form 21.H3 for a half is not enough).
+`r(v)` and `τ(v)` are the two passages of part A.
 -/
 
 set_option autoImplicit false
@@ -187,7 +186,7 @@ theorem n26_Tr14a (hγ : γ ∈ Ioo (√2) 2) (hS : Sample γ σ P h ξ ℓ) :
     rw [← e1] at e2
     have e3 := mul_right_cancel₀ (pow_ne_zero 2 hσ'.ne') e2
     rw [e3]; exact corr_mem hγ
-  obtain ⟨M, hM⟩ := SkB.n21_F4 γ hγ'
+  obtain ⟨M, hM⟩ := MoT.S21BS.n21_F4_check γ hγ'
   filter_upwards [hM P h ξ hS.coupled, ae_good hσ' hr' hZ, hZ.cont, MoT.Pf.S02_C0.ae_unbounded_below hS.pos hS.bm] with x h1 h2 h3 h4
   intro η z j a b H
   refine visits_of ⟨lengthPair γ (h x) η, h3⟩ (fun s t => (h1.1 ⟨lengthPair γ (h x) η, h3⟩ rfl s t).1) (fun t => rfl) (fun j c => ?_) h2 H

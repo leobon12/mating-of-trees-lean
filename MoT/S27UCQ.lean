@@ -1,5 +1,4 @@
 import MoT.S27UCP
-import MoT.S06P8R
 import MoT.S25BRAC
 
 /-!

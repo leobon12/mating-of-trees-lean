@@ -5,7 +5,7 @@ import MoT.LevConeDef
 
 The marks are in the coordinates of the quadrant, not in those of the sector.
 
-`gapMeasure`: let `β < 1` and let `n` be σ-finite such that the points (label, path piece, lifetime) of the gaps are Poisson with
+`S02BS.gapMeasure`: let `β < 1` and let `n` be σ-finite such that the points (label, path piece, lifetime) of the gaps are Poisson with
 intensity `dv n` (this is `Lev.lemma_2_2`, and it determines `n`). Then `β = p/2`, and `n` satisfies `IsGapMeasure`:
 * `scale`: the image of `n` under Brownian scaling by `c` is `c^p n`, `p = 2β`;
 * `exit_fst`, `exit_snd`: the end point has on the ray at distance `r = |A(x,0)| = |A(0,x)|` the density `H (p/π) r^{-p-1} dr`,
@@ -33,14 +33,5 @@ structure IsGapMeasure (σ ρ : ℝ) (n : Measure (C(ℝ≥0, ℝ × ℝ) × ℝ
         ∫⁻ x in A, ENNReal.ofReal (H * exitVertex (expo ρ) ‖whiten σ ρ (x, 0)‖ * ‖whiten σ ρ (1, 0)‖) ∧
       n {q | (q.1 q.2).1 = 0 ∧ (q.1 q.2).2 ∈ A} =
         ∫⁻ x in A, ENNReal.ofReal (H * exitVertex (expo ρ) ‖whiten σ ρ (0, x)‖ * ‖whiten σ ρ (0, 1)‖)
-
-/-- **2.C8b (b), (c), last clause of (e).** -/
-theorem gapMeasure {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {σ ρ : ℝ}
-    {Z : ℝ≥0 → Ω → ℝ × ℝ} {𝓕 : Filtration ℝ≥0 mΩ} (hσ : 0 < σ) (hρ : -1 < ρ ∧ ρ < 1) (hZ : IsPlanarBM σ ρ Z P)
-    (h𝓕 : IsIncrFilt 𝓕 Z P) {β : ℝ} (h0 : 0 < β) (h1 : β < 1) {ℓ : ℝ≥0 → Ω → ℝ≥0}
-    (hℓ : IsLocalTime 𝓕 (fun ω => ancFree (path Z ω)) Z β ℓ P) {n : Measure (C(ℝ≥0, ℝ × ℝ) × ℝ≥0)} [SigmaFinite n]
-    (hn : IsPoisson (fun ω => markMeasure (gapLabels (path ℓ ω)) (gapMark (path ℓ ω) (path Z ω))) (leb.prod n) P) :
-    β = expo ρ / 2 ∧ IsGapMeasure σ ρ n := by
-  sorry
 
 end MoT.Sec2

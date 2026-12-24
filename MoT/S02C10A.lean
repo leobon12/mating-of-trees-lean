@@ -1,6 +1,5 @@
 import MoT.S02C10AA
 import MoT.S02C10AB
-import MoT.S02C9K
 import MoT.S02C9M
 
 /-!
@@ -25,7 +24,7 @@ theorem n2_C11 : ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [I
   by_contra hne
   have h1 : β < 1 := lt_of_le_of_ne hβ.2 hne
   obtain ⟨n, _, -, -, -, hn⟩ := MoT.Pf.S02_B7m.lemma_2_2 (Pf.S02_C5.lemma_2_3 hσ hρ' hZ h𝓕) hZ.cont hβ.1 h1 hℓ
-  have e := (gapMeasure hσ hρ' hZ h𝓕 hβ.1 h1 hℓ hn).1
+  have e := (MoT.S02BS.gapMeasure hσ hρ' hZ h𝓕 hβ.1 h1 hℓ hn).1
   have ha : angle ρ ≤ Real.pi / 2 := Real.arccos_le_pi_div_two.2 (by linarith [hρ.2])
   have h2 : 2 ≤ expo ρ := by
     rw [expo, le_div_iff₀ (angle_mem hρ').1]

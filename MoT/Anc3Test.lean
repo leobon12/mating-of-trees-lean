@@ -72,4 +72,16 @@ theorem AreaRule.readings {γ : ℝ} {U : Window} {h : Fld U} (H : AreaRule γ U
     rw [h0] at this
     simpa using this
 
+/-- In the given chart: the length exists, is diffuse with full support on `J`, and follows additions which are continuous up to `J`. -/
+theorem EdgeRule.len {γ : ℝ} {U : Window} {J : Set ℝ} (hJ : FlatEdge U J) {h : Fld U} (H : EdgeRule γ U J h) :
+    QuantumZipper.IsVagueLimitOnR J (edgeSeq γ h) (edgeLen γ J h) ∧ diffuseSupport J (edgeLen γ J h) ∧
+      ∀ u : ℂ → ℝ, ContinuousOn u (points U ∪ onLine J) → ∀ B ⊆ J, MeasurableSet B →
+        edgeLen γ J (h + regular U u) B = ∫⁻ x in B, ENNReal.ofReal (Real.exp (γ / 2 * u x)) ∂edgeLen γ J h := by
+  have h0 : h + regular U (fun _ => (0 : ℝ)) = h := by rw [regular_zero, add_zero]
+  have h1 := H (fun _ => (0 : ℝ)) continuousOn_const U id J id (edgeChart_id hJ)
+  rw [chg_id, h0] at h1
+  refine ⟨h1.1, h1.2.1, fun u hu B hB hBm => ?_⟩
+  have h2 := (H u hu U id J id (edgeChart_id hJ)).2.2 B hB hBm
+  rwa [chg_id, image_id] at h2
+
 end MoT.Anc

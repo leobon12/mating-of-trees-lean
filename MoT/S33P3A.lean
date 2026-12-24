@@ -83,7 +83,7 @@ theorem side_list : ∀ {γ : ℝ} (hγ : Range γ) (e : Side),
     simp only [Measure.add_apply]
     exact ((Measure.measurable_coe hB).comp (hG.comp measurable_snd)).add ((Measure.measurable_coe hB).comp (measurable_beadPart hR hE))
   have hP := hμ.1
-  have h1 : ∀ᵐ F ∂forestLaw γ e, Fit R F := (ae_map_iff (aemeasurable_toForest hγ) hfit).2 (ae_fit hγ e hR')
+  have h1 : ∀ᵐ F ∂forestLaw γ e, Fit R F := (ae_map_iff (MoT.Pf.S27_L1.aemeasurable_toForest hγ) hfit).2 (ae_fit hγ e hR')
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae hμ.2, Measure.quasiMeasurePreserving_snd.ae h1] with q h2 h3 r hr
   obtain ⟨ε, hε⟩ := hE' q.1 h2 r hr
   rw [hG' q.2 h3, beadPart_eq, sideList]

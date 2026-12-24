@@ -1,14 +1,12 @@
-import InteractingSLE.Spec.Sec2.RestartMarkov
-import QuantumZipper.Proofs.Probability.TailTrivial
-import QuantumZipper.Proofs.Thm18.G4CMeasLusin
-import MoT.Pf.S02_C8b2a
+import MoT.Pf.S02_C8be
 
 /-!
 2.C8b, sixth file: the harmonic function integrated against the law at age `u` does not depend on `u`, is positive and
 finite, and the index is half the exponent.
 -/
 
-open MeasureTheory ProbabilityTheory Set Filter Topology InteractingSLE MoT.Lev MoT.Sec2C8b MoT.Pf.S02_C2i
+open MeasureTheory ProbabilityTheory Set Filter Topology InteractingSLE MoT.Lev MoT.Sec2C8b MoT.Pf.S02_C8ba
+  MoT.Pf.S02_C8bc MoT.Pf.S02_C2i
 open scoped NNReal ENNReal Real
 
 namespace MoT.Pf.S02_C8bf
@@ -85,6 +83,66 @@ lemma kernel_harm {θ : ℝ} (hθ : θ ∈ Ioo 0 π) {y : ℂ} (hy : y ∈ secto
 
 /-- `n_u(h)` as an integral of a nonnegative function. -/
 def mass (n : Measure (C(ℝ≥0, ℂ) × ℝ≥0)) (p : ℝ) (u : ℝ≥0) : ℝ≥0∞ := ∫⁻ y, ENNReal.ofReal (harm p y) ∂ageMeas n u
+
+lemma finite_ageMeas (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) {u : ℝ≥0} (hu : 0 < u) : IsFiniteMeasure (ageMeas n u) := by
+  refine ⟨?_⟩
+  rw [MoT.Pf.S02_C8b2.ageMeas_apply n u MeasurableSet.univ, preimage_univ, univ_inter]
+  exact (finite_long h hu).lt_top
+
+lemma ae_mem_sector (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) {u : ℝ≥0} (hu : 0 < u) :
+    ∀ᵐ y ∂ageMeas n u, y ∈ sector (angle ρ) :=
+  MoT.Pf.S02_C8b2.ae_ageMeas_mem ((ae_good h).mono fun _ hq => ⟨hq.1, hq.2.2.1⟩) hu
+
+lemma mass_add (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) {u t : ℝ≥0} (hu : 0 < u) (ht : 0 < t) :
+    mass n (π / angle ρ) (u + t) = mass n (π / angle ρ) u := by
+  have hθ := angle_mem h.rho_mem
+  have := finite_ageMeas h hu
+  set ν := ageMeas n u with hν
+  have hK : Measurable fun q : ℂ × ℂ => ENNReal.ofReal (coneKernel (angle ρ) t q.1 q.2) :=
+    (MoT.Pf.S02_C8b2.measurable_coneKernel₂ hθ).ennreal_ofReal
+  have hd : Measurable fun z => ∫⁻ y, ENNReal.ofReal (coneKernel (angle ρ) t y z) ∂ν :=
+    hK.lintegral_prod_left'
+  have hh : Measurable fun z => ENNReal.ofReal (harm (π / angle ρ) z) := (measurable_harm _).ennreal_ofReal
+  have hKh : Measurable fun q : ℂ × ℂ =>
+      ENNReal.ofReal (coneKernel (angle ρ) t q.2 q.1) * ENNReal.ofReal (harm (π / angle ρ) q.1) :=
+    (hK.comp measurable_swap).mul (hh.comp measurable_fst)
+  unfold mass
+  rw [ageMeas_add h u t hu ht, lintegral_withDensity_eq_lintegral_mul _ hd hh]
+  simp only [Pi.mul_apply]
+  rw [← hν]
+  calc ∫⁻ z in sector (angle ρ), (∫⁻ y, ENNReal.ofReal (coneKernel (angle ρ) t y z) ∂ν) *
+          ENNReal.ofReal (harm (π / angle ρ) z)
+      = ∫⁻ z in sector (angle ρ), ∫⁻ y, ENNReal.ofReal (coneKernel (angle ρ) t y z) *
+          ENNReal.ofReal (harm (π / angle ρ) z) ∂ν :=
+        lintegral_congr fun z => (lintegral_mul_const _ (hK.comp measurable_prodMk_right)).symm
+    _ = ∫⁻ y, (∫⁻ z in sector (angle ρ), ENNReal.ofReal (coneKernel (angle ρ) t y z) *
+          ENNReal.ofReal (harm (π / angle ρ) z)) ∂ν := lintegral_lintegral_swap hKh.aemeasurable
+    _ = ∫⁻ y, ENNReal.ofReal (harm (π / angle ρ) y) ∂ν :=
+        lintegral_congr_ae ((ae_mem_sector h hu).mono fun y hy => kernel_harm hθ hy ht)
+
+lemma mass_const (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) {u : ℝ≥0} (hu : 0 < u) :
+    mass n (π / angle ρ) u = mass n (π / angle ρ) 1 := by
+  have key : ∀ a b : ℝ≥0, 0 < a → a < b → mass n (π / angle ρ) b = mass n (π / angle ρ) a := by
+    intro a b ha hab
+    have := mass_add h ha (tsub_pos_of_lt hab)
+    rwa [add_tsub_cancel_of_le hab.le] at this
+  rcases lt_trichotomy u 1 with c | c | c
+  · exact (key u 1 hu c).symm
+  · rw [c]
+  · exact key 1 u one_pos c
+
+lemma mass_ne_zero (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) : mass n (π / angle ρ) 1 ≠ 0 := by
+  have hθ := angle_mem h.rho_mem
+  have hh : Measurable fun z => ENNReal.ofReal (harm (π / angle ρ) z) := (measurable_harm _).ennreal_ofReal
+  intro e
+  rw [mass, lintegral_eq_zero_iff hh] at e
+  have h1 : ∀ᵐ y ∂ageMeas n 1, False := by
+    filter_upwards [e, ae_mem_sector h one_pos] with y hy hys
+    exact (harm_pos hθ hys).not_ge (ENNReal.ofReal_eq_zero.1 hy)
+  have h2 : ageMeas n 1 univ = 0 := by
+    simpa using ae_iff.1 h1
+  rw [MoT.Pf.S02_C8b2.ageMeas_apply n 1 MeasurableSet.univ, preimage_univ, univ_inter] at h2
+  exact MoT.Pf.S02_C8be.long_pos h one_pos h2
 
 /-! ## Finiteness -/
 
@@ -176,6 +234,182 @@ lemma measurableSet_firstAt (N k : ℕ) (r : ℝ) : MeasurableSet (firstAt N k r
     rw [e]
     exact Finset.measurableSet_biInter _ fun j _ => measurableSet_le (hn j) measurable_const
   exact (measurableSet_lt measurable_const measurable_snd).inter (h2.inter (measurableSet_lt measurable_const (hn k)))
+
+lemma jump_le (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) {N k : ℕ} (hk : 1 ≤ k) (hkN : k ≤ N) {r : ℝ} (hr : 0 ≤ r) :
+    n (jumpAt N k r) ≤ ENNReal.ofReal (4 * Real.exp (-((r / 4) ^ 2 / 8))) * n (firstAt N k r) := by
+  have hθ := angle_mem h.rho_mem
+  have hN : 0 < N := lt_of_lt_of_le (Nat.lt_of_lt_of_le one_pos hk) hkN
+  set u := pt N k with hu
+  have u0 : 0 < u := div_pos (by exact_mod_cast hk) (by exact_mod_cast hN)
+  have u1 : u ≤ 1 := (div_le_one (by exact_mod_cast hN)).2 (by exact_mod_cast hkN)
+  set B := ENNReal.ofReal (4 * Real.exp (-((r / 4) ^ 2 / 8))) with hB
+  set F : Set C(ℝ≥0, ℂ) := {v | (∀ j ∈ Finset.Ico 1 k, ‖v (pt N j)‖ ≤ r / 2) ∧ r / 2 < ‖v u‖} with hF
+  set G : Set (C(ℝ≥0, ℂ) × ℝ≥0) := {x | 1 - u < x.2 ∧ r / 4 < ‖x.1 (1 - u) - x.1 0‖} with hG
+  have hFm : MeasurableSet F := by
+    have e : F = (⋂ j ∈ Finset.Ico 1 k, {v : C(ℝ≥0, ℂ) | ‖v (pt N j)‖ ≤ r / 2}) ∩ {v | r / 2 < ‖v u‖} := by
+      ext v
+      simp only [hF, mem_inter_iff, mem_iInter, mem_ofPred_eq]
+    rw [e]
+    exact (Finset.measurableSet_biInter _ fun j _ =>
+      measurableSet_le (ContinuousMap.measurable_eval _).norm measurable_const).inter
+      (measurableSet_lt measurable_const (ContinuousMap.measurable_eval _).norm)
+  have hGm : MeasurableSet G :=
+    (measurableSet_lt measurable_const measurable_snd).inter (measurableSet_lt measurable_const
+      ((MoT.Pf.S02_C8b2.measurable_eval_fst _).sub (MoT.Pf.S02_C8b2.measurable_eval_fst _)).norm)
+  set Φ : C(ℝ≥0, ℂ) × (C(ℝ≥0, ℂ) × ℝ≥0) → ℝ≥0∞ := (F ×ˢ G).indicator 1 with hΦ
+  have hΦm : Measurable Φ := measurable_one.indicator (hFm.prod hGm)
+  have hwin : ∀ q : C(ℝ≥0, ℂ) × ℝ≥0, window (fun s => q.1 s) 0 u ∈ F ↔
+      (∀ j ∈ Finset.Ico 1 k, ‖q.1 (pt N j)‖ ≤ r / 2) ∧ r / 2 < ‖q.1 u‖ := by
+    intro q
+    have e : ∀ j ≤ k, window (fun s => q.1 s) 0 u (pt N j) = q.1 (pt N j) := by
+      intro j hj
+      rw [window_apply, min_eq_left]
+      exact div_le_div_of_nonneg_right (by exact_mod_cast hj) zero_le
+    have eu : window (fun s => q.1 s) 0 u u = q.1 u := e k le_rfl
+    refine and_congr (forall₂_congr fun j hj => ?_) (by rw [eu])
+    rw [e j (Finset.mem_Ico.1 hj).2.le]
+  have hM := markov h u u0 Φ hΦm
+  have lhs : n (jumpAt N k r) ≤
+      ∫⁻ q in {q | u < q.2}, Φ (window (fun s => q.1 s) 0 u, (toC fun s => q.1 (u + s), q.2 - u)) ∂n := by
+    have hA : MeasurableSet (jumpAt N k r) := (measurableSet_firstAt N k r).inter
+      ((measurableSet_lt measurable_const measurable_snd).inter (measurableSet_lt measurable_const
+        ((MoT.Pf.S02_C8b2.measurable_eval_fst _).sub (MoT.Pf.S02_C8b2.measurable_eval_fst _)).norm))
+    have hsub : jumpAt N k r ⊆ {q | u < q.2} := fun q hq => hq.1.1
+    rw [← Measure.restrict_eq_self n hsub, ← lintegral_indicator_one hA]
+    refine lintegral_mono fun q => ?_
+    by_cases hq : q ∈ jumpAt N k r
+    swap
+    · rw [indicator_of_notMem hq]
+      exact zero_le
+    rw [indicator_of_mem hq]
+    obtain ⟨⟨-, h1, h2⟩, h3, h4⟩ := hq
+    have hmem : (window (fun s => q.1 s) 0 u, (toC fun s => q.1 (u + s), q.2 - u)) ∈ F ×ˢ G := by
+      refine ⟨(hwin q).2 ⟨h1, h2⟩, ?_, ?_⟩
+      · show 1 - u < q.2 - u
+        exact tsub_lt_tsub_right_of_le u1 h3
+      · show r / 4 < ‖(toC fun s => q.1 (u + s)) (1 - u) - (toC fun s => q.1 (u + s)) 0‖
+        rwa [shift_apply, shift_apply, add_tsub_cancel_of_le u1, add_zero]
+    rw [hΦ, indicator_of_mem hmem]
+    simp only [Pi.one_apply, le_refl]
+  have rhs : ∫⁻ q in {q | u < q.2}, ∫⁻ w, Φ (window (fun s => q.1 s) 0 u, exitRun (angle ρ) (q.1 u) w) ∂wienerC ∂n ≤
+      B * n (firstAt N k r) := by
+    have hA := measurableSet_firstAt N k r
+    have hsub : firstAt N k r ⊆ {q | u < q.2} := fun q hq => hq.1
+    rw [← Measure.restrict_eq_self n hsub, ← lintegral_indicator_const hA B]
+    refine lintegral_mono_ae ((ae_restrict_iff' (MoT.Pf.S02_C8b2.measurableSet_alive u)).2
+      (Eventually.of_forall fun q hq => ?_))
+    by_cases hf : window (fun s => q.1 s) 0 u ∈ F
+    swap
+    · have e : ∀ w, Φ (window (fun s => q.1 s) 0 u, exitRun (angle ρ) (q.1 u) w) = 0 := fun w =>
+        indicator_of_notMem (fun c => hf c.1) _
+      simp only [e, lintegral_zero]
+      exact zero_le
+    have hfq : q ∈ firstAt N k r := ⟨hq, (hwin q).1 hf⟩
+    rw [indicator_of_mem hfq]
+    have hm : MeasurableSet {w : C(ℝ≥0, ℂ) | r / 4 < ‖w (1 - u) - w 0‖} := measurableSet_lt measurable_const
+      ((ContinuousMap.measurable_eval _).sub (ContinuousMap.measurable_eval _)).norm
+    refine le_trans ?_ (wiener_tail (s := 1 - u) tsub_le_self (a := r / 4) (by positivity))
+    rw [← lintegral_indicator_one hm]
+    refine lintegral_mono fun w => ?_
+    by_cases hx : (window (fun s => q.1 s) 0 u, exitRun (angle ρ) (q.1 u) w) ∈ F ×ˢ G
+    swap
+    · rw [hΦ, indicator_of_notMem hx]
+      exact zero_le
+    rw [hΦ, indicator_of_mem hx]
+    obtain ⟨-, h1, h2⟩ := hx
+    have hlt : 1 - u < exitAge (angle ρ) (q.1 u) w := h1
+    have hmem : w ∈ {w : C(ℝ≥0, ℂ) | r / 4 < ‖w (1 - u) - w 0‖} := by
+      show r / 4 < ‖w (1 - u) - w 0‖
+      rw [exitRun_fst, exitRun_fst, min_eq_left hlt.le, min_eq_left zero_le, add_sub_add_left_eq_sub] at h2
+      exact h2
+    rw [indicator_of_mem hmem]
+    simp only [Pi.one_apply, le_refl]
+  exact lhs.trans (hM ▸ rhs)
+
+/-- The Gaussian tail of the position at age one. -/
+lemma tail_one (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) {r : ℝ} (hr : 0 < r) :
+    n {q | 1 < q.2 ∧ r < ‖q.1 1‖} ≤
+      ENNReal.ofReal (4 * Real.exp (-((r / 4) ^ 2 / 8))) * n {q | ∃ u, r / 2 < ‖q.1 u‖} := by
+  set B := ENNReal.ofReal (4 * Real.exp (-((r / 4) ^ 2 / 8))) with hB
+  set S : ℕ → Set (C(ℝ≥0, ℂ) × ℝ≥0) := fun N => ⋃ k ∈ Finset.Icc 1 N, jumpAt N k r with hS
+  have hSle : ∀ N, n (S N) ≤ B * n {q | ∃ u, r / 2 < ‖q.1 u‖} := by
+    intro N
+    have hdisj : PairwiseDisjoint (Finset.Icc 1 N : Set ℕ) fun k => firstAt N k r := by
+      have key : ∀ i j : ℕ, 1 ≤ i → i < j → Disjoint (firstAt N i r) (firstAt N j r) := by
+        intro i j hi hij
+        refine Set.disjoint_left.2 fun q h1 h2 => ?_
+        exact not_le.2 h1.2.2 (h2.2.1 i (Finset.mem_Ico.2 ⟨hi, hij⟩))
+      intro i hi j hj hij
+      rcases lt_or_gt_of_ne hij with c | c
+      · exact key i j (Finset.mem_Icc.1 hi).1 c
+      · exact (key j i (Finset.mem_Icc.1 hj).1 c).symm
+    calc n (S N) ≤ ∑ k ∈ Finset.Icc 1 N, n (jumpAt N k r) := measure_biUnion_finset_le _ _
+      _ ≤ ∑ k ∈ Finset.Icc 1 N, B * n (firstAt N k r) := Finset.sum_le_sum fun k hk =>
+          jump_le h (Finset.mem_Icc.1 hk).1 (Finset.mem_Icc.1 hk).2 hr.le
+      _ = B * n (⋃ k ∈ Finset.Icc 1 N, firstAt N k r) := by
+          rw [← Finset.mul_sum, measure_biUnion_finset hdisj fun k _ => measurableSet_firstAt N k r]
+      _ ≤ _ := by
+          refine mul_le_mul le_rfl (measure_mono ?_) zero_le zero_le
+          intro q hq
+          simp only [mem_iUnion] at hq
+          obtain ⟨k, -, hk⟩ := hq
+          exact ⟨_, hk.2.2⟩
+  set T : ℕ → Set (C(ℝ≥0, ℂ) × ℝ≥0) := fun M => ⋂ N, ⋂ (_ : M ≤ N), S N with hT
+  have hTm : Monotone T := fun i j hij => subset_iInter₂ fun N hN => iInter₂_subset N (le_trans hij hN)
+  have hTle : n (⋃ M, T M) ≤ B * n {q | ∃ u, r / 2 < ‖q.1 u‖} := by
+    rw [hTm.measure_iUnion]
+    exact iSup_le fun M => (measure_mono (iInter₂_subset M le_rfl)).trans (hSle M)
+  refine le_trans (measure_mono_ae ?_) hTle
+  filter_upwards [ae_good h] with q hq hmem
+  obtain ⟨h1, hr1⟩ := (hmem : 1 < q.2 ∧ r < ‖q.1 1‖)
+  show q ∈ ⋃ M, T M
+  have h00 : q.1 0 = 0 := hq.1
+  have huc : UniformContinuousOn q.1 (Icc 0 1) :=
+    isCompact_Icc.uniformContinuousOn_of_continuous q.1.continuous.continuousOn
+  obtain ⟨δ, hδ, huc'⟩ := Metric.uniformContinuousOn_iff.1 huc (r / 4) (by positivity)
+  obtain ⟨M, hM⟩ := exists_nat_one_div_lt hδ
+  refine mem_iUnion.2 ⟨M + 1, mem_iInter₂.2 fun N hN => ?_⟩
+  have hN0 : 0 < N := lt_of_lt_of_le (Nat.succ_pos M) hN
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
+  have ptN : pt N N = 1 := div_self (by exact_mod_cast hN0.ne')
+  have hex : ∃ k, 1 ≤ k ∧ r / 2 < ‖q.1 (pt N k)‖ := ⟨N, hN0, by rw [ptN]; linarith⟩
+  classical
+  set k := Nat.find hex with hk
+  obtain ⟨hk1, hk2⟩ := Nat.find_spec hex
+  rw [← hk] at hk1 hk2
+  have hkN : k ≤ N := Nat.find_min' hex ⟨hN0, by rw [ptN]; linarith⟩
+  have hbefore : ∀ j, 1 ≤ j → j < k → ‖q.1 (pt N j)‖ ≤ r / 2 := by
+    intro j hj hjk
+    exact not_lt.1 fun c => Nat.find_min hex hjk ⟨hj, c⟩
+  have hprev : ‖q.1 (pt N (k - 1))‖ ≤ r / 2 := by
+    rcases eq_or_lt_of_le hk1 with c | c
+    · have : pt N (k - 1) = 0 := by
+        rw [← c]
+        simp [pt]
+      rw [this, h00, norm_zero]
+      positivity
+    · exact hbefore _ (Nat.le_sub_one_of_lt c) (Nat.sub_lt hk1 one_pos)
+  have hmemI : ∀ j ≤ N, pt N j ∈ Icc (0 : ℝ≥0) 1 := fun j hj =>
+    ⟨zero_le, (div_le_one (by exact_mod_cast hN0)).2 (by exact_mod_cast hj)⟩
+  have hclose : dist (q.1 (pt N k)) (q.1 (pt N (k - 1))) < r / 4 := by
+    refine huc' _ (hmemI k hkN) _ (hmemI _ (le_trans (Nat.sub_le _ _) hkN)) ?_
+    have e : dist (pt N k) (pt N (k - 1)) = 1 / (N : ℝ) := by
+      rw [NNReal.dist_eq]
+      simp only [pt, NNReal.coe_div, NNReal.coe_natCast]
+      rw [Nat.cast_sub hk1, Nat.cast_one, div_sub_div_same, sub_sub_cancel, abs_of_nonneg (by positivity)]
+    rw [e]
+    refine lt_of_le_of_lt ?_ hM
+    exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast hN)
+  have hk34 : ‖q.1 (pt N k)‖ ≤ 3 * r / 4 := by
+    have := norm_le_norm_add_norm_sub' (q.1 (pt N k)) (q.1 (pt N (k - 1)))
+    rw [← dist_eq_norm] at this
+    linarith
+  show q ∈ S N
+  refine mem_iUnion₂.2 ⟨k, Finset.mem_Icc.2 ⟨hk1, hkN⟩, ⟨?_, fun j hj => ?_, hk2⟩, h1, ?_⟩
+  · exact lt_of_le_of_lt (hmemI k hkN).2 h1
+  · exact hbefore j (Finset.mem_Ico.1 hj).1 (Finset.mem_Ico.1 hj).2
+  · have := norm_le_norm_add_norm_sub' (q.1 1) (q.1 (pt N k))
+    linarith
 
 lemma summable_tail {p : ℝ} (hp : 0 ≤ p) :
     Summable fun j : ℕ => (2 : ℝ) ^ (((j : ℝ) + 1) * p) * Real.exp (-(((2 : ℝ) ^ j / 4) ^ 2 / 8)) := by
@@ -272,6 +506,118 @@ lemma lintegral_harm_le {X : Type*} [MeasurableSpace X] (μ : Measure X) {g : X 
   rw [lintegral_add_left measurable_const, lintegral_one,
     lintegral_tsum fun j => (measurable_const.indicator (hm j)).aemeasurable]
   exact congrArg _ (tsum_congr fun j => lintegral_indicator_const (hm j) (c j))
+
+lemma mass_ne_top (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) : mass n (π / angle ρ) 1 ≠ ⊤ := by
+  have hθ := angle_mem h.rho_mem
+  set p := π / angle ρ
+  have p0 : 0 ≤ p := le_trans zero_le_one (one_lt_expo hθ).le
+  set A : ℕ → Set (C(ℝ≥0, ℂ) × ℝ≥0) := fun j => {q | 1 < q.2 ∧ (2 : ℝ) ^ j < ‖q.1 1‖} with hA
+  have hAm : ∀ j, MeasurableSet (A j) := fun j => (MoT.Pf.S02_C8b2.measurableSet_alive 1).inter
+    (measurableSet_lt measurable_const (MoT.Pf.S02_C8b2.measurable_eval_fst 1).norm)
+  set c : ℕ → ℝ≥0∞ := fun j => ENNReal.ofReal ((2 : ℝ) ^ (((j : ℝ) + 1) * p)) with hc
+  set K := n {q | ∃ u, 1 / 2 < ‖q.1 u‖} with hK
+  have hKt : K ≠ ⊤ := (h.sup_lt _ (by norm_num)).ne
+  set e : ℕ → ℝ := fun j => (2 : ℝ) ^ (((j : ℝ) + 1) * p) * Real.exp (-(((2 : ℝ) ^ j / 4) ^ 2 / 8)) with he
+  have hterm : ∀ j, c j * n (A j) ≤ ENNReal.ofReal (e j) * (4 * K) := by
+    intro j
+    have h1 := tail_one h (r := (2 : ℝ) ^ j) (by positivity)
+    have h2 : n {q | ∃ u, (2 : ℝ) ^ j / 2 < ‖q.1 u‖} ≤ K := by
+      refine measure_mono fun q ⟨u, hu⟩ => ⟨u, lt_of_le_of_lt ?_ hu⟩
+      exact div_le_div_of_nonneg_right (one_le_pow₀ one_le_two) zero_le_two
+    refine (mul_le_mul le_rfl (h1.trans (mul_le_mul le_rfl h2 zero_le zero_le)) zero_le zero_le).trans_eq ?_
+    rw [hc, he]
+    dsimp only
+    rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 4), ENNReal.ofReal_mul (Real.rpow_nonneg zero_le_two _),
+      show ENNReal.ofReal 4 = 4 by norm_num]
+    ring
+  have hsum : ∑' j, c j * n (A j) ≠ ⊤ := by
+    refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hterm)
+    rw [ENNReal.tsum_mul_right, ← ENNReal.ofReal_tsum_of_nonneg (fun j => by positivity) (summable_tail p0)]
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.mul_ne_top (by norm_num) hKt)
+  have hev : Measurable fun q : C(ℝ≥0, ℂ) × ℝ≥0 => q.1 1 := MoT.Pf.S02_C8b2.measurable_eval_fst 1
+  have hh : Measurable fun z => ENNReal.ofReal (harm p z) := (measurable_harm _).ennreal_ofReal
+  have hbound : mass n p 1 ≤ n {q | 1 < q.2} + ∑' j, c j * n (A j) := by
+    rw [mass, ageMeas, lintegral_map hh hev]
+    refine (lintegral_harm_le _ hev p0).trans (le_of_eq ?_)
+    rw [Measure.restrict_apply_univ]
+    refine congrArg _ (tsum_congr fun j => ?_)
+    rw [Measure.restrict_apply (measurableSet_lt measurable_const hev.norm), inter_comm]
+    rfl
+  exact ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨finite_long h one_pos, hsum⟩) hbound
+
+/-! ## The two statements -/
+
+lemma integrable_harm_and_eq (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) {u : ℝ≥0} (hu : 0 < u) :
+    Integrable (harm (π / angle ρ)) (ageMeas n u) ∧
+      ∫ y, harm (π / angle ρ) y ∂ageMeas n u = (mass n (π / angle ρ) 1).toReal := by
+  have hθ := angle_mem h.rho_mem
+  have hnn : 0 ≤ᵐ[ageMeas n u] harm (π / angle ρ) :=
+    (ae_mem_sector h hu).mono fun y hy => (harm_pos hθ hy).le
+  have hm : AEStronglyMeasurable (harm (π / angle ρ)) (ageMeas n u) := (measurable_harm _).aestronglyMeasurable
+  have e : ∫⁻ y, ENNReal.ofReal (harm (π / angle ρ) y) ∂ageMeas n u = mass n (π / angle ρ) 1 := mass_const h hu
+  refine ⟨⟨hm, (hasFiniteIntegral_iff_ofReal hnn).2 (e ▸ (mass_ne_top h).lt_top)⟩, ?_⟩
+  rw [integral_eq_lintegral_of_nonneg_ae hnn hm, e]
+
+/-- **(c)** `H = n_1(h)` is positive, and `n_u(h) = H` (finite) for every `u > 0`. -/
+theorem integral_harm (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) :
+    0 < gapConst n (expo ρ) ∧ ∀ u : ℝ≥0, 0 < u →
+      Integrable (harm (expo ρ)) (ageMeas n u) ∧ ∫ y, harm (expo ρ) y ∂ageMeas n u = gapConst n (expo ρ) := by
+  have e : gapConst n (expo ρ) = (mass n (π / angle ρ) 1).toReal := (integrable_harm_and_eq h one_pos).2
+  rw [e]
+  exact ⟨ENNReal.toReal_pos (mass_ne_zero h) (mass_ne_top h), fun u hu => integrable_harm_and_eq h hu⟩
+
+/-- **(c)** The index is `p/2`. -/
+theorem index (h : IsGapMeasure 𝓕 σ ρ Z β ℓ n P) : β = expo ρ / 2 := by
+  have hθ := angle_mem h.rho_mem
+  show β = π / angle ρ / 2
+  set p := π / angle ρ
+  set c : ℝ≥0 := 2 with hc
+  have c0 : 0 < c := two_pos
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 c0.ne'
+  have hrep : ∀ v : ℝ≥0, mass n p v =
+      ∫⁻ q, ({q : C(ℝ≥0, ℂ) × ℝ≥0 | v < q.2}).indicator (fun q => ENNReal.ofReal (harm p (q.1 v))) q ∂n := by
+    intro v
+    have hh : Measurable fun z => ENNReal.ofReal (harm p z) := (measurable_harm _).ennreal_ofReal
+    rw [mass, ageMeas, lintegral_map hh (MoT.Pf.S02_C8b2.measurable_eval_fst v),
+      lintegral_indicator (MoT.Pf.S02_C8b2.measurableSet_alive v)]
+  set F : C(ℝ≥0, ℂ) × ℝ≥0 → ℝ≥0∞ := ({q : C(ℝ≥0, ℂ) × ℝ≥0 | c ^ 2 < q.2}).indicator
+    (fun q => ENNReal.ofReal (harm p (q.1 (c ^ 2)))) with hF
+  have hFm : Measurable F :=
+    ((measurable_harm _).comp (MoT.Pf.S02_C8b2.measurable_eval_fst _)).ennreal_ofReal.indicator
+      (MoT.Pf.S02_C8b2.measurableSet_alive _)
+  have hFS : ∀ q, F (scaleGap c q) = ENNReal.ofReal ((c : ℝ) ^ p) *
+      ({q : C(ℝ≥0, ℂ) × ℝ≥0 | 1 < q.2}).indicator (fun q => ENNReal.ofReal (harm p (q.1 1))) q := by
+    intro q
+    have hiff : c ^ 2 < (scaleGap c q).2 ↔ 1 < q.2 := by
+      show c ^ 2 < c ^ 2 * q.2 ↔ 1 < q.2
+      exact lt_mul_iff_one_lt_right (pos_iff_ne_zero.2 hc2)
+    have hval : (scaleGap c q).1 (c ^ 2) = (c : ℝ) • q.1 1 := by
+      rw [MoT.Pf.S02_C8be.scaleGap_fst, div_self hc2]
+    by_cases h1 : 1 < q.2
+    · rw [hF, indicator_of_mem (show scaleGap c q ∈ {q : C(ℝ≥0, ℂ) × ℝ≥0 | c ^ 2 < q.2} from hiff.2 h1),
+        indicator_of_mem (show q ∈ {q : C(ℝ≥0, ℂ) × ℝ≥0 | 1 < q.2} from h1), hval,
+        harm_smul p (show (0 : ℝ) < c by exact_mod_cast c0), ENNReal.ofReal_mul (Real.rpow_nonneg c.coe_nonneg _)]
+    · rw [hF, indicator_of_notMem (show scaleGap c q ∉ {q : C(ℝ≥0, ℂ) × ℝ≥0 | c ^ 2 < q.2} from mt hiff.1 h1),
+        indicator_of_notMem (show q ∉ {q : C(ℝ≥0, ℂ) × ℝ≥0 | 1 < q.2} from h1), mul_zero]
+  have key : ENNReal.ofReal ((c : ℝ) ^ (2 * β)) * mass n p (c ^ 2) = ENNReal.ofReal ((c : ℝ) ^ p) * mass n p 1 := by
+    have e1 : ∫⁻ q, F q ∂n.map (scaleGap c) = ∫⁻ q, F (scaleGap c q) ∂n :=
+      lintegral_map hFm (MoT.Pf.S02_C8be.measurable_scaleGap c)
+    rw [MoT.Pf.S02_C8be.scaling h c c0, lintegral_smul_measure, smul_eq_mul, lintegral_congr hFS,
+      lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, ← hrep 1] at e1
+    rw [hrep (c ^ 2)]
+    exact e1
+  rw [mass_const h (pos_iff_ne_zero.2 hc2)] at key
+  have e2 := (ENNReal.mul_left_inj (mass_ne_zero h) (mass_ne_top h)).1 key
+  have c2 : (c : ℝ) = 2 := by
+    rw [hc]
+    norm_num
+  have e3 : (2 : ℝ) ^ (2 * β) = 2 ^ p := by
+    rw [c2] at e2
+    exact (ENNReal.ofReal_eq_ofReal_iff (by positivity) (by positivity)).1 e2
+  have e4 := congrArg Real.log e3
+  rw [Real.log_rpow two_pos, Real.log_rpow two_pos] at e4
+  have := mul_right_cancel₀ (Real.log_pos one_lt_two).ne' e4
+  linarith
 
 end
 

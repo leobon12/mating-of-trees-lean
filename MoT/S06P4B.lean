@@ -1,7 +1,6 @@
-import IGBlueprint.Lib.N76_1FinTransport
-import LQGMetric.Papers.CONF.S3D112M2
 import MoT.S06P4BA
 import MoT.S06P1
+import MoT.S06P3
 import MoT.S06P4
 
 /-!
@@ -70,5 +69,17 @@ theorem packing_of {γ w : ℝ} (hγ : γ ∈ Ioo 0 2) {Z : ℝ} (hZ0 : 0 < Z)
   have h6 : P T * 2⁻¹ ≤ X := (ENNReal.add_le_add_iff_left hTf).1 (h5.le.trans h4)
   calc P T = 2 * (P T * 2⁻¹) := by rw [two_mul, h5]
     _ ≤ 2 * X := by gcongr
+
+/-- **6.P4b, the packing estimate**. -/
+theorem packing : ∀ {γ w : ℝ} (hγ : γ ∈ Ioo 0 2) (hw : 0 < w) (hw' : w < γ ^ 2 / 2), ∃ b : ℝ, 0 < b ∧
+    ∀ (Ω : Type) (mΩ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P) (𝒢 : Filtration ℝ≥0 mΩ) (D : ℝ≥0 → Ω → ℝ) (S : ℕ → Ω → ℝ≥0)
+      (H : ℝ≥0 → Ω → Fld quantumStrip) (pos : ℝ≥0 → Ω → ℝ), Exploration γ w P 𝒢 D S H pos →
+      ∀ (σ : Ω → WithTop ℝ≥0) (hσ : IsStoppingTime (plus P 𝒢) σ) (r : ℝ) (A : Set Ω), MeasurableSet[hσ.measurableSpace] A →
+        P (A ∩ Legal D S σ ∩ {ω | r ≤ a0 H (tm σ ω) ω}) ≤
+          2 * P (A ∩ Legal D S σ ∩ {ω | r ≤ a0 H (tm σ ω) ω} ∩
+            {ω | ENNReal.ofReal (b * Real.exp (γ * r)) ≤ qArea γ (cutField H σ ω) packBand}) := by
+  intro γ w hγ _ _
+  obtain ⟨Z, hZ0, hZ⟩ := MoT.S06P3.uniform_mass hγ (1 / 2) (by norm_num)
+  exact packing_of hγ hZ0 hZ
 
 end MoT.S06P4B

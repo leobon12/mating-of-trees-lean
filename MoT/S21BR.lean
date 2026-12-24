@@ -1,14 +1,14 @@
 import MoT.S21BRA
-import MoT.Sec20N5
+import MoT.Pf.S21_H2
 import MoT.S19BRA
 
 /-!
 # Bridge 21.H1, 21.H2: our forms (`SkBa`) from other forms (`Sec21H1`)
 
-* `S21BR.n21_H1`: from `Sec21H.h21_1`.
-* `S21BR.n21_H2`: from `Sec21H.h21_2_record`, for the charts of the given list, and the reading of the half, `S19BRA.n19_3_read`.
-* `S21BR.n21_H2_onto`: the bank points from `Sec21H.h21_2_onto`; that every level is reached, which is not in their form, from the continuity of `Z`
-  and its infimum `-∞` on both sides (`Sfc.n20_5`).
+* `S21BR.n21_H1`: from `Pf.S21_H1.h21_1`.
+* `S21BR.n21_H2`: from `Pf.S21_H2.h21_2_record`, for the charts of the given list, and the reading of the half, `S19BRA.n19_3_read`.
+* `S21BR.n21_H2_onto`: the bank points from `Pf.S21_H2.h21_2_onto`; that every level is reached, which is not in their form, from the continuity of `Z`
+  and its infimum `-∞` on both sides (`JNH.n20_5`).
 
 Same types as in `SkBa`. `S21BR.n21_H1` uses also the proved clock
 `Pf.S17_N17_3.quantum_clock`, which itself still rests on numbered statements of Sections 3 and 4 (`GEN.exists_latC`, `anc_3_1`, `anc_3_text_fields`,
@@ -32,7 +32,7 @@ theorem n21_H1 : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ I
       ∀ r V F b, HalfLift γ (h x) η a e r V F b → ∀ i, ∀ u ≥ 0, ∀ v ≥ 0,
         (a + e.sign * u, a + e.sign * v) ∈ treeRel (fun t => coord i (Z t)) → SameHat η a e r V b u v := by
   intro Ω _ γ hγ P h ξ hC a e
-  filter_upwards [h21_1 γ hγ P h ξ hC fun _ => a, curve_facts hγ hC] with x hx hc
+  filter_upwards [MoT.Pf.S21_H1.h21_1 γ hγ P h ξ hC fun _ => a, curve_facts hγ hC] with x hx hc
   intro η Z r V F b H i u hu v hv huv
   exact sameHat_of_halfSame H hc.1 hc.2.1 hc.2.2 (hx a (Or.inl ⟨0, rfl⟩) e i u v hu hv huv)
 
@@ -65,7 +65,7 @@ theorem n21_H2 : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ I
       ∀ r V F b, HalfLift γ (h x) η a e r V F b → ∀ i u, IsRecord (halfZ Z a e i) u →
         OnBank γ η a e r V b (bankOf e i) u (-halfZ Z a e i u) := by
   intro Ω _ γ hγ P h ξ hC a e
-  filter_upwards [h21_2_record γ hγ P h ξ hC fun _ => a, MoT.S19BRA.n19_3_read γ hγ P h ξ hC a e] with x hx hR
+  filter_upwards [MoT.Pf.S21_H2.h21_2_record γ hγ P h ξ hC fun _ => a, MoT.S19BRA.n19_3_read γ hγ P h ξ hC a e] with x hx hR
   intro η Z r V F b H i u hu
   have R := hR r V F b H
   obtain ⟨-, h1⟩ := hx a (Or.inl ⟨0, rfl⟩) e
@@ -154,8 +154,8 @@ theorem n21_H2_onto : ∀ {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ 
             ∃ u ∈ interior (beadTimes η a e (V n)), IsRecord (halfZ Z a e i) u ∧ b n u = realPt ((bankOf e i).sign * X) ∧
               halfZ Z a e i u = -(bankPos γ (forget r) (bankOf e i) n X).toReal := by
   intro Ω _ γ hγ P h ξ hC a e
-  filter_upwards [h21_2_onto γ hγ P h ξ hC fun _ => a, MoT.S19BRA.n19_3_read γ hγ P h ξ hC a e,
-    Sfc.n20_5 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)] with x hx hR hT
+  filter_upwards [MoT.Pf.S21_H2.h21_2_onto γ hγ P h ξ hC fun _ => a, MoT.S19BRA.n19_3_read γ hγ P h ξ hC a e,
+    MoT.JNH.n20_5 γ hγ P h ξ hC (TopologicalSpace.denseSeq ℂ) (TopologicalSpace.denseRange_denseSeq ℂ)] with x hx hR hT
   intro η Z r V F b H i
   have R := hR r V F b H
   refine ⟨fun y hy => level_reached (hT i).1 (hT i).2.1.1 (hT i).2.1.2 a e hy, fun n hn X hX => ?_⟩

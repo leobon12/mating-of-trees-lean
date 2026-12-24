@@ -38,7 +38,7 @@ theorem exists_chains (hγ : γ ∈ Ioo (√2) 2) (hC : Coupled γ P h ξ) : ∃
     (∀ᵐ x ∂P, C (beads γ (r x)) = beads γ (chorded (r x))) ∧
     HasLawOn P (fun x => beads γ (chorded (r x))) ((critWedge γ).map (beads γ)) ∧
     ∀ᵐ q ∂modelLaw γ, C (beads γ (modelHalf γ q)) = chainOf γ (wc γ q) := by
-  obtain ⟨r, hr, hh, hl⟩ := prop19_1 γ (range_pos hγ) P h ξ hC 0
+  obtain ⟨r, hr, hh, hl⟩ := MoT.SkB.prop19_1 γ (range_pos hγ) P h ξ hC 0
   obtain ⟨C, hC1, hC2, hC4, hC3⟩ := MoT.S25BRB.n25_Fl2_read hγ
   have hP := hC.prob
   have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hr e)

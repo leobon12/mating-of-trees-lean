@@ -1,12 +1,11 @@
 import MoT.S19BRAF
 import MoT.S19BRAD
-import MoT.Sec19N3
-import MoT.SkBJoin
+import MoT.JNHB
 
 /-!
 # S19BRA, part G: the clauses of `HalfRead` about the whole list
 
-`Blk` is what 19.N19.3 of the other form (`S19.n19_3_blocks`) says of the times of the blocks. `halfRead` puts the clauses together.
+`Blk` is what 19.N19.3 of the other form (`JNH.n19_3_blocks`) says of the times of the blocks. `halfRead` puts the clauses together.
 -/
 
 set_option autoImplicit false
@@ -240,7 +239,7 @@ theorem ae_good {γ : ℝ} (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace �
     (hC : Coupled γ P h ξ) (a : ℝ) (e : Side) :
     ∀ᵐ x ∂P, Good γ (h x) (quantumCurve γ (h x) (ξ x)) a e ∧ Blk (quantumCurve γ (h x) (ξ x)) a e := by
   filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC, MoT.Pf.S17_N17_3.n17_3_area γ hγ P h ξ hC, ae_once hγ hC a,
-    clock_ae hγ hC a, S19.n19_3_blocks γ hγ P h ξ hC a] with x h1 h2 h3 h4 h5
+    clock_ae hγ hC a, MoT.JNH.n19_3_blocks γ hγ P h ξ hC a] with x h1 h2 h3 h4 h5
   obtain ⟨k1, k2, k3, k4⟩ := h5 e
   refine ⟨⟨h1.2.1, h1.2.2.1, h2.2.1, h3, h2.1, h2.2.2.1, h2.2.2.2 a, fun U hU => (k1 U hU).1, h4⟩, k2, fun U U' hU hU' hlt s hs s' hs' => ?_, k4⟩
   exact k3 U U' hU hU' hlt s ⟨pos_of_mem h2.2.1 hU hs, hs⟩ s' ⟨pos_of_mem h2.2.1 hU' hs', hs'⟩

@@ -8,7 +8,7 @@ import MoT.S24N15AC
 import MoT.Sk24tJoinA
 import MoT.Sk24tJoinB
 
-/-! What 24.3, 24.4, 24.6 leave unsaid, compiled. Nothing here is a new assumption. -/
+/-! RN24: what 24.3, 24.4, 24.6 leave unsaid, compiled. Nothing here is a new assumption. -/
 
 set_option autoImplicit false
 noncomputable section

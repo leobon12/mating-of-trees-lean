@@ -76,6 +76,16 @@ lemma path_invR (h : IsClock F l) (h0 : invR l 0 = 0) : Path (invR l) := by
     filter_upwards [nhdsWithin_le_nhds (Iio_mem_nhds (show v < l t from ht))] with u hu
     exact (csInf_le (OrderBot.bddBelow {t | u < l t}) hu).trans_lt htb
 
+lemma perfect_range (h : IsClock F l) (h0 : invR l 0 = 0) : Perfect (closure (range (invR l))) := by
+  have hx := path_invR h h0
+  refine Preperfect.perfect_closure ?_
+  rintro _ ⟨v, rfl⟩
+  refine accPt_iff_nhds.2 fun U hU => ?_
+  have h1 : ∀ᶠ u in 𝓝[>] v, invR l u ∈ U :=
+    ((hx.rc v).mono Ioi_subset_Ici_self).tendsto.eventually_mem hU
+  obtain ⟨u, hu, huv⟩ := (h1.and self_mem_nhdsWithin).exists
+  exact ⟨invR l u, ⟨hu, u, rfl⟩, (hx.mono huv).ne'⟩
+
 end Clock
 
 /-! ## Gaps seen from a point of the set -/
@@ -390,6 +400,13 @@ theorem localTime_shift {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtra
     ∀ᵐ ω ∂P, ∀ s ∈ F ω, GapClock β (shiftSet (F ω) s) (fun t => ℓ (s + t) ω - ℓ s ω) := by
   filter_upwards [hℓ.clock, hℓ.gaps h1] with ω hc hg s hs
   exact gapClock_shift hg hc.mono hs
+
+theorem localTime_perfect {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ} {F : Ω → Set ℝ≥0}
+    {X : ℝ≥0 → Ω → E} {β : ℝ} (_h0 : 0 < β) (_h1 : β < 1) {ℓ : ℝ≥0 → Ω → ℝ≥0} (hℓ : IsLocalTime 𝓕 F X β ℓ P) :
+    ∀ᵐ ω ∂P, Perfect (F ω) := by
+  filter_upwards [hℓ.clock, ae_invR_zero hℓ, hℓ.range] with ω hc h0 hr
+  rw [hr]
+  exact perfect_range hc h0
 
 /-! ## Uniqueness -/
 

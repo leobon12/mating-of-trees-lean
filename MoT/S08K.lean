@@ -24,6 +24,11 @@ open Anc6 Anc7 Anc8 Sk08
 
 variable {γ w : ℝ}
 
+/-- **8k1, the curves have area zero**, for Lebesgue measure: the ray, its image under `1/z`, and the chord. -/
+theorem n8k1 {k : ℝ} (hk0 : 0 < k) (hk : k < 4) (hw : 0 < w) :
+    (∀ᵐ a ∂wpLaw k (w - 2) 0, volume (range a.η) = 0 ∧ volume (inTrace a) = 0) ∧
+    ∀ᵐ a ∂stageLaw k (.one .right 0 (w - 2)), volume (range a.η) = 0 := curves_null hk0 hk hw
+
 /-- **8k3, the target domains are bounded** in the colliding case: "by earlier enclosing loops". -/
 theorem n8k3 {k : ℝ} (hk0 : 0 < k) (hk : k < 4) (hw : 0 < w) (hw' : w < k / 2) :
     ∀ᵐ a ∂wpLaw k (w - 2) 0, ∀ t : ℝ, Bornology.IsBounded (rayChart a t '' D) := bounded_domains hk0 hk hw hw'

@@ -67,7 +67,7 @@ theorem n27_C1 : ∀ {γ : ℝ} (hγ : γ ∈ Ioo (√2) 2) {Ω : Type} [Measura
     have := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
     nlinarith [hγ.1, Real.sqrt_nonneg 2]
   obtain ⟨σ, ρ, -, -, h19⟩ := thm19_3 γ hγ'
-  obtain ⟨M, hH3⟩ := SkB.n21_H3 γ hγ'
+  obtain ⟨M, hH3⟩ := MoT.S21BT.n21_H3 γ hγ'
   obtain ⟨hZ, hpair, -⟩ := h19 P h ξ hC
   filter_upwards [MoT.S25BRC.n25_Fl2_beads hγ P h ξ hC 0, S25FL10.n25_Fl10 hγ P h ξ hC 0, MoT.S19BRA.n19_3_read γ hγ' P h ξ hC 0 .right,
     MoT.S21BR.n21_H1 γ hγ' P h ξ hC 0 .right, MoT.S21BR.n21_H2 γ hγ' P h ξ hC 0 .right, MoT.S21BR.n21_H2_onto γ hγ' P h ξ hC 0 .right,

@@ -125,6 +125,11 @@ theorem measurable_psi : Measurable (psi hB) := by
       (F := fun x : Measure (Pt 𝓓) × Pt 𝓓 => if x.2 ∈ ranked k then A.indicator 1 (inner hB k x.1 x.2) else 0)
       (Measurable.ite (measurable_snd (measurableSet_ranked k)) (h1.comp (measurable_inner hB k)) measurable_const)
 
+theorem lintegral_enc {J : Set ℝ≥0} {r : ℝ≥0 → Rec 𝓓} {u : Pt 𝓓 → ℝ≥0∞} (hu : Measurable u) :
+    ∫⁻ s, u s ∂(markMeasure J r).map enc = ∑' v : J, u (enc (v.1, r v)) := by
+  rw [lintegral_map hu measurable_enc, markMeasure, lintegral_sum_measure]
+  exact tsum_congr fun v => lintegral_dirac' _ (hu.comp measurable_enc)
+
 end Psi
 
 end MoT.S32L6C

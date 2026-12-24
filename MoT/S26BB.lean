@@ -1,8 +1,7 @@
 import MoT.S26BA
-import MoT.S16C3BE
 import MoT.S16RAJ
 import MoT.S22C1D
-import MoT.SfcCone
+import MoT.Pf.S19_main
 
 /-!
 # 26.B, part B: all beads of the actual half are fine
@@ -71,7 +70,7 @@ theorem ae_half_fine (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpace Ω] {P 
     (hC : Coupled γ P h ξ) (a : ℝ) (e : Side) : ∀ᵐ x ∂P, ∃ r, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) a e r ∧
       ∀ i l p, r i = some (l, p) → Fine₂ γ p.1 := by
   have := hC.prob
-  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.Sfc.prop19_1 γ hγ P h ξ hC a
+  obtain ⟨r, hrm, hr, hlaw⟩ := MoT.Pf.S19_main.prop19_1 γ hγ P h ξ hC a
   have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hrm e)
   have : IsProbabilityMeasure (halfLaw γ) := by
     unfold halfLaw; exact (Measure.isProbabilityMeasure_map_iff (measurable_beads γ 1).aemeasurable).2 inferInstance

@@ -144,7 +144,7 @@ theorem side_event (hγ : Range γ) (e : Side) {K : Kernel ℝ HField} [IsMarkov
   rw [hw] at h1
   refine lintegral_congr_ae ?_
   filter_upwards [ae_GC hγ e, Measure.ae_ae_of_ae_prod h1] with c h2 h3
-  have hf := aemeasurable_toForest (s := e) hγ
+  have hf := MoT.Pf.S27_L1.aemeasurable_toForest (s := e) hγ
   rw [forestLaw, Measure.map_apply_of_aemeasurable hf (measurable_prodMk_left hS)]
   have h4 := ae_of_ae_map hf h3
   refine Eq.trans (measure_congr ?_) ((law_fixed hγ H h2 hκ hZ hZ' hB').trans ?_)

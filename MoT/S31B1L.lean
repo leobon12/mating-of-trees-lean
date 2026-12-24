@@ -50,7 +50,7 @@ theorem restart_ae (hγ : Zip.Range γ) : ∃ (β : ℝ≥0 → ℝ) (κ : ℝ�
     filter_upwards [hXZ] with x hx a
     funext t; unfold incr after; rw [hx, hx]; push_cast; rfl
   have hhalf : ∀ a : ℝ≥0, ∀ᵐ x ∂P, ∃ r, IsHalf γ (h x) (quantumCurve γ (h x) (ξ x)) a .right r ∧ C (beads γ r) = R (afterC a (X x)) := fun a => by
-    obtain ⟨r, -, h2, -⟩ := prop19_1 γ hγ' P h ξ hC' a
+    obtain ⟨r, -, h2, -⟩ := MoT.SkB.prop19_1 γ hγ' P h ξ hC' a
     filter_upwards [h2, hT10 P h ξ hC' a .right, hinc] with x k1 k2 k3
     refine ⟨_, k1 .right, ?_⟩
     show _ = C (G .right (ext (afterC a (X x))))
@@ -81,7 +81,7 @@ theorem restart_ae (hγ : Zip.Range γ) : ∃ (β : ℝ≥0 → ℝ) (κ : ℝ�
     rw [e, zero_add, sub_zero]
   -- the law of the chain
   have hRl : P.map (R ∘ X) = (critOut γ).map (beads γ) := by
-    obtain ⟨r, h1, h2, h3⟩ := prop19_1 γ hγ' P h ξ hC' ((0 : ℝ≥0) : ℝ)
+    obtain ⟨r, h1, h2, h3⟩ := MoT.SkB.prop19_1 γ hγ' P h ξ hC' ((0 : ℝ≥0) : ℝ)
     have hb : AEMeasurable (fun x => beads γ (r .right x)) P := (measurable_beads γ 1).comp_aemeasurable (h1 _)
     have hb' : AEMeasurable (fun x => beads γ (r .left x)) P := (measurable_beads γ 1).comp_aemeasurable (h1 _)
     have h4 : P.map (fun x => beads γ (r .right x)) = halfLaw γ := by

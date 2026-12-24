@@ -55,7 +55,7 @@ theorem thm25_1 (hγ : γ ∈ Ioo (√2) 2) (P : Measure Ω) (h : Ω → PlaneFi
   have hγ' : γ ∈ Ioo (0 : ℝ) 2 := ⟨(Real.sqrt_nonneg 2).trans_lt hγ.1, hγ.2⟩
   obtain ⟨l1, -, l3⟩ := MoT.S25BRA.n25_Fl2_law γ hγ
   refine ⟨?_, ?_, l1, l3, (MoT.S25BRA.n25_Fl2_kernel (bigK γ) (narrow_bigK hγ) z hz).1, MoT.S25BRA.n25_Fl2_chain γ hγ z hz⟩
-  · obtain ⟨r, hr, hh, hl⟩ := prop19_1 γ hγ' P h ξ hC a
+  · obtain ⟨r, hr, hh, hl⟩ := MoT.SkB.prop19_1 γ hγ' P h ξ hC a
     obtain ⟨C, hC1, hC2, -, hC3⟩ := MoT.S25BRB.n25_Fl2_read hγ
     have hP := hC.prob
     have hm : ∀ e, AEMeasurable (fun x => beads γ (r e x)) P := fun e => (measurable_beads γ 1).comp_aemeasurable (hr e)

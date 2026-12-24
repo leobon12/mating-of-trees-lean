@@ -126,6 +126,36 @@ theorem inside (hx : IsGoodPath x) (hr : r ∈ jumps x) (h : 0 < height x r t) :
   exact ⟨h1, by unfold lineCoord; rw [h3 0 (jump_pos_time hr)], fun q hq => by
     rw [height_after hq.le, height_after (hq.le.trans h1), h3 q hq]⟩
 
+theorem circle_step (hx : IsGoodPath x) (hr : r ∈ jumps x) (h : height x r t' ≠ height x r t) :
+    dist (contour x t) (circlePt x r (height x r t)) ≤ dist (contour x t) (contour x t') := by
+  obtain ⟨h1, h2, h3, h4⟩ := MoT.Pf.S27_F5.f5_at_circleTime hx hr (height_mem hx r t)
+  have hin : (lineCoord x t = lineCoord x r ∧ ∀ q, q < r → height x q t = height x q r) ∨
+      (lineCoord x t' = lineCoord x r ∧ ∀ q, q < r → height x q t' = height x q r) := by
+    rcases (height_nonneg x r t).eq_or_lt with h5 | h5
+    · exact Or.inr (inside hx hr (lt_of_le_of_ne (height_nonneg x r t') fun h6 => h (h6.symm.trans h5))).2
+    · exact Or.inl (inside hx hr h5).2
+  refine dist_le_of hx ?_ fun q hq => ?_
+  · rw [h2]
+    rcases hin with h5 | h5
+    · rw [h5.1, sub_self, abs_zero]; exact abs_nonneg _
+    · rw [h5.1]
+  · rcases lt_trichotomy q r with h5 | rfl | h5
+    · rw [h3 q hq h5]
+      rcases hin with h6 | h6
+      · rw [h6.2 q h5, cd_self (hx.up q)]; exact cd_nonneg (height_mem hx _ _) (height_mem hx _ _)
+      · rw [h6.2 q h5]
+    · rw [h1, cd_self (hx.up q)]; exact cd_nonneg (height_mem hx _ _) (height_mem hx _ _)
+    · rw [h4 q hq h5]
+      have h6 : height x q t = 0 ∨ height x q t' = 0 := by
+        rcases lt_or_ge t r with h7 | h7
+        · exact Or.inl (height_before (h7.trans h5))
+        rcases lt_or_ge t' r with h8 | h8
+        · exact Or.inr (height_before (h8.trans h5))
+        exact split_zero hx h7 h8 (fun he => h (by rw [height_after h7, height_after h8, he])) h5
+      rcases h6 with h6 | h6
+      · rw [h6, cd_self (hx.up q)]; exact cd_nonneg ⟨le_rfl, hx.up q⟩ (height_mem hx _ _)
+      · rw [h6]
+
 theorem local_of {p : ℝ≥0 → Prop} {t : ℝ≥0} {z₀ : Looptree x} (h0 : contour x t ≠ z₀)
     (h : ∀ t', ¬p t' → dist (contour x t) z₀ ≤ dist (contour x t) (contour x t')) :
     ∀ᶠ z in 𝓝 (contour x t), ∀ t', contour x t' = z → p t' := by
@@ -140,5 +170,14 @@ theorem local_line : ∀ {x : ℝ≥0 → ℝ} (hx : IsGoodPath x) (t : ℝ≥0)
     ∀ᶠ z in 𝓝 (contour x t), ∀ t', contour x t' = z → lineCoord x t' = lineCoord x t := by
   intro x hx t ht
   exact local_of (p := fun t' => lineCoord x t' = lineCoord x t) (ht _ (lineCoord_nonneg hx t)) fun t' h => line_step hx h
+
+open scoped MeasureTheory ProbabilityTheory ENNReal Real in
+theorem local_circle : ∀ {x : ℝ≥0 → ℝ} (hx : IsGoodPath x) {r : ℝ≥0} (hr : r ∈ jumps x) (t : ℝ≥0)
+    (ht : ∀ u ∈ Icc 0 (jump x r), contour x t ≠ circlePt x r u),
+    ∀ᶠ z in 𝓝 (contour x t), ∀ t', contour x t' = z →
+      modLen (jump x r) (height x r t') = modLen (jump x r) (height x r t) := by
+  intro x hx r hr t ht
+  exact local_of (p := fun t' => modLen (jump x r) (height x r t') = modLen (jump x r) (height x r t)) (ht _ (height_mem hx r t))
+    fun t' h => circle_step hx hr fun he => h (by rw [he])
 
 end MoT.S27F6

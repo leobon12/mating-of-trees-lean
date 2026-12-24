@@ -1,4 +1,3 @@
-import MoT.Sk26Exp
 import MoT.S33P1D
 import MoT.S26FA
 import MoT.Sec23Records

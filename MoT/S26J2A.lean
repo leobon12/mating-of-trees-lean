@@ -1,5 +1,5 @@
 import MoT.Sk26Exp
-import MoT.Sec23Words
+import MoT.SkBDef
 
 /-!
 # 26.J2, part A: tools
@@ -34,6 +34,16 @@ theorem intervalRec_shift {ι : Type*} (lab : ι → ℝ) (s t c : ℝ) (f : ℝ
 
 theorem intervalRec_comp {ι κ : Type*} (lab : ι → ℝ) (g : κ → ι) (s t : ℝ) (f : ℝ → ℂ) (p : κ × κ × κ) :
     Sec23.intervalRec (fun k => lab (g k)) s t f p = Sec23.intervalRec lab s t f (g p.1, g p.2.1, g p.2.2) := rfl
+
+/-- The record with the labels `x + k`, from the record with labels relative to the beginning `x + i` of the interval. -/
+theorem intervalRec_eq_recAt (x : ℝ) (i i' : ℚ) (f : ℝ → ℂ) (p : ℚ × ℚ × ℚ) :
+    Sec23.intervalRec (fun k : ℚ => x + (k : ℝ)) (x + i) (x + i') f p =
+      SkB.recAt (x + i) ((i' - i : ℚ) : ℝ) f (p.1 - i, p.2.1 - i, p.2.2 - i) := by
+  have e : (fun k : ℚ => x + (k : ℝ)) = fun k : ℚ => (fun q : ℚ => x + (i : ℝ) + (q : ℝ)) (k - i) := by
+    funext k; push_cast; ring
+  have e' : x + (i' : ℝ) = x + (i : ℝ) + ((i' - i : ℚ) : ℝ) := by push_cast; ring
+  rw [e, e']
+  rfl
 
 /-! ## Random starts -/
 
@@ -76,6 +86,14 @@ theorem ae_offset {Ω W : Type*} [MeasurableSpace Ω] [MeasurableSpace W] {P : M
 section Clock
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+
+theorem invL_le {F : Set ℝ≥0} {ℓ : ℝ≥0 → ℝ≥0} (h : IsClock F ℓ) (v t : ℝ≥0) : invL ℓ v ≤ t ↔ v ≤ ℓ t := by
+  constructor
+  · intro h1
+    have hm : invL ℓ v ∈ {t | v ≤ ℓ t} :=
+      (isClosed_le continuous_const h.cont).csInf_mem (h.top.eventually_ge_atTop v).exists (OrderBot.bddBelow _)
+    exact le_trans hm (h.mono h1)
+  · exact fun h1 => csInf_le (OrderBot.bddBelow _) h1
 
 theorem invR_lt {F : Set ℝ≥0} {ℓ : ℝ≥0 → ℝ≥0} (h : IsClock F ℓ) (s q : ℝ≥0) : invR ℓ s < q ↔ s < ℓ q := by
   constructor
@@ -123,6 +141,17 @@ theorem rat_btwn {a b : ℝ≥0} (h : a < b) : ∃ q : ℚ≥0, a < (q : ℝ≥0
   have e : Real.toNNReal ((q : ℚ) : ℝ) = (q : ℝ≥0) := NNReal.coe_injective (by rw [Real.coe_toNNReal _ (by positivity)]; rfl)
   rw [e] at h1 h2
   exact ⟨q, h1, h2⟩
+
+theorem aem_invL {F : Ω → Set ℝ≥0} {ℓ : ℝ≥0 → Ω → ℝ≥0} (hm : ∀ t, AEMeasurable (ℓ t) P) (hc : ∀ᵐ ω ∂P, IsClock (F ω) (path ℓ ω))
+    {μ : Measure (Ω × ℝ≥0)} (hμ : μ.map Prod.fst ≪ P) : AEMeasurable (fun q : Ω × ℝ≥0 => invL (path ℓ q.1) q.2) μ := by
+  refine aem_of_rat hm hμ _ (fun v x => v ≤ x) (measurableSet_le measurable_fst measurable_snd) ?_
+  filter_upwards [hc] with ω hω v t
+  constructor
+  · intro h
+    obtain ⟨q, h1, h2⟩ := rat_btwn h
+    exact ⟨q, h2, (invL_le hω v q).1 h1.le⟩
+  · rintro ⟨q, h1, h2⟩
+    exact ((invL_le hω v q).2 h2).trans_lt h1
 
 theorem aem_invR {F : Ω → Set ℝ≥0} {ℓ : ℝ≥0 → Ω → ℝ≥0} (hm : ∀ t, AEMeasurable (ℓ t) P) (hc : ∀ᵐ ω ∂P, IsClock (F ω) (path ℓ ω))
     {μ : Measure (Ω × ℝ≥0)} (hμ : μ.map Prod.fst ≪ P) : AEMeasurable (fun q : Ω × ℝ≥0 => invR (path ℓ q.1) q.2) μ := by

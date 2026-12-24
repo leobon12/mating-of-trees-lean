@@ -113,7 +113,7 @@ theorem item1_12_any (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : MeshAny γ := by
   refine (B _ h₀ ξ₀ hC₀).congr fun n => ?_
   have hD : AEMeasurable (fun q => f (onSphere₁ γ (h₀ q) (quantumCurve γ (h₀ q) (ξ₀ q))) -
       g n fun j => lengthPair γ (h₀ q) (quantumCurve γ (h₀ q) (ξ₀ q)) (j / n)) (P.prod (volume : Measure I)) :=
-    (hf.comp_aemeasurable (Sfc.thm17_1 γ hγ _ _ _ hC₀ 0).1).sub ((hg n).comp_aemeasurable (aemeasurable_pi_iff.2 fun j => (H3 _ _ _ hC₀).1.meas _))
+    (hf.comp_aemeasurable (MoT.SkB.thm17_1 γ hγ _ _ _ hC₀ 0).1).sub ((hg n).comp_aemeasurable (aemeasurable_pi_iff.2 fun j => (H3 _ _ _ hC₀).1.meas _))
   have e : ∀ᵐ q ∂P.prod (volume : Measure I), (f (onSphere₁ γ (h q.1) (quantumCurve γ (h q.1) (ξ q.1))) -
       g n fun j => lengthPair γ (h q.1) (quantumCurve γ (h q.1) (ξ q.1)) (j / n)) =
       f (onSphere₁ γ (h₀ q) (quantumCurve γ (h₀ q) (ξ₀ q))) - g n fun j => lengthPair γ (h₀ q) (quantumCurve γ (h₀ q) (ξ₀ q)) (j / n) := by

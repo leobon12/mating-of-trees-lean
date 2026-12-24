@@ -1,7 +1,5 @@
 import MoT.S27CDC
 import MoT.S26TR15D
-import MoT.SfcItems
-import MoT.Sk26a
 
 /-!
 # 27.C4, part D: the two forests of one sample
@@ -26,21 +24,6 @@ open MoT.S26TR6 (ax)
 open MoT.Zip (pIdx)
 
 variable {γ σ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → PlaneField} {ξ : Ω → Contour}
-
-theorem corr_pos (hγ : γ ∈ Ioo (√2) 2) : 0 < Sk26t.corr γ ∧ Sk26t.corr γ < 1 := by
-  have h0 := pos_range hγ
-  have hs : 2 < γ ^ 2 ∧ γ ^ 2 < 4 := by
-    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-    exact ⟨by nlinarith [hγ.1, Real.sqrt_nonneg 2], by nlinarith [hγ.2, h0.1]⟩
-  refine ⟨neg_pos.2 (Real.cos_neg_of_pi_div_two_lt_of_lt ?_ ?_), ?_⟩
-  · nlinarith [Real.pi_pos]
-  · nlinarith [Real.pi_pos]
-  · have h := (correlation_mem h0).2.2
-    rwa [(correlation_mem h0).1] at h
-
-theorem expo_corr (hγ : γ ∈ Ioo (√2) 2) : expo (Sk26t.corr γ) = pIdx γ := by
-  have h0 := pos_range hγ
-  exact Lev.expo_eq ⟨by have := h0.1; positivity, by nlinarith [h0.1, h0.2]⟩
 
 /-- **The two forests of one coupled cone and curve.** -/
 theorem half_law (hγ : γ ∈ Ioo (√2) 2) (hσ : 0 < σ) (hC : Coupled γ P h ξ)
@@ -73,7 +56,7 @@ theorem half_law (hγ : γ ∈ Ioo (√2) 2) (hσ : 0 < σ) (hC : Coupled γ P h
     rwa [e] at h2
   have hSm : Sample γ σ P h ξ ℓ := ⟨hC, hσ, hZ, fun t => ((hℓ.adapted t).mono (𝓖.le t) le_rfl).aemeasurable, hclk, hgap⟩
   -- the decoder
-  obtain ⟨Ψ, hΨ, hdec⟩ := Sk26.n26_Tr7 γ hγ
+  obtain ⟨Ψ, hΨ, hdec⟩ := MoT.S26TR7.n26_Tr7 γ hγ
   have hdec' : Decodes γ P h ξ Ψ := ⟨hΨ, (hdec P h ξ hC).mono fun x hx a b hab => (hx a b hab).1⟩
   have hgood : ∀ᵐ x ∂P, GoodOne γ (h x) (quantumCurve γ (h x) (ξ x)) (path ℓ x) Ψ := by
     filter_upwards [hpath, hS.good, hclk, S02C9.invR_zero hS, S02C9.jumps hS, hdec'.reads] with x e a1 a2 a3 a4 a5

@@ -1,8 +1,7 @@
 import MoT.S26TR7B
 import MoT.S26FA
-import MoT.Pf.S19_N19_Ub
-import MoT.S04B3BB
-import MoT.Sec23Records
+import MoT.Pf.S23_T1
+import MoT.SkBDef
 
 /-!
 # 26.Tr7, part C: the candidates for the curve of a mark form a Borel relation
@@ -25,6 +24,16 @@ open MoT.Pf.S24_N10
 
 /-- The path of a mark, with real time. -/
 def ext (e : C(ℝ≥0, ℝ × ℝ)) : C(ℝ, ℝ × ℝ) := e.comp ⟨Real.toNNReal, continuous_real_toNNReal⟩
+
+structure Cand (M : ℕ) (Δ : ℝ) (Φ : ℚ → C(ℝ, ℝ × ℝ) → (ℚ × ℚ × ℚ → OnePoint ℂ)) (m : Mk) (β : C(ℝ≥0, Sph)) : Prop where
+  pos : 0 < m.2
+  mem : ∀ u, β u ∈ closure half
+  zero : β 0 = pole
+  stop : ∀ u, m.2 ≤ u → β u = pole
+  disk : DiskCurve m.2 0 m.2 (crv β)
+  fib : FibreBound M (ext m.1) 0 m.2 (crv β)
+  bal : IsBalanced (occ m.2 β)
+  recs : ∀ i d : ℚ, 0 < d → 0 < Δ + i → Δ + i + d < m.2 → SkB.recAt (Δ + i) d (crv β) = Φ d (SkB.incAt (Δ + i) d (ext m.1))
 
 abbrev Pt : Type := Mk × C(ℝ≥0, Sph)
 
@@ -127,6 +136,14 @@ theorem continuous_tm : Continuous fun q : Pt × I => tm q.1 q.2 := by
 theorem continuous_at_tm : Continuous fun q : Pt × I => q.1.2 (tm q.1 q.2) :=
   (by fun_prop : Continuous fun q : Pt × ℝ≥0 => q.1.2 q.2).comp (continuous_fst.prodMk continuous_tm)
 
+theorem closed_mem : IsClosed {x : Pt | ∀ u, x.2 u ∈ closure half} := by
+  simp only [ofPred_forall]
+  exact isClosed_iInter fun u => isClosed_closure.preimage (by fun_prop : Continuous fun x : Pt => x.2 u)
+
+theorem closed_onto : IsClosed {x : Pt | ∀ p ∈ closure half, ∃ v, x.2 (tm x v) = p} := by
+  simp only [ofPred_forall]
+  exact isClosed_iInter fun p => isClosed_iInter fun _ => closed_proj (isClosed_eq continuous_at_tm continuous_const)
+
 theorem closed_stop : IsClosed {x : Pt | ∀ u, x.1.2 ≤ u → x.2 u = pole} := by
   have e : {x : Pt | ∀ u, x.1.2 ≤ u → x.2 u = pole} = ⋂ u : ℝ≥0, {x : Pt | x.2 (x.1.2 + u) = pole} := by
     ext x
@@ -153,7 +170,69 @@ theorem meas_once : MeasurableSet {x : Pt | leb {t | t ≤ x.1.2 ∧ (x, t) ∈ 
     (measurableSet_le (by fun_prop) (by fun_prop)).inter meas_mult
   exact measurable_measure_prodMk_left (ν := leb) h (measurableSet_singleton 0)
 
+theorem meas_dense : MeasurableSet {x : Pt | ∀ p q : ℚ≥0, p < q → (q : ℝ≥0) < x.1.2 → ∃ r : ℚ≥0, p < r ∧ r < q ∧ x.2 r ∈ half} := by
+  have h : ∀ r : ℝ≥0, MeasurableSet {x : Pt | x.2 r ∈ half} := fun r =>
+    (isOpen_half.preimage (by fun_prop : Continuous fun x : Pt => x.2 r)).measurableSet
+  have h2 : ∀ q : ℝ≥0, MeasurableSet {x : Pt | q < x.1.2} := fun q => measurableSet_lt measurable_const (by fun_prop)
+  have e : {x : Pt | ∀ p q : ℚ≥0, p < q → (q : ℝ≥0) < x.1.2 → ∃ r : ℚ≥0, p < r ∧ r < q ∧ x.2 r ∈ half} =
+      ⋂ (p : ℚ≥0) (q : ℚ≥0) (_ : p < q), {x : Pt | (q : ℝ≥0) < x.1.2}ᶜ ∪ ⋃ (r : ℚ≥0) (_ : p < r ∧ r < q), {x : Pt | x.2 r ∈ half} := by
+    ext x
+    simp only [mem_ofPred_eq, mem_iInter, mem_union, mem_compl_iff, mem_iUnion, exists_prop, and_assoc, ← imp_iff_not_or]
+  rw [e]
+  exact MeasurableSet.iInter fun p => MeasurableSet.iInter fun q => MeasurableSet.iInter fun _ => (h2 q).compl.union
+    (MeasurableSet.iUnion fun r => MeasurableSet.iUnion fun _ => h r)
+
+theorem meas_bal : MeasurableSet {x : Pt | IsBalanced (occ x.1.2 x.2)} := by
+  have hev : Measurable fun q : Pt × ℝ≥0 => value (q.1.2 q.2) :=
+    Lib.N34_4.OfChordMeas.measurable_value.comp (by fun_prop : Continuous fun q : Pt × ℝ≥0 => q.1.2 q.2).measurable
+  have h : ∀ A : Set ℂ, MeasurableSet A → Measurable fun x : Pt => occ x.1.2 x.2 A := fun A hA => by
+    have e : (fun x : Pt => occ x.1.2 x.2 A) = fun x => leb (Prod.mk x ⁻¹' {q : Pt × ℝ≥0 | value (q.1.2 q.2) ∈ A ∧ q.2 ≤ q.1.1.2}) := by
+      funext x
+      unfold occ
+      rw [Measure.map_apply (measurable_val _) hA, Measure.restrict_apply' measurableSet_Iic]
+      rfl
+    rw [e]
+    exact measurable_measure_prodMk_left ((hev hA).inter (measurableSet_le (by fun_prop) (by fun_prop)))
+  have h2 := (h _ MeasurableSet.univ).div_const 2
+  exact (measurableSet_eq_fun (h _ (Complex.measurable_re measurableSet_Iio)) h2).inter
+    (measurableSet_eq_fun (h _ (Complex.measurable_im measurableSet_Iio)) h2)
+
 theorem measurable_ext : Measurable ext := ContinuousMap.measurable_iff_eval.2 fun t => by
   exact (by fun_prop : Continuous fun e : C(ℝ≥0, ℝ × ℝ) => e t.toNNReal).measurable
+
+theorem measurable_incAt (s d : ℝ) : Measurable (SkB.incAt s d) := ContinuousMap.measurable_iff_eval.2 fun t => by
+  exact (by fun_prop : Continuous fun z : C(ℝ, ℝ × ℝ) => z (s + max 0 (min t d)) - z (s + 0)).measurable
+
+theorem meas_recs (Δ : ℝ) {Φ : ℚ → C(ℝ, ℝ × ℝ) → (ℚ × ℚ × ℚ → OnePoint ℂ)} (hΦ : ∀ d, Measurable (Φ d)) :
+    MeasurableSet {x : Pt | (∀ u, x.2 u ∈ closure half) ∧
+      ∀ i d : ℚ, 0 < d → 0 < Δ + i → Δ + i + d < x.1.2 → SkB.recAt (Δ + i) d (crv x.2) = Φ d (SkB.incAt (Δ + i) d (ext x.1.1))} := by
+  classical
+  set Cl : Set Pt := {x | ∀ u, x.2 u ∈ closure half} with hCl
+  have hClm : MeasurableSet Cl := closed_mem.measurableSet
+  set c : Pt → ℝ → ℂ := fun x => if x ∈ Cl then crv x.2 else 0 with hc
+  have hcm : ∀ t, Measurable fun x => c x t := fun t => by
+    have e : (fun x => c x t) = fun x => if x ∈ Cl then crv x.2 t else 0 := by
+      funext x; simp only [hc]; split_ifs <;> rfl
+    rw [e]
+    exact Measurable.ite hClm (measurable_cayley.comp (by fun_prop : Continuous fun x : Pt => x.2 t.toNNReal).measurable) measurable_const
+  have hcc : ∀ x, Continuous (c x) := fun x => by
+    simp only [hc]; split_ifs with h
+    · exact continuous_crv h
+    · exact continuous_const
+  have h1 : ∀ i d : ℚ, MeasurableSet {x : Pt | SkB.recAt (Δ + i) d (c x) = Φ d (SkB.incAt (Δ + i) d (ext x.1.1))} := fun i d =>
+    measurableSet_eq_fun (Pf.S23_T1.measurable_intervalRec _ _ _ c hcm hcc)
+      ((hΦ d).comp ((measurable_incAt _ _).comp (measurable_ext.comp (by fun_prop : Measurable fun x : Pt => x.1.1))))
+  have h2 : MeasurableSet (Cl ∩ ⋂ (i : ℚ) (d : ℚ), {x : Pt | 0 < d → 0 < Δ + i → Δ + i + d < x.1.2 →
+      SkB.recAt (Δ + i) d (c x) = Φ d (SkB.incAt (Δ + i) d (ext x.1.1))}) := by
+    refine hClm.inter (MeasurableSet.iInter fun i => MeasurableSet.iInter fun d => ?_)
+    simp only [imp_iff_not_or, ofPred_or]
+    refine (MeasurableSet.const _).union ((MeasurableSet.const _).union (MeasurableSet.union ?_ (h1 i d)))
+    exact (measurableSet_lt measurable_const (by fun_prop : Measurable fun x : Pt => (x.1.2 : ℝ))).compl
+  convert h2 using 1
+  ext x
+  simp only [mem_ofPred_eq, mem_inter_iff, mem_iInter]
+  refine and_congr_right fun hx => ?_
+  have : c x = crv x.2 := by simp only [hc]; rw [ite_eq_left (show x ∈ Cl from hx)]
+  rw [this]
 
 end MoT.S26TR7

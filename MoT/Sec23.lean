@@ -1,4 +1,4 @@
-import MoT.SfcCone
+import MoT.SfcConeDef
 
 /-!
 # 23.T10: each intrinsic half is one Borel function of its own increments (statements)

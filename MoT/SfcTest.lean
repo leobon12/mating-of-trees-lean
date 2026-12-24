@@ -1,6 +1,6 @@
 import IGBlueprint.S36Jordan
 import IGBlueprint.Lib.N72_2FinFrh
-import MoT.SfcCone
+import MoT.SfcConeDef
 
 /-!
 # Tests of the words of SFC: the functions chosen by `epsilon` exist, the setting is not empty

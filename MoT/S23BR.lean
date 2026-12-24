@@ -1,6 +1,5 @@
+import MoT.S17BRF
 import MoT.Pf.S23_T2
-import MoT.Pf.S17_N17_3
-import MoT.S17BRA
 
 /-!
 # S23BR: 23.T2 for the curve in quantum time
@@ -118,5 +117,38 @@ theorem once_of {c : Contour} (hc : MoT.S17BR.Timed c) (t : ℝ) (h : (clocked v
   have h5 := h3 (s - t) (by rw [← h1, add_sub_cancel, hs, sub_self])
   have h6 : s - t = 0 := σ.injective (h5.trans h4.symm)
   exact sub_eq_zero.1 h6
+
+/-- A prescribed quantum time is almost surely the only visit of its point. -/
+theorem ae_once (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour) (hC : Coupled γ P h ξ) (t : ℝ) :
+    ∀ᵐ x ∂P, (quantumCurve γ (h x) (ξ x)).η ⁻¹' {(quantumCurve γ (h x) (ξ x)).η t} = {t} := by
+  have := hC.prob
+  filter_upwards [MoT.S17BR.coupled_timed hγ hC, MoT.S17BR.n17_6_curve γ hγ P h ξ hC (fun _ => t) aemeasurable_const (indepFun_const_left _ _)
+    (fun c => c.atMark 0) (MoT.Pf.S17_N1.n17_1_once γ hγ 0)] with x h1 h2
+  obtain ⟨hc, σ, h0, hσ⟩ := h1
+  exact once_of ⟨_, σ, hc, h0, hσ⟩ t h2
+
+theorem n23_T2_labels (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour) (hC : Coupled γ P h ξ)
+    {ι : Type} [Countable ι] (q : ι → ℝ) (hq : DenseRange q) :
+    ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+      (∀ i, η.η ⁻¹' {η.η (q i)} = {q i}) ∧
+        ∀ a b, a < b → (∀ i, q i ∈ Ioo a b → η.η (q i) ∈ interior (η.interval a b)) ∧
+          interior (η.interval a b) ⊆ closure ((fun i => η.η (q i)) '' {i | q i ∈ Ioo a b}) := by
+  filter_upwards [n23_T2 γ hγ P h ξ hC, ae_all_iff.2 fun i => ae_once γ hγ P h ξ hC (q i),
+    MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x h1 h2 h3
+  have hcont : Continuous (quantumCurve γ (h x) (ξ x)).η := h3.2.1.1
+  dsimp only at h1 ⊢
+  refine ⟨h2, fun a b hab => ⟨fun i hi => ?_, ?_⟩⟩
+  · rw [(h1.1 a b hab).2.2.2.2.1]
+    have key : ∀ t, (quantumCurve γ (h x) (ξ x)).η t = (quantumCurve γ (h x) (ξ x)).η (q i) → t = q i := fun t ht =>
+      (Set.ext_iff.1 (h2 i) t).1 ht
+    rintro (⟨t, ht, e⟩ | ⟨t, ht, e⟩)
+    · exact absurd (key t e ▸ ht : q i ≤ a) (not_le.2 hi.1)
+    · exact absurd (key t e ▸ ht : b ≤ q i) (not_le.2 hi.2)
+  · have h4 : Icc a b ⊆ closure (Ioo a b ∩ range q) := by
+      rw [← closure_Ioo hab.ne]
+      exact closure_minimal (hq.open_subset_closure_inter isOpen_Ioo) isClosed_closure
+    refine interior_subset.trans ((image_mono h4).trans ((image_closure_subset_closure_image hcont).trans (closure_mono ?_)))
+    rintro _ ⟨_, ⟨ht, i, rfl⟩, rfl⟩
+    exact ⟨i, ht, rfl⟩
 
 end MoT.S23BR
