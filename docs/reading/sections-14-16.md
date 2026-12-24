@@ -53,7 +53,7 @@ Notation: k = γ², 0 < w < k/2, ρ = w−2, β = w/γ, c = γ/2−β, **p = 2w/
 | P3 | (contactbound) | proved only for s < min I/4 | enlarge the constant (the text says so) |
 | P4 | 15.1 | identities hold "for almost every x", the array has countably many indices | fix a countable determining class first, then one null set |
 | P5 | 15.1 | with ξ the total force is below −2: no law after the hit is defined | the law is a law of *stopped* paths; say so in the statement |
-| P6 | 15.4 | "cut from opening to closing" for a chain: the conditional law is a product over countably many beads | state it as a kernel on chains (`rawDecorated` of WORDS) |
+| P6 | 15.4 | "cut from opening to closing" for a chain: the conditional law is a product over countably many beads | state it as a kernel on chains |
 | P7 | 16.1 | the order is that of P*, opposite to inward capacity | fix one direction (from 0 to ∞) in the statement; see 4.2 |
 | P8 | 16.1 (ii) | "homeomorphism of the open time line" uses that no interval of times lies in contacts | separate clause in C3 |
 
@@ -166,7 +166,7 @@ The drift of dN/N is (−2 − (8−2k)/k + 8/k)/X² = 0, so dN/N = (4γ/(kX)) d
 **A4. Records of a chain.** *~900, medium.*
 *Statement.* For a chain with infinite left length and finite prefixes let B_L be the list of all beads whose left prefix is < L, complete with field and both banks, and the prefixes. (The contacts have length 0, because the field is independent of the curve; so prefixes are real lengths from the root.) Then: B_L is Borel; B_L is a function of B_{L'} for L < L'; the chain is a function of (B_1,B_2,…). If a simple path from 0 in ℍ has a negative real contact z with ν([z,0]) ≥ L+1, then B_L is a Borel function of the path up to z and the field in any half-disk containing that piece.
 *Proof.* Later beads cannot start before z (order of contacts, no mass on contacts). A bead before z is a Jordan domain bounded by the path and a real interval, so it lies in the half-disk by the maximum principle.
-*Uses.* words `Chain`, `Bead` (WORDS), 5.x. *IG.* order of real contacts of a simple chord (deterministic).
+*Uses.* words `Chain`, `Bead`, 5.x. *IG.* order of real contacts of a simple chord (deterministic).
 
 **A5. Zoom with the arm.** *~1200, hard.*
 *Statement.* In the experiment 𝒫' of 2.1, for every L the law of B_L of the chain with field h+b tends in total variation, as b → ∞, to the law of B_L under P_w.
@@ -268,7 +268,7 @@ Order: A1 → A2 → A3; A4; A6(a–c); then A5, A6(d) → B1 → {B2 → B3, B4
 
 | Word | Proposal |
 |---|---|
-| chain | `Chain (Bead γ)` of WORDS: countable, ordered by labels, only the order counts. A thick or critical wedge is a chain with one bead |
+| chain | `Chain (Bead γ)` of the draft of the surfaces: countable, ordered by labels, only the order counts. A thick or critical wedge is a chain with one bead |
 | left/right bank | in (ℍ;0,∞): negative/positive ray. For the *incoming* chain of A5 the real interval (0,x) is the **left** bank |
 | prefix, record B_L | prefix of a bead = total left length of all earlier beads; B_L as in A4. σ-algebra: that of lists of beads with labels |
 | inner bank, outer bank | inner = on the interface; outer = on the boundary of the ambient wedge |

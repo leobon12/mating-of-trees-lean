@@ -275,7 +275,7 @@ The clockwise coordinate from the root on the disk r is h for side L and l_r - h
 - **Forested wedge of weight W ≥ 0**: triple (wedge of weight W, side of the bank, independent forested line). W = 0: no bead, only the line. Doubly forested: two independent forests. Glued by length on the closed bank, residual points of a thin bank included.
 - **Inward, outward**: outward is from the tip 0 (opening) to ∞. The critical chord of 27.6 is inward, the counterflow line of 28.1 outward. Never write "chord" without the direction.
 - **Determines**: a Borel map R with R(observation) = object a.s.; `IGBlueprint.Recovers`.
-- **Independent chords in the beads**: product law *given* the wedge. `rawDecorated` in WORDS.md.
+- **Independent chords in the beads**: product law *given* the wedge. `rawDecorated` in the draft of the surfaces.
 - **τ** has two meanings: τ_x from time 0, τ_r(h) from the jump r. **F**: the set of ancestor-free times; **F_t**: the image η([t,∞)). **k**: γ²; the edition uses the same letter. Use different names in Lean.
 - **Natural time**: the local time with E e^{-λX_t} = e^{tλ^p}. The *same* constant on both sides. Every other normalization multiplies both clocks by one factor.
 
