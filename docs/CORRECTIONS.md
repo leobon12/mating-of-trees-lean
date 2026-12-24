@@ -46,3 +46,17 @@ lies in contacts" separately).
 Two shorter ways are proposed, **not yet read by a second person**: 15.4 without Section 14, by choosing the contact by
 the local time of the driver (report, 2.1); 16.1 from the pair of rays of nodes 74.0 and 77.1 (report, 2.4). The proofs
 of the text are right and remain the fallback. Lines 433 to 760 of part 22 are not needed, because node 76.6 is proved.
+
+## Section 23 (group L, 24 December)
+
+All six statements are true as written, for all 0 < k < 4. Eight gaps, all repaired in the report; none touches a
+statement. The two that matter for the plan:
+
+| Place | What | Repair |
+|---|---|---|
+| 23.1 | uses 20.1 for a fact of Imaginary Geometry, and so would wait for Sections 18 to 20 | short proof without quantum lengths (report, G1): 23.1 can begin at once |
+| 23.3 | needs local removability of the frontiers (12.1); the source quoted for it lies in node 76.4, which is not proved | 12.1 has to be proved here in the local form, for every open patch, with the induction over finite unions (report, G2) |
+
+23.4 to 23.6 serve only the last sentence of Remark 1.12 of the paper and are used by nothing else. 23.5 and 23.6 rest
+on the theorem of Lawler and Rezaei on the Minkowski content of SLE, of which nothing is in a library. Proposal of
+the reader: leave out 23.5 and 23.6; 23.4 last, if at all. Open.
