@@ -1,7 +1,8 @@
 import MoT.LevRegen
+import MoT.LevCone
 
 /-!
-# Section 2: the forms of 2.B6 and 2.B7 which later sections use (statements; the proofs are open)
+# Section 2: the forms of 2.B6, 2.B7 and 2.C7 which later sections use (statements; the proofs are open)
 
 ## 2.B6 (a) to (d): what the note adds to Lemma 2.1
 
@@ -33,6 +34,18 @@ What the rows which use 2.B7 take from it:
   marking theorem (2.B1b), so the "further version with a marked point process" of the notes is not stated.
 Not part of 2.B7: that `F` is Lebesgue null and `T_v` the sum of the lifetimes (2.B3/2.B5, 32.L5), and independence of
 the marks after a label from the past (from `IsRegen.restart` at `T_v`).
+
+## 2.C7: simultaneous records
+
+`docs/reading/sections-01-02.md`, node C7; `θ > π/2`, that is `0 < ρ < 1`. `F_* = simMin (path Z ω)`.
+
+Typed already and not repeated: (a) that `(F_*, Z)` satisfies `IsRegen`, with the index `1 - p/2`, is `MoT.Lev.simMin_regen`
+(`drafts/MoT/LevRecord.lean`); it contains: a.s. `F_*` is closed, contains `0` and is unbounded.
+
+* `isClosed_simMin`: (a) `F_*` is closed for every continuous path.
+* `simMin_no_isolated`: (b) a.s. no point of `F_*` is isolated.
+* `simMin_zero_lim`: (c) a.s. `0` is a limit of points of `F_* ∩ (0,∞)`.
+* `simMin_lim_stopping`: (c) the same after every finite stopping time `S`, for the increments from `S`.
 -/
 
 set_option autoImplicit false
@@ -137,3 +150,29 @@ theorem lemma_2_2_cadlagPath {P : Measure Ω} [IsProbabilityMeasure P] [NormedSp
   sorry
 
 end MoT.Lev
+
+namespace MoT.Sec2C7
+
+open MoT.Lev
+
+theorem isClosed_simMin {z : ℝ≥0 → ℝ × ℝ} (hz : Continuous z) : IsClosed (simMin z) := by
+  sorry
+
+variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {σ ρ : ℝ} {Z : ℝ≥0 → Ω → ℝ × ℝ}
+
+theorem simMin_no_isolated (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) (hZ : IsPlanarBM σ ρ Z P) :
+    ∀ᵐ ω ∂P, ∀ t ∈ simMin (path Z ω), ∀ ε : ℝ≥0, 0 < ε →
+      ∃ u ∈ simMin (path Z ω), u ≠ t ∧ u < t + ε ∧ t < u + ε := by
+  sorry
+
+theorem simMin_zero_lim (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) (hZ : IsPlanarBM σ ρ Z P) :
+    ∀ᵐ ω ∂P, ∀ ε : ℝ≥0, 0 < ε → ∃ u ∈ simMin (path Z ω), 0 < u ∧ u < ε := by
+  sorry
+
+theorem simMin_lim_stopping (hσ : 0 < σ) (hρ : 0 < ρ ∧ ρ < 1) (hZ : IsPlanarBM σ ρ Z P)
+    {𝓕 : Filtration ℝ≥0 mΩ} (h𝓕 : IsIncrFilt 𝓕 Z P)
+    (S : Ω → ℝ≥0) (hS : IsStoppingTime 𝓕 fun ω => (S ω : WithTop ℝ≥0)) :
+    ∀ᵐ ω ∂P, ∀ ε : ℝ≥0, 0 < ε → ∃ u ∈ simMin (fun t => Z (S ω + t) ω - Z (S ω) ω), 0 < u ∧ u < ε := by
+  sorry
+
+end MoT.Sec2C7
