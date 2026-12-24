@@ -115,6 +115,11 @@ both groups. It is version 27 of the proof, in the state of 15 December 2026, wi
 It has been checked by AI reviewers only. Where the formalization finds a gap or an error, the correction goes into
 the text and into [`docs/CORRECTIONS.md`](docs/CORRECTIONS.md).
 
+## Two statements of *Imaginary Geometry*
+
+The folder [`MoTWeld/`](MoTWeld) has the proofs of two statements of *Imaginary Geometry* II to IV, 76.2 and 76.3, on the welding of quantum
+surfaces along a whole-plane curve. They use this library, so they stand here; nothing in `MoT/` uses them.
+
 ## What it builds on
 
 These libraries are imported. No file of them is copied here.

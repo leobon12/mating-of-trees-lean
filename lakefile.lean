@@ -15,3 +15,8 @@ require ig_blueprint from git
 @[default_target]
 lean_lib MoT where
   globs := #[.submodules `MoT]
+
+/-- Statements 76.2 and 76.3 of *Imaginary Geometry* II to IV, proved with the help of `MoT`. -/
+@[default_target]
+lean_lib MoTWeld where
+  globs := #[.submodules `MoTWeld]
