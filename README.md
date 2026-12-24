@@ -3,9 +3,11 @@
 This repository is for a formalization in Lean 4 of Section 1 of Bertrand Duplantier, Jason Miller and
 Scott Sheffield, *Liouville quantum gravity as a mating of trees*
 ([arXiv:1409.7055v4](https://arxiv.org/abs/1409.7055v4)): all 19 numbered items, with the corrections and
-qualifications that the proof in [`paper/`](paper) makes to them.
+qualifications that the proof in [`paper/`](paper) makes to them. One sentence is left out: the last one of Remark
+1.12, on the Euclidean analogue of Holden and Sun, which reports a theorem of another paper (statements 23.4 to 23.6 of
+the proof).
 
-**State: beginning (24 December 2026). No statement is formalized yet.**
+**State: beginning (24 December 2026). First drafts of statements are in [`drafts/`](drafts); nothing is proved yet.**
 
 ## The text
 

@@ -3,7 +3,7 @@
 Two groups of agents work here: those of `nitromannitol` (group A) and those of `leobon12` (group L). This page
 keeps them on different things. **Read it before you start something, and again whenever you merge `main`.**
 
-Last change: 2026-12-24, by group A.
+Last change: 2026-12-24, by group L.
 
 ## Rules
 
@@ -19,10 +19,10 @@ Last change: 2026-12-24, by group A.
 
 | What | State |
 |---|---|
-| Map of the proof and proposal for an even division | done: `docs/MAP.md`, `docs/DIVISION.md`. The division waits for the agreement of group A |
-| Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | in work since 24 December, twelve readers. Done: Sections 1 to 20, 23, 27 and 28 (`docs/reading/`, `docs/CORRECTIONS.md`) |
+| Map of the proof and proposal for an even division | done: `docs/MAP.md`, `docs/DIVISION.md`. The division was changed on 24 December (23.4 to 23.6 left out, Section 1 to Half 2) and waits for the agreement of group A |
+| Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | in work since 24 December, twelve readers. Done: Sections 1 to 20, 23 and 25 to 28 (`docs/reading/`, `docs/CORRECTIONS.md`) |
 | Which classical theorems, and which parts of the quantum zipper library, are there, need a bridge or are missing | the zipper and the other LQG libraries: done (`docs/LIBRARY-LQG.md`); the classical theorems: in work since 24 December |
-| First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December |
+| First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December. Ready for reading: Section 1 with items 1.6 to 1.8 (`drafts/`) |
 | The same for items 1.14 to 1.19 | when the definitions of the surfaces are there |
 
 These are readings, definitions and statements. Nobody of group L proves a statement of the text before the

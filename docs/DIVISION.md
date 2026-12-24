@@ -1,4 +1,19 @@
-# Proposal: dividing the proof between the two groups
+# Dividing the proof between the two groups
+
+> **Change of 24 December.** The last sentence of Remark 1.12 (the Euclidean analogue of Holden and Sun) is **left out of the
+> project** by decision of the user of group L. With it go **23.4, 23.5 and 23.6** and the text between them; nothing
+> else in the proof uses them. To keep the halves even, **Section 1 moves to Half 2**.
+>
+> | | Half 1: §§3–16, 28–35 | Half 2: §§1, 2, 17–27 without 23.4–23.6 |
+> |---|---:|---:|
+> | numbered statements | 50 | 45 |
+> | **expected effort** | **8030** | **7895** |
+> | items of the introduction | 1.1–1.5, 1.16–1.19 | 1.6–1.15 |
+>
+> The text now has 95 statements to prove. 24 items cross the border: 11.6 no longer does, because only 23.5 used it. If the balance turns out
+> wrong, 32.1 (effort 259) can still move. The rest of this page is the first proposal, with the counts from before the change.
+
+# First proposal
 
 **In short.** We propose to cut the text into two halves of equal expected effort:
 

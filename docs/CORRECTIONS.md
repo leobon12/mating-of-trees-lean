@@ -58,8 +58,9 @@ statement. The two that matter for the plan:
 | 23.3 | needs local removability of the frontiers (12.1); the source quoted for it lies in node 76.4, which is not proved | 12.1 has to be proved here in the local form, for every open patch, with the induction over finite unions (report, G2) |
 
 23.4 to 23.6 serve only the last sentence of Remark 1.12 of the paper and are used by nothing else. 23.5 and 23.6 rest
-on the theorem of Lawler and Rezaei on the Minkowski content of SLE, of which nothing is in a library. Proposal of
-the reader: leave out 23.5 and 23.6; 23.4 last, if at all. Open.
+on the theorem of Lawler and Rezaei on the Minkowski content of SLE, of which nothing is in a library. **Decided on 24 December: 23.4, 23.5 and
+23.6 are left out of the project.** The rest of Remark 1.12 (the values at the multiples of 1/n are enough in the
+limit) stays; it comes out of the proof of 23.3.
 
 ## Sections 7 to 10 (group L, 24 December)
 
@@ -112,3 +113,18 @@ All seven statements and the running text are true as written, for all k in (0,4
 
 Three shorter ways, **not yet read by a second person**: 17.1 by an exact identity; 18.2 from nodes 27.5 and 28.2; 20.1
 without an abstract tree.
+
+## Sections 25 and 26 (group L, 24 December)
+
+All six statements and the running text are true as written, for 2 < k < 4. Eleven gaps, all repaired in the report;
+none changes a statement that is used later. Two of them ask other sections for a statement:
+
+| Where | What has to be stated |
+|---|---|
+| Section 23 | the increments of (L, R) determine the record of an interval for almost every start, with relative labels; so far this stands only inside the proof of 23.3 |
+| Section 22 | the decomposition into beads at all rational times at once |
+
+The half of 25.1 inside the half-plane (the reversed filling is the critical chord with independent fillings put in) was
+proved in Lean from nodes 48.5, 49.4, 51.3 and 68.3 as a test. 25.3 and the visits to a bank are used by nothing. 25.4 and the
+estimate at the end of the excursion in Section 26 can be replaced by shorter arguments (report, part 2), **not yet read
+by a second person**; the text is the fallback.

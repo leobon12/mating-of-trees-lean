@@ -63,7 +63,7 @@ The chain counts only explicit references by number. References of the kind "by 
 | 28.1 (DMS 1.16) | 75 | 8170 |
 | 35.2 (DMS 1.18, 1.19) | 86 | 9596 |
 
-**Loose ends.** Nothing later uses 1.3, 22.2, 23.6, 25.3, 28.2 and 35.2. All of these are DMS items except 25.3, which corrects a remark standing after DMS 1.13; 2.5 is used only by it. The block 23.4–23.6 (560 lines of proofs) serves only the extra parts of DMS 1.12 and can wait to the end.
+**Loose ends.** Nothing later uses 1.3, 22.2, 23.6, 25.3, 28.2 and 35.2. All of these are DMS items except 25.3, which corrects a remark standing after DMS 1.13; 2.5 is used only by it. The block 23.4–23.6 (560 lines of proofs) serves only the last sentence of DMS 1.12. **It is left out of the project** (24 December).
 
 ## 2. Table of all 98 numbered statements
 
@@ -243,9 +243,9 @@ No numbered statement.
 | 23.1 | Every curve interval image of diameter D contains a disk of radius D^{5/4}/C, C with all moments | 20.1 | 3 | IG4:locality of the graph ed.15474-15505,18680-18687,19177-19223,23065-23142 | 164 | 4 |
 | 23.2 | Expected sum of (diam/capacity)^3 over a partition tends to zero | 3.2, 23.1 | 4 | – | 63 | 1 |
 | 23.3 | Z determines curve and field up to rotation; each half from its own path (DMS 1.11), with counterexample **[DMS 1.11 1.12]** | 3.3, 19.1, 19.2, 21.2, 23.2 | 4, 5, 17, 22 | CL:Efron-Stein (proved), area theorem | 256 | 1 |
-| 23.4 | In Euclidean area time the two closed relations determine the curve up to rotation (part of DMS 1.12) **[DMS 1.12]** | 20.1, 21.2, 23.1 | 3, 17 | – | 226 | 1 |
-| 23.5 | LQG chaos on Minkowski content of the chord = constant times quantum length | 3.1, 11.1, 11.6, 12.1 | 3, 11, 18 | CL:Lawler-Rezaei Minkowski content (Thms 1.1, 3.1, Prop 3.3) | 121 | 1 |
-| 23.6 | The pair of Minkowski lengths of Holden-Sun is continuous and determines the curve (part of DMS 1.12) **[DMS 1.12]** | 12.1, 18.1, 20.1, 23.4, 23.5 | 3, 4, 17, 18, 20, 23 | IG4:ed.18153ff,18680-19026 | 213 | 0 |
+| 23.4 | **LEFT OUT.** In Euclidean area time the two closed relations determine the curve up to rotation (part of DMS 1.12) **[DMS 1.12]** | 20.1, 21.2, 23.1 | 3, 17 | – | 226 | 1 |
+| 23.5 | **LEFT OUT.** LQG chaos on Minkowski content of the chord = constant times quantum length | 3.1, 11.1, 11.6, 12.1 | 3, 11, 18 | CL:Lawler-Rezaei Minkowski content (Thms 1.1, 3.1, Prop 3.3) | 121 | 1 |
+| 23.6 | **LEFT OUT.** The pair of Minkowski lengths of Holden-Sun is continuous and determines the curve (part of DMS 1.12) **[DMS 1.12]** | 12.1, 18.1, 20.1, 23.4, 23.5 | 3, 4, 17, 18, 20, 23 | IG4:ed.18153ff,18680-19026 | 213 | 0 |
 
 **§24 The disk limit at a simultaneous record** (10 statements; 1158 lines of proofs; 125 lines of argument outside statements)
 
