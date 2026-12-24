@@ -51,7 +51,7 @@ Section 16, need not be formalized; only its conclusion is used later.
 
 ## Limits
 - The states are those of commit 5d4676e78f37 of Imaginary-Geometry-dev. Its full build is still to come; on `main`
-  345 nodes are proved at the moment.
+  356 nodes are proved since 24 December, 07:18 UTC.
 - The table was made by reading. No use in the text was compiled against a lemma. "Lemma" means: a reader found a proved
   statement that says what the place needs; the hypotheses were not all compared a second time.
 - "With work" is the judgement of one reader; no size is estimated.

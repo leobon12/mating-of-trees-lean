@@ -40,6 +40,12 @@ is still to be frozen. The names are those of the reports in `docs/reading/`.
 | What | State |
 |---|---|
 | What the *Imaginary Geometry* library gives at each of the 179 places where the text rests on it: [`LIBRARY-IG.md`](LIBRARY-IG.md), table [`LIBRARY-IG.tsv`](LIBRARY-IG.tsv) | done 24 December, by reading; nothing compiled for it |
+| Script that finds every definition a frozen statement uses and reports a change of any of them | in work since 24 December |
+| Second reading, by two readers, of the drafts in `drafts/`: Section 1 with items 1.6 to 1.8, then the probabilistic part, before they are frozen | in work since 24 December |
+| Second reading of the shorter ways in our half: 17.1, 18.2, 20.1, and those in Sections 25 and 26 | in work since 24 December |
+| Reading of the definitions of the surfaces, before they are frozen | when the draft is there |
+
+No proof of group A is started yet: they start when the last commit of *Imaginary Geometry* is on its `main`.
 
 ## Changes of statements
 
