@@ -2,6 +2,7 @@ import MoT.SfcCone
 import MoT.Pf.S17_N17_3
 import IGBlueprint.Lib.CurveMeasCore
 import IGBlueprint.Lib.N1_2Restart
+import MoT.Pf.S18_main
 
 /-!
 # Node 19.N19.8, the density clause
@@ -195,7 +196,7 @@ theorem n19_8_dense (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω �
           let B := walk (γ ^ 2) η (e.sign * s) i
           let m := B.merger (walk (γ ^ 2) η 0 i)
           Icc 0 m.1 ⊆ closure {a ∈ Icc 0 m.1 | B.run a ∈ V} := by
-  have hG := (lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
+  have hG := (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
   filter_upwards [hG, hB, MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC] with x G hBx hclk
   intro η e V hV i
   obtain ⟨-, hproper, hsurj, -, -, -⟩ := hclk
@@ -343,7 +344,7 @@ theorem walk_dense (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [MeasurableSpac
       ∀ᵐ s : ℝ, 0 < s → pt (η.η (e.sign * s)) ∈ V →
         let B := walk (γ ^ 2) η (e.sign * s) i
         Dense {u : unitInterval | (B.part 0 (B.merger (walk (γ ^ 2) η 0 i)).1).rep u ∈ V} := by
-  have hG := (lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
+  have hG := (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1
   filter_upwards [n19_8_dense γ hγ P h ξ hC hB, hG] with x hx G
   intro η e V hV i
   have G' : ∀ᵐ t : ℝ, GoodWalks γ (h x) η (markTimes η (fun _ => 0) ∪ range (fun _ : ℕ => (0 : ℝ)) ∪

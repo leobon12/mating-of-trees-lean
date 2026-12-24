@@ -1,5 +1,5 @@
 import MoT.Pf.S19_N1b
-import MoT.Anc16Def
+import MoT.Sec19N1
 
 /-!
 # 19.N19.1: the two root walks cut the cone into two independent chains of weight `2 - k/2`
@@ -14,28 +14,6 @@ noncomputable section
 
 open MeasureTheory ProbabilityTheory Set Filter Topology IGBlueprint
 open scoped NNReal ENNReal Real Classical
-
-namespace MoT.S19
-
-open MoT MoT.Sfc MoT.Anc
-
-/-- The field of the cone with the two root walks: the walk from `0` to `∞` of the colour `left` is
-the curve `0`, of the colour `right` the curve `1`. -/
-def rootWalls (γ : ℝ) (h : PlaneField) (c : Contour) : Dec ⊤ 2 :=
-  (h, ![walk (γ ^ 2) c 0 .left, walk (γ ^ 2) c 0 .right])
-
-/-- The walls of the half `e`: the banks of the past half carry the colours exchanged. -/
-def halfWalls (e : Side) (c : Fin 2 → Curve) (s : Side) : Curve := c (sideOf (e.select s.opp s))
-
-/-- `d` lists the pieces of the half `e` of the plane cut along the two walks. -/
-def IsHalfCut (γ : ℝ) (q : Dec ⊤ 2) (e : Side) (d : CutData) : Prop :=
-  d.Of γ planeRegion (halfWalls e) (RawChain.single q)
-
-/-- The half `e` as an ordered chain of surfaces. -/
-def halfChain (γ : ℝ) (e : Side) (q : Dec ⊤ 2) : Chain (Bead γ) :=
-  cut γ planeRegion (halfWalls e) (RawChain.single q)
-
-end MoT.S19
 
 namespace MoT.Pf.S19_N1
 

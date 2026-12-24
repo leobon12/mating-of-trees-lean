@@ -1,6 +1,7 @@
 import MoT.Pf.S18_N8b
 import MoT.Pf.S17_N17W
 import MoT.Pf.S17_N7b
+import MoT.Pf.S17_N17_3
 
 /-!
 # 18.N18.8: each walk from a mark or a typical time is locally injective inside `(0, 1)`
@@ -406,7 +407,7 @@ theorem n18_8 {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) (hγ : γ ∈ Ioo 0 2)
       (Measure.quasiMeasurePreserving_snd (μ := μ)).ae (S17_N17_2.ae_md (flowing_sq hγ))
     have h2 : ∀ᵐ p ∂Q, AreaReadings γ (restrictField deletedPlane p.1) :=
       (Measure.quasiMeasurePreserving_fst (ν := curveLaw γ)).ae (hcone'.mono fun _ hg => hg.1)
-    filter_upwards [quantum_clock γ hγ Q Prod.fst Prod.snd hCQ, h1, h2, hbad] with p hp h1 h2 h3
+    filter_upwards [MoT.Pf.S17_N17_3.quantum_clock γ hγ Q Prod.fst Prod.snd hCQ, h1, h2, hbad] with p hp h1 h2 h3
     obtain ⟨ht, -, -, -, -, τ, hτ, hτ0, hc⟩ := hp
     exact ⟨h1, ht, ⟨τ, hτ, hτ0, hc⟩, h2, h3⟩
   have hcalm : ∀ᵐ p ∂Q, Calm γ p.2 ∧ ∀ k, Calm γ (reroot p.2 (p.2.through (z k))) :=

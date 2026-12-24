@@ -1,5 +1,6 @@
 import MoT.Pf.S19_N19_8c
 import IGBlueprint.Lib.N10_7Later
+import MoT.Pf.S18_main
 
 /-!
 # Node 19.N19.8, the clause (N)
@@ -37,7 +38,7 @@ def PiecesApart (γ : ℝ) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω →
 lemma ae_good_zero (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
     (hC : Coupled γ P h ξ) :
     ∀ᵐ x ∂P, ∃ S : Set ℝ, (0 : ℝ) ∈ S ∧ GoodWalks γ (h x) (quantumCurve γ (h x) (ξ x)) S := by
-  have h1 := (lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 0).1
+  have h1 := (MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 0).1
   filter_upwards [h1] with x hx
   obtain ⟨s, hs⟩ := hx.exists
   exact ⟨_, Or.inl (Or.inr ⟨0, rfl⟩), hs⟩

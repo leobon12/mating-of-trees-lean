@@ -1,6 +1,8 @@
 import MoT.Pf.S19_N19_8f
 import MoT.Pf.S19_N1c
 import MoT.Sec19N3
+import MoT.Pf.S19_N19_3
+import MoT.Pf.S19_N19_3w
 
 /-!
 # 19.N19.8, the clauses (N) and (E), from the earlier rows
@@ -139,7 +141,7 @@ lemma pieces_apart (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω �
 /-- 19.N19.3 gives that the curve stays in the closed block between two visits. -/
 lemma block_stays (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour)
     (hC : Coupled γ P h ξ) : ∀ᵐ x ∂P, BlockStays (quantumCurve γ (h x) (ξ x)) := by
-  filter_upwards [MoT.S19.n19_3_blocks γ hγ P h ξ hC 0] with x hx
+  filter_upwards [MoT.Pf.S19_N19_3w.n19_3_blocks γ hγ P h ξ hC 0] with x hx
   intro e U hU s₁ s₂ s h1 h1U h2 h2U hs
   have h3 := ((hx e).1 U hU).2.1 s₁ ⟨h1, by rwa [zero_add]⟩ s₂ ⟨h2, by rwa [zero_add]⟩ s hs
   rwa [zero_add] at h3

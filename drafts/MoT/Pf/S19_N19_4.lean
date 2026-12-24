@@ -6,6 +6,7 @@ import MoT.Pf.S17_N17_3
 import MoT.SrfCut
 import IGBlueprint.CounterBands
 import IGBlueprint.Lib.N19_2Geo
+import MoT.Pf.S18_main
 
 /-!
 # Node 19.N19.4, first half: the walk in the chart of a block
@@ -23,7 +24,7 @@ before the merger)."
   `x_i(u)`. It is the identification of the walk with the ray of the field recovered from the filling.
   `walkArc_of` derives it from the statement of `walk_arc`.
 
-The deterministic core is `walk_good`: the conclusion at one good time of one good realization.
+The deterministic core is `walk_core`: the conclusion at one good time of one good realization.
 
 Also used, from the files of the model: `lemma18_1` (through `GoodWalks`), `n17_1_balls`, `quantum_clock`.
 
@@ -330,8 +331,8 @@ theorem of_mem_opp {c : Contour} (hsur : Function.Surjective c.η) {e : Side} {s
 
 /-! ### One good time -/
 
-/-- **19.N19.4, first half, at one good time.** -/
-theorem walk_good (γ : ℝ) {h : PlaneField} {c : Contour} (hc : c.proper) (hsur : Function.Surjective c.η)
+/-- **19.N19.4, first half, at one good time.** The arc is asked for only where it is used, under `Q`. -/
+theorem walk_core (γ : ℝ) {h : PlaneField} {c : Contour} (hc : c.proper) (hsur : Function.Surjective c.η)
     (reg : ∀ t e, halfImage c t e = closure (interior (halfImage c t e)))
     {S : Set ℝ} (hG : GoodWalks γ h c S) (h0S : (0 : ℝ) ∈ S) (e : Side) {s : ℝ} (hs : 0 < s) (hsS : e.sign * s ∈ S)
     (stays : ∀ U, IsComp (onSphere (win (halfImage c 0 e))) U →
@@ -349,7 +350,7 @@ theorem walk_good (γ : ℝ) {h : PlaneField} {c : Contour} (hc : c.proper) (hsu
     (τrun : ∀ r, 0 ≤ r → τ r ∈ unitInterval ∧ (walk (γ ^ 2) c 0 i).run (τ r) = f (realPt ((chartSide e i).sign * r)))
     (hsV : pt (c.η (e.sign * s)) ∈ V) {u : ℝ} (hu : u ∈ unitInterval) {z : Sph} (hz : z ∈ half) (hbu : b.run u = z)
     (hfz : f z = pt (c.η (e.sign * s)))
-    (arc : ∃ α : Curve, α.trace ⊆ closure half ∧
+    (Q : Prop) (arc : Q → ∃ α : Curve, α.trace ⊆ closure half ∧
       α.finish = realPt ((chartSide e i).sign * axisEnd b u (chartSide e i)) ∧
       α.map f = (walk (γ ^ 2) c (e.sign * s) i).part 0
         ((walk (γ ^ 2) c (e.sign * s) i).merger (walk (γ ^ 2) c 0 i)).1) :
@@ -359,8 +360,10 @@ theorem walk_good (γ : ℝ) {h : PlaneField} {c : Contour} (hc : c.proper) (hsu
     let m := B.merger B₀
     let X := axisEnd b u σ
     BddAbove (axisSet b u σ) ∧ 0 < X ∧ IsLeast (B.tailPairs B₀) m ∧ m.2 = τ X ∧
-      ∃ α : Curve, α.start = z ∧ α.finish = realPt (σ.sign * X) ∧
-        α.trace ⊆ b.run '' Icc 0 u ∩ b.run '' Icc u 1 ∧ α.map f = B.part 0 m.1 := by
+      (Q → ∃ α : Curve, α.start = z ∧ α.finish = realPt (σ.sign * X) ∧
+        α.trace ⊆ b.run '' Icc 0 u ∩ b.run '' Icc u 1 ∧ α.map f = B.part 0 m.1) ∧
+      ∀ (n : ℝ) (α : Curve), 0 < n → n ≤ m.1 → α.trace ⊆ closure half → α.map f = B.part 0 n →
+        α.trace ⊆ b.run '' Icc 0 u ∩ b.run '' Icc u 1 := by
   intro σ B B₀ m X
   set y0 : Sph := pt (c.η (e.sign * s)) with hy0
   obtain ⟨⟨x0, x1, hchart⟩, hbstart, hbfin, hbtr, hbmap⟩ := hb
@@ -717,130 +720,137 @@ theorem walk_good (γ : ℝ) {h : PlaneField} {c : Contour} (hc : c.proper) (hsu
       rw [← hpt, ← hpv]; rfl
     obtain ⟨w, ⟨hwcl, hwK⟩, hfw⟩ := h13
     exact h5.1 (huq w hwcl hfw ▸ hwK)
-  refine ⟨hbdd, hX, hm, le_antisymm hle hge, ?_⟩
-  -- the arc lies where the walk is in the block
-  obtain ⟨α, hαtr, hαfin, hαmap⟩ := arc
-  have hαrun : ∀ x : unitInterval, α.rep x ∈ closure half := fun x => by
-    rw [← run_coe]; exact hαtr (mem_image_of_mem _ x.2)
-  let fα : RawCurve := ⟨fun x => f (α.rep x), hfc.comp_continuous α.rep.continuous hαrun⟩
-  let G : RawCurve := ⟨fun x => B.run (m.1 * x), (continuous_run' B).comp (by fun_prop)⟩
-  have hfαG : Curve.ofRaw fα = Curve.ofRaw G := by
-    have h1 : α.map f = Curve.ofRaw fα := ofFun_eq fα fun x => by
-      show f (α.rep x) = f (α.run x)
+  have sides : ∀ (n : ℝ) (α : Curve), 0 < n → n ≤ m.1 → α.trace ⊆ closure half → α.map f = B.part 0 n →
+      α.start = z ∧ α.trace ⊆ b.run '' Icc 0 u ∩ b.run '' Icc u 1 := by
+    intro n α hn0' hnm hαtr hαmap
+    have hn1' : n < 1 := hnm.trans_lt hmI.1.2
+    have hαrun : ∀ x : unitInterval, α.rep x ∈ closure half := fun x => by
+      rw [← run_coe]; exact hαtr (mem_image_of_mem _ x.2)
+    let fα : RawCurve := ⟨fun x => f (α.rep x), hfc.comp_continuous α.rep.continuous hαrun⟩
+    let G : RawCurve := ⟨fun x => B.run (n * x), (continuous_run' B).comp (by fun_prop)⟩
+    have hfαG : Curve.ofRaw fα = Curve.ofRaw G := by
+      have h1 : α.map f = Curve.ofRaw fα := ofFun_eq fα fun x => by
+        show f (α.rep x) = f (α.run x)
+        rw [run_coe]
+      have h2 : B.part 0 n = Curve.ofRaw G := ofFun_eq G fun x => by
+        show B.run (n * x) = B.run (0 + (n - 0) * x)
+        rw [zero_add, sub_zero]
+      rw [← h1, ← h2]; exact hαmap
+    have hG0 : G 0 = y0 := by
+      show B.run (n * ((0 : unitInterval) : ℝ)) = y0
+      rw [show n * ((0 : unitInterval) : ℝ) = 0 by simp]
+      exact (hG.ends _ hsS i).1
+    set K : Set Sph := b.run '' Icc 0 u ∩ b.run '' Icc u 1 with hK
+    have hKc : IsClosed K := (isCompact_Icc.image (continuous_run' b)).isClosed.inter
+      (isCompact_Icc.image (continuous_run' b)).isClosed
+    have hgood : ∀ a a' : unitInterval, a < a' → ∃ x ∈ Ioo a a', G x ∈ V ∧ ∃ w ∈ half, w ∈ K ∧ f w = G x := by
+      intro a a' haa
+      have haa' : (a : ℝ) < a' := haa
+      have hIoo : 0 < wallLen γ h B (Ioo (n * a) (n * a')) :=
+        (hG.common _ hsS i).2.2.1 _ _ (mul_nonneg hn0'.le a.2.1) (mul_lt_mul_of_pos_left haa' hn0')
+          (by nlinarith [a'.2.2, hn0', hn1'])
+      have hne : e.sign * s ≠ 0 := by
+        cases e <;> simp only [Side.sign] <;> intro h <;> linarith
+      have hnull : wallLen γ h B ({x ∈ Ioo 0 (B.merger B₀).1 | B.run x ∈ B₀.trace} ∪
+          {x ∈ Ioo 0 1 | B.run x ∈ (walk (γ ^ 2) c 0 i.opp).trace}) = 0 :=
+        measure_union_null (hG.same _ hsS 0 h0S hne i) (hG.other _ hsS 0 h0S i)
+      obtain ⟨x, hx, hxn⟩ : ∃ x ∈ Ioo (n * a) (n * a'),
+          x ∉ {x ∈ Ioo 0 (B.merger B₀).1 | B.run x ∈ B₀.trace} ∪
+            {x ∈ Ioo 0 1 | B.run x ∈ (walk (γ ^ 2) c 0 i.opp).trace} := by
+        by_contra hcon
+        push Not at hcon
+        exact hIoo.ne' (measure_mono_null hcon hnull)
+      have hx0 : 0 < x := lt_of_le_of_lt (mul_nonneg hn0'.le a.2.1) hx.1
+      have hxm : x < n := lt_of_lt_of_le hx.2 (by nlinarith [a'.2.2, hn0'])
+      have hx1 : x < 1 := hxm.trans hn1'
+      have hxa : x / n ∈ unitInterval := ⟨div_nonneg hx0.le hn0'.le, (div_le_one hn0').2 hxm.le⟩
+      have hGx : G ⟨x / n, hxa⟩ = B.run x := by
+        show B.run (n * (x / n)) = B.run x
+        rw [mul_div_cancel₀ _ hn0'.ne']
+      have hn0 : B.run x ∉ B₀.trace := fun h => hxn (Or.inl ⟨⟨hx0, hxm.trans_le hnm⟩, h⟩)
+      have hn1 : B.run x ∉ (walk (γ ^ 2) c 0 i.opp).trace := fun h => hxn (Or.inr ⟨⟨hx0, hx1⟩, h⟩)
+      obtain ⟨g, hg⟩ := OnePoint.ne_infty_iff_exists.1 (hnotpole _ hsS x ⟨hx0.le, hx1⟩)
+      have hg' : pt g = B.run x := hg
+      have hgcut : g ∈ Sfc.cut c (e.sign * s) :=
+        (hcut _ hsS g).2 (Or.inl (hg' ▸ mem_image_of_mem _ ⟨hx0.le, hx1.le⟩))
+      have hgcut0 : g ∉ Sfc.cut c 0 := fun h => by
+        rcases (hcut 0 h0S g).1 h with h | h
+        exacts [hn0 (hg' ▸ h), hn1 (hg' ▸ h)]
+      obtain ⟨q2, hq2, hq2g⟩ : ∃ q2, s ≤ q2 ∧ c.η (e.sign * q2) = g := by
+        have := cut_subset_from c 0 e s (show g ∈ Sfc.cut c (0 + e.sign * s) by rwa [zero_add])
+        obtain ⟨q2, hq2, h⟩ := this
+        exact ⟨q2, hq2, by simpa only [zero_add] using h⟩
+      have hg2 := hgcut
+      rw [← halfImage_inter c _ e] at hg2
+      have hg0 : g ∈ halfImage c 0 e := by
+        have h0 := mem_halfImage_of (c := c) (e := e) (s := 0) (q := q2) (hs.le.trans hq2)
+        rwa [mul_zero, hq2g] at h0
+      have hg0' : g ∉ halfImage c 0 e.opp := fun h => hgcut0 (by rw [← halfImage_inter c _ e]; exact ⟨hg0, h⟩)
+      obtain ⟨q1, hq10, hq1, hq1g⟩ := of_mem_opp hsur hg2.2 hg0'
+      have hgint : g ∈ interior (halfImage c 0 e) := by
+        have hcl : IsClosed (halfImage c 0 e.opp) := by rw [reg 0 e.opp]; exact isClosed_closure
+        refine interior_maximal (fun w hw => ?_) hcl.isOpen_compl hg0'
+        have h1 : w ∈ past c 0 ∪ future c 0 := by rw [past_union_future hsur]; trivial
+        cases e
+        exacts [h1.resolve_right hw, h1.resolve_left hw]
+      set W := onSphere (win (halfImage c 0 e)) with hW
+      have hgW : pt g ∈ W := mem_image_of_mem pt hgint
+      set V' := connectedComponentIn W (pt g) with hV'
+      have hcompV' : IsComp W V' := ⟨_, hgW, rfl⟩
+      have hgV' : pt g ∈ V' := mem_connectedComponentIn hgW
+      have hcl : y0 ∈ closure V' :=
+        stays V' hcompV' q1 q2 s hq10 (by rw [hq1g]; exact hgV') (by rw [hq2g]; exact hgV') ⟨hq1, hq2⟩
+      obtain ⟨x', hx'V, hx'V'⟩ := mem_closure_iff.1 hcl V hVo hsV
+      have hVV' : V = V' := by
+        obtain ⟨z0, -, hVz⟩ := hV
+        rw [hVz] at hx'V ⊢
+        exact (connectedComponentIn_eq hx'V).trans (connectedComponentIn_eq hx'V').symm
+      have hgV : pt g ∈ V := hVV' ▸ hgV'
+      obtain ⟨t1, ht11, ht1q, ht1v⟩ := timeq q1 hq10.le
+      obtain ⟨t2, ht21, ht2q, ht2v⟩ := timeq q2 (hs.le.trans hq2)
+      have hp1 : pG t1 = pt g := by rw [hpG t1 ht11, ht1q, hq1g]
+      have hp2 : pG t2 = pt g := by rw [hpG t2 ht21, ht2q, hq2g]
+      have ht1le : t1 ≤ q0 := by
+        show (t1 : ℝ) ≤ s / (1 + s)
+        rw [ht1v]; exact order q1 s hq10.le hq1
+      have ht2ge : q0 ≤ t2 := by
+        show s / (1 + s) ≤ (t2 : ℝ)
+        rw [ht2v]; exact order s q2 hs.le hq2
+      obtain ⟨v1, hv1, hpv1⟩ := F3 t1 ht1le (hp1 ▸ hgV)
+      obtain ⟨v2, hv2, hpv2⟩ := F4 t2 ht2ge (hp2 ▸ hgV)
+      have e1 : f (b.run v1) = pt g := by rw [← hp1, ← hpv1]; rfl
+      have e2 : f (b.run v2) = pt g := by rw [← hp2, ← hpv2]; rfl
+      have w1 : b.run v1 ∈ half := pre _ (hbrun v1) (e1 ▸ hgV)
+      have w2 : b.run v2 ∈ half := pre _ (hbrun v2) (e2 ▸ hgV)
+      have w12 : b.run v1 = b.run v2 := hinj w1 w2 (e1.trans e2.symm)
+      have hgx : G ⟨x / n, hxa⟩ = pt g := hGx.trans hg'.symm
+      refine ⟨⟨x / n, hxa⟩, ⟨?_, ?_⟩, hgx ▸ hgV, b.run v1, w1, ⟨?_, ?_⟩, e1.trans hgx.symm⟩
+      · show (a : ℝ) < x / n
+        rw [lt_div_iff₀ hn0', mul_comm]; exact hx.1
+      · show x / n < (a' : ℝ)
+        rw [div_lt_iff₀ hn0', mul_comm]; exact hx.2
+      · exact ⟨v1, ⟨v1.2.1, hv1⟩, rfl⟩
+      · exact w12 ▸ ⟨v2, ⟨hv2, v2.2.2⟩, rfl⟩
+    have hαK := lift_mem hf hpoleV (α := α.rep) (G := G) (fα := fα) hαrun (fun _ => rfl) hfαG hKc
+      (hG0 ▸ hsV) hgood
+    have hstart : α.start = z := by
+      have h0 : fα 0 = G 0 := by
+        rw [← N4_3Rep.start_ofRaw fα, ← N4_3Rep.start_ofRaw G, hfαG]
+      have h1 : f (α.rep 0) = y0 := h0.trans hG0
+      have h2 : α.rep 0 ∈ half := pre _ (hαrun 0) (h1 ▸ hsV)
+      show α.run ((0 : unitInterval) : ℝ) = z
       rw [run_coe]
-    have h2 : B.part 0 m.1 = Curve.ofRaw G := ofFun_eq G fun x => by
-      show B.run (m.1 * x) = B.run (0 + (m.1 - 0) * x)
-      rw [zero_add, sub_zero]
-    rw [← h1, ← h2]; exact hαmap
-  have hG0 : G 0 = y0 := by
-    show B.run (m.1 * ((0 : unitInterval) : ℝ)) = y0
-    rw [show m.1 * ((0 : unitInterval) : ℝ) = 0 by simp]
-    exact (hG.ends _ hsS i).1
-  set K : Set Sph := b.run '' Icc 0 u ∩ b.run '' Icc u 1 with hK
-  have hKc : IsClosed K := (isCompact_Icc.image (continuous_run' b)).isClosed.inter
-    (isCompact_Icc.image (continuous_run' b)).isClosed
-  have hgood : ∀ a a' : unitInterval, a < a' → ∃ x ∈ Ioo a a', G x ∈ V ∧ ∃ w ∈ half, w ∈ K ∧ f w = G x := by
-    intro a a' haa
-    have haa' : (a : ℝ) < a' := haa
-    have hIoo : 0 < wallLen γ h B (Ioo (m.1 * a) (m.1 * a')) :=
-      (hG.common _ hsS i).2.2.1 _ _ (mul_nonneg hmI.1.1.le a.2.1) (mul_lt_mul_of_pos_left haa' hmI.1.1)
-        (by nlinarith [a'.2.2, hmI.1.1, hmI.1.2])
-    have hne : e.sign * s ≠ 0 := by
-      cases e <;> simp only [Side.sign] <;> intro h <;> linarith
-    have hnull : wallLen γ h B ({x ∈ Ioo 0 (B.merger B₀).1 | B.run x ∈ B₀.trace} ∪
-        {x ∈ Ioo 0 1 | B.run x ∈ (walk (γ ^ 2) c 0 i.opp).trace}) = 0 :=
-      measure_union_null (hG.same _ hsS 0 h0S hne i) (hG.other _ hsS 0 h0S i)
-    obtain ⟨x, hx, hxn⟩ : ∃ x ∈ Ioo (m.1 * a) (m.1 * a'),
-        x ∉ {x ∈ Ioo 0 (B.merger B₀).1 | B.run x ∈ B₀.trace} ∪
-          {x ∈ Ioo 0 1 | B.run x ∈ (walk (γ ^ 2) c 0 i.opp).trace} := by
-      by_contra hcon
-      push Not at hcon
-      exact hIoo.ne' (measure_mono_null hcon hnull)
-    have hx0 : 0 < x := lt_of_le_of_lt (mul_nonneg hmI.1.1.le a.2.1) hx.1
-    have hxm : x < m.1 := lt_of_lt_of_le hx.2 (by nlinarith [a'.2.2, hmI.1.1])
-    have hx1 : x < 1 := hxm.trans hmI.1.2
-    have hxa : x / m.1 ∈ unitInterval := ⟨div_nonneg hx0.le hmI.1.1.le, (div_le_one hmI.1.1).2 hxm.le⟩
-    have hGx : G ⟨x / m.1, hxa⟩ = B.run x := by
-      show B.run (m.1 * (x / m.1)) = B.run x
-      rw [mul_div_cancel₀ _ hmI.1.1.ne']
-    have hn0 : B.run x ∉ B₀.trace := fun h => hxn (Or.inl ⟨⟨hx0, hxm⟩, h⟩)
-    have hn1 : B.run x ∉ (walk (γ ^ 2) c 0 i.opp).trace := fun h => hxn (Or.inr ⟨⟨hx0, hx1⟩, h⟩)
-    obtain ⟨g, hg⟩ := OnePoint.ne_infty_iff_exists.1 (hnotpole _ hsS x ⟨hx0.le, hx1⟩)
-    have hg' : pt g = B.run x := hg
-    have hgcut : g ∈ Sfc.cut c (e.sign * s) :=
-      (hcut _ hsS g).2 (Or.inl (hg' ▸ mem_image_of_mem _ ⟨hx0.le, hx1.le⟩))
-    have hgcut0 : g ∉ Sfc.cut c 0 := fun h => by
-      rcases (hcut 0 h0S g).1 h with h | h
-      exacts [hn0 (hg' ▸ h), hn1 (hg' ▸ h)]
-    obtain ⟨q2, hq2, hq2g⟩ : ∃ q2, s ≤ q2 ∧ c.η (e.sign * q2) = g := by
-      have := cut_subset_from c 0 e s (show g ∈ Sfc.cut c (0 + e.sign * s) by rwa [zero_add])
-      obtain ⟨q2, hq2, h⟩ := this
-      exact ⟨q2, hq2, by simpa only [zero_add] using h⟩
-    have hg2 := hgcut
-    rw [← halfImage_inter c _ e] at hg2
-    have hg0 : g ∈ halfImage c 0 e := by
-      have h0 := mem_halfImage_of (c := c) (e := e) (s := 0) (q := q2) (hs.le.trans hq2)
-      rwa [mul_zero, hq2g] at h0
-    have hg0' : g ∉ halfImage c 0 e.opp := fun h => hgcut0 (by rw [← halfImage_inter c _ e]; exact ⟨hg0, h⟩)
-    obtain ⟨q1, hq10, hq1, hq1g⟩ := of_mem_opp hsur hg2.2 hg0'
-    have hgint : g ∈ interior (halfImage c 0 e) := by
-      have hcl : IsClosed (halfImage c 0 e.opp) := by rw [reg 0 e.opp]; exact isClosed_closure
-      refine interior_maximal (fun w hw => ?_) hcl.isOpen_compl hg0'
-      have h1 : w ∈ past c 0 ∪ future c 0 := by rw [past_union_future hsur]; trivial
-      cases e
-      exacts [h1.resolve_right hw, h1.resolve_left hw]
-    set W := onSphere (win (halfImage c 0 e)) with hW
-    have hgW : pt g ∈ W := mem_image_of_mem pt hgint
-    set V' := connectedComponentIn W (pt g) with hV'
-    have hcompV' : IsComp W V' := ⟨_, hgW, rfl⟩
-    have hgV' : pt g ∈ V' := mem_connectedComponentIn hgW
-    have hcl : y0 ∈ closure V' :=
-      stays V' hcompV' q1 q2 s hq10 (by rw [hq1g]; exact hgV') (by rw [hq2g]; exact hgV') ⟨hq1, hq2⟩
-    obtain ⟨x', hx'V, hx'V'⟩ := mem_closure_iff.1 hcl V hVo hsV
-    have hVV' : V = V' := by
-      obtain ⟨z0, -, hVz⟩ := hV
-      rw [hVz] at hx'V ⊢
-      exact (connectedComponentIn_eq hx'V).trans (connectedComponentIn_eq hx'V').symm
-    have hgV : pt g ∈ V := hVV' ▸ hgV'
-    obtain ⟨t1, ht11, ht1q, ht1v⟩ := timeq q1 hq10.le
-    obtain ⟨t2, ht21, ht2q, ht2v⟩ := timeq q2 (hs.le.trans hq2)
-    have hp1 : pG t1 = pt g := by rw [hpG t1 ht11, ht1q, hq1g]
-    have hp2 : pG t2 = pt g := by rw [hpG t2 ht21, ht2q, hq2g]
-    have ht1le : t1 ≤ q0 := by
-      show (t1 : ℝ) ≤ s / (1 + s)
-      rw [ht1v]; exact order q1 s hq10.le hq1
-    have ht2ge : q0 ≤ t2 := by
-      show s / (1 + s) ≤ (t2 : ℝ)
-      rw [ht2v]; exact order s q2 hs.le hq2
-    obtain ⟨v1, hv1, hpv1⟩ := F3 t1 ht1le (hp1 ▸ hgV)
-    obtain ⟨v2, hv2, hpv2⟩ := F4 t2 ht2ge (hp2 ▸ hgV)
-    have e1 : f (b.run v1) = pt g := by rw [← hp1, ← hpv1]; rfl
-    have e2 : f (b.run v2) = pt g := by rw [← hp2, ← hpv2]; rfl
-    have w1 : b.run v1 ∈ half := pre _ (hbrun v1) (e1 ▸ hgV)
-    have w2 : b.run v2 ∈ half := pre _ (hbrun v2) (e2 ▸ hgV)
-    have w12 : b.run v1 = b.run v2 := hinj w1 w2 (e1.trans e2.symm)
-    have hgx : G ⟨x / m.1, hxa⟩ = pt g := hGx.trans hg'.symm
-    refine ⟨⟨x / m.1, hxa⟩, ⟨?_, ?_⟩, hgx ▸ hgV, b.run v1, w1, ⟨?_, ?_⟩, e1.trans hgx.symm⟩
-    · show (a : ℝ) < x / m.1
-      rw [lt_div_iff₀ hmI.1.1, mul_comm]; exact hx.1
-    · show x / m.1 < (a' : ℝ)
-      rw [div_lt_iff₀ hmI.1.1, mul_comm]; exact hx.2
-    · exact ⟨v1, ⟨v1.2.1, hv1⟩, rfl⟩
-    · exact w12 ▸ ⟨v2, ⟨hv2, v2.2.2⟩, rfl⟩
-  have hαK := lift_mem hf hpoleV (α := α.rep) (G := G) (fα := fα) hαrun (fun _ => rfl) hfαG hKc
-    (hG0 ▸ hsV) hgood
-  have hstart : α.start = z := by
-    have h0 : fα 0 = G 0 := by
-      rw [← N4_3Rep.start_ofRaw fα, ← N4_3Rep.start_ofRaw G, hfαG]
-    have h1 : f (α.rep 0) = y0 := h0.trans hG0
-    have h2 : α.rep 0 ∈ half := pre _ (hαrun 0) (h1 ▸ hsV)
-    show α.run ((0 : unitInterval) : ℝ) = z
-    rw [run_coe]
-    exact hinj h2 hz (h1.trans hfz.symm)
-  refine ⟨α, hstart, hαfin, ?_, hαmap⟩
-  rintro _ ⟨t, ht, rfl⟩
-  have := hαK ⟨t, ht⟩
-  rwa [← run_coe] at this
+      exact hinj h2 hz (h1.trans hfz.symm)
+    refine ⟨hstart, ?_⟩
+    rintro _ ⟨t, ht, rfl⟩
+    have := hαK ⟨t, ht⟩
+    rwa [← run_coe] at this
+  refine ⟨hbdd, hX, hm, le_antisymm hle hge, fun hQ => ?_,
+    fun n α hn hnm htr hmap => (sides n α hn hnm htr hmap).2⟩
+  -- the arc lies where the walk is in the block
+  obtain ⟨α, hαtr, hαfin, hαmap⟩ := arc hQ
+  obtain ⟨hstart, hsub⟩ := sides _ α hmI.1.1 le_rfl hαtr hαmap
+  exact ⟨α, hstart, hαfin, hsub, hαmap⟩
 
 /-! ### At almost every time -/
 
@@ -933,7 +943,7 @@ theorem n19_4_walk (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω �
                 ∃ α : Curve, α.start = z ∧ α.finish = realPt (σ.sign * X) ∧
                   α.trace ⊆ b.run '' Icc 0 u ∩ b.run '' Icc u 1 ∧ α.map f = B.part 0 m.1 := by
   have hballs := ae_of_ae_map hC.curve.1 (hC.curve.2.symm ▸ MoT.Pf.S17_N1.n17_1_balls γ hγ)
-  filter_upwards [(lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1,
+  filter_upwards [(MoT.Pf.S18_main.lemma18_1 γ hγ P h ξ hC (fun _ => 0) (fun _ => 0) 1).1,
     MoT.Pf.S17_N17_3.quantum_clock γ hγ P h ξ hC, hballs, hStays, hPieces, hMarks, hBanks, hFill, hArc]
     with x hG hq hb1 hst hpc hmk hbk hfl harc
   intro η e V f b hV hb i σ B₀
@@ -965,8 +975,9 @@ theorem n19_4_walk (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (P : Measure Ω) (h : Ω �
   obtain ⟨y1, y2, hchart⟩ := hb.1
   filter_upwards [hgood, harc e V f b hV hb i] with s hGs harcs
   intro hs hsV u hu z hz hbu hfz
-  exact walk_good γ hproper hsur reg hGs (Or.inl (Or.inr ⟨0, rfl⟩)) e hs (Or.inr ⟨0, rfl⟩) (hst e) hV hb hbfin i
-    (hbk e V f y1 y2 hV hchart σ) (fill0 σ) (fill3 σ) τmono τcont τrun hsV hu hz hbu hfz
-    (harcs hs hsV u hu z hz hbu hfz)
+  have h := walk_core γ hproper hsur reg hGs (Or.inl (Or.inr ⟨0, rfl⟩)) e hs (Or.inr ⟨0, rfl⟩) (hst e) hV hb hbfin i
+    (hbk e V f y1 y2 hV hchart σ) (fill0 σ) (fill3 σ) τmono τcont τrun hsV hu hz hbu hfz True
+    (fun _ => harcs hs hsV u hu z hz hbu hfz)
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1 trivial⟩
 
 end MoT.Pf.S19_N19_4

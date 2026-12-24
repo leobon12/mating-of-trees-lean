@@ -329,7 +329,7 @@ theorem goodTime_of {γ : ℝ} {h : PlaneField} {ξ η : Contour} (hξ : ξ.atAr
 
 /-- **The re-rooted system.** `hpair` is 17.N17.6 for the pair (`n17_6_pair`), `hclock` is the quantum clock of 17.N17.3 for
 this coupling, `harea` is in 17.1 and `hm` in 3.1. -/
-theorem coupled_reroot {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure Ω} {h : Ω → PlaneField}
+theorem coupled_reroot_meas {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure Ω} {h : Ω → PlaneField}
     {ξ : Ω → Contour} (hC : Coupled γ P h ξ)
     (hm : Measurable (qArea γ : Fld deletedPlane → Measure ℂ))
     (harea : ∀ᵐ c ∂curveLaw γ, c.atArea)
@@ -343,7 +343,7 @@ theorem coupled_reroot {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure 
           (fun p => (chg γ ⊤ (fun z => (a p : ℂ) * z) (rerootField γ p.1 p.2 t), dilate ((a p : ℂ)⁻¹) (reroot p.2 t)))
           (P.map Z) (P.map Z)) :
     ∃ (h' : Ω → PlaneField) (ξ' : Ω → Contour) (a : Ω → ℝ), Coupled γ P h' ξ' ∧
-      ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+      AEMeasurable (fun x => quantumCurve γ (h' x) (ξ' x)) P ∧ ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
         0 < a x ∧ h' x = chg γ ⊤ (fun z => (a x : ℂ) * z) (rerootField γ (h x) η t) ∧
           quantumCurve γ (h' x) (ξ' x) = dilate ((a x : ℂ)⁻¹) (reroot η t) := by
   have := hC.prob
@@ -389,11 +389,34 @@ theorem coupled_reroot {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure 
     have := congrArg (Measure.map Prod.snd) hjoint
     rwa [AEMeasurable.map_map_of_aemeasurable measurable_snd.aemeasurable (hh'm.prodMk hξ'm),
       AEMeasurable.map_map_of_aemeasurable measurable_snd.aemeasurable (hC.field.1.prodMk hC.curve.1)] at this
-  refine ⟨h', ξ', fun x => a (Z x), ⟨hC.prob, ⟨hh'm, hfst.trans hC.field.2⟩, ⟨hξ'm, hsnd.trans hC.curve.2⟩, ?_⟩, ?_⟩
+  refine ⟨h', ξ', fun x => a (Z x), ⟨hC.prob, ⟨hh'm, hfst.trans hC.field.2⟩, ⟨hξ'm, hsnd.trans hC.curve.2⟩, ?_⟩,
+    (measurable_snd.comp_aemeasurable hTZ).congr (hTg.mono fun x hx => (quantumCurve_areaClocked hx).symm), ?_⟩
   · refine (indepFun_iff_map_prod_eq_prod_map_map hh'm hξ'm).2 ?_
     rw [hjoint, hfst, hsnd]
     exact (indepFun_iff_map_prod_eq_prod_map_map hC.field.1 hC.curve.1).1 hC.indep
   · filter_upwards [hTg] with x hx
     exact ⟨hapos _, rfl, quantumCurve_areaClocked hx⟩
+
+/-- **The re-rooted system.** `hpair` is 17.N17.6 for the pair (`n17_6_pair`), `hclock` is the quantum clock of 17.N17.3 for
+this coupling, `harea` is in 17.1 and `hm` in 3.1. -/
+theorem coupled_reroot {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {P : Measure Ω} {h : Ω → PlaneField}
+    {ξ : Ω → Contour} (hC : Coupled γ P h ξ)
+    (hm : Measurable (qArea γ : Fld deletedPlane → Measure ℂ))
+    (harea : ∀ᵐ c ∂curveLaw γ, c.atArea)
+    (hclock : ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+      MeasureTime (planeArea γ (h x)) η ∧ η.proper ∧ Function.Surjective η.η ∧ η.atMark 0 ∧ η.η 0 = 0 ∧
+        ∃ τ : ℝ ≃o ℝ, (∀ t, τ t = clock (planeArea γ (h x)) (ξ x) t) ∧ τ 0 = 0 ∧ ξ x = retime η τ)
+    (t : ℝ)
+    (hpair : let Z := fun x => (h x, quantumCurve γ (h x) (ξ x))
+      AEMeasurable Z P ∧ ∃ a : PlaneField × Contour → ℝ, Measurable a ∧ (∀ p, 0 < a p) ∧
+        MeasurePreserving
+          (fun p => (chg γ ⊤ (fun z => (a p : ℂ) * z) (rerootField γ p.1 p.2 t), dilate ((a p : ℂ)⁻¹) (reroot p.2 t)))
+          (P.map Z) (P.map Z)) :
+    ∃ (h' : Ω → PlaneField) (ξ' : Ω → Contour) (a : Ω → ℝ), Coupled γ P h' ξ' ∧
+      ∀ᵐ x ∂P, let η := quantumCurve γ (h x) (ξ x)
+        0 < a x ∧ h' x = chg γ ⊤ (fun z => (a x : ℂ) * z) (rerootField γ (h x) η t) ∧
+          quantumCurve γ (h' x) (ξ' x) = dilate ((a x : ℂ)⁻¹) (reroot η t) := by
+  obtain ⟨h', ξ', a, h1, -, h2⟩ := coupled_reroot_meas hC hm harea hclock t hpair
+  exact ⟨h', ξ', a, h1, h2⟩
 
 end MoT.Pf.S19_N19_3
