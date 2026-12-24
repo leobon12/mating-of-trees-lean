@@ -3,7 +3,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib
 
 /-!
-# Probabilistic words, part 1: processes, Brownian motion, Lévy and stable processes, point processes (task LEV)
+# Probabilistic words, part 1: processes, Brownian motion, Lévy and stable processes, point processes
 
 Conventions.
 * One-sided time is `ℝ≥0`, two-sided time is `ℝ`; a process is `X : T → Ω → E`. The law of a process is the law of `ω ↦ (t ↦ X t ω)`

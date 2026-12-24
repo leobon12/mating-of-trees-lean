@@ -2,7 +2,7 @@ import MoT.LevRegen
 import MoT.LevTree
 
 /-!
-# Probabilistic words, part 7: excursions of the stable process with downward jumps above its infimum; Lemma 32.1 (task LEV)
+# Probabilistic words, part 7: excursions of the stable process with downward jumps above its infimum; Lemma 32.1
 
 `Y = -X` with `X` as in §27. The set `F = {t : Y_t = inf_{[0,t]} Y}` is regenerative; its excursions are the gaps `(T_{v-}, T_v)`. Such a
 gap ends by a jump from height `a` to `-d` relative to the preceding minimum.

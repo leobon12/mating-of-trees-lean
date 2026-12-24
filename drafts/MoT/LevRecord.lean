@@ -1,7 +1,7 @@
 import MoT.LevCone
 
 /-!
-# Probabilistic words, part 6: the path back from a simultaneous record; Lemmas 24.1 and 24.2 of the text (task LEV)
+# Probabilistic words, part 6: the path back from a simultaneous record; Lemmas 24.1 and 24.2 of the text
 
 Here `1 < p < 2`, that is `0 < ρ < 1`, `ρ = -cos(πk/4)`, `2 < k < 4`, `p = 4/k`. The local time `ℓ` is that of the simultaneous running
 minima `F_* = simMin Z`. The measure `𝔘 = P(dω) dℓ(T)` is used through its integrals, in the label: `𝔘[Φ] = E ∫_0^∞ Φ(ω, T_v) dv`.

@@ -2,7 +2,7 @@ import MoT.LevCone
 import MoT.LevTree
 
 /-!
-# Obligations about the words of task LEV which are not numbered statements of the text (task LEV)
+# Obligations about the words  which are not numbered statements of the text
 
 Existence of the objects, and the bridge between the two descriptions of a stable process.
 -/

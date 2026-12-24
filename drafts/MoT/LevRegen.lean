@@ -1,7 +1,7 @@
 import MoT.LevBasic
 
 /-!
-# Probabilistic words, part 2: regenerative sets, local time, gaps; Lemmas 2.1 and 2.2 of the text (task LEV)
+# Probabilistic words, part 2: regenerative sets, local time, gaps; Lemmas 2.1 and 2.2 of the text
 
 A random closed unbounded set `F ⊆ [0,∞)` is coded by its next-point function `t ↦ min (F ∩ [t,∞))`; its law is the law of this
 process. (`{F ∩ [s,t) ≠ ∅} = {next s < t}`: this is the usual σ-algebra on closed sets.)

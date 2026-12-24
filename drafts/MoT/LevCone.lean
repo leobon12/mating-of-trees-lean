@@ -2,7 +2,7 @@ import MoT.LevRegen
 
 /-!
 # Probabilistic words, part 3: the cone, ancestor-free times, Brownian excursions of the quadrant with given ends;
-numbers 2.3 to 2.6 of the text and item 1.13 of the paper (task LEV)
+numbers 2.3 to 2.6 of the text and item 1.13 of the paper
 
 `ρ` is the correlation, `θ = arccos (-ρ) ∈ (0,π)` the angle, `p = π/θ`. A gap exists iff `θ > π/2` iff `ρ > 0` iff `1 < p < 2`.
 -/

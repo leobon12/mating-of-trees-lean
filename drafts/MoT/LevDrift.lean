@@ -1,7 +1,7 @@
 import MoT.LevBasic
 
 /-!
-# Probabilistic words, part 4: Brownian motion with drift conditioned to stay positive; Lemma 4.1 of the text (task LEV)
+# Probabilistic words, part 4: Brownian motion with drift conditioned to stay positive; Lemma 4.1 of the text
 
 `P^d`: variance rate `v`, drift `d`. `R^{v,d}`, `d ≥ 0`: this motion from zero conditioned to stay positive, realized as in the text as
 the norm of a three-dimensional Brownian motion of coordinate variance `v` with a fixed drift vector of length `d`.

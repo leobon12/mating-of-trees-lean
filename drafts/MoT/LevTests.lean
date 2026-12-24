@@ -2,7 +2,7 @@ import MoT.LevCone
 import QuantumZipper.Proofs.Probability.BrownianPathMeas
 
 /-!
-# Tests of the words of task LEV: the hypotheses can be satisfied (task LEV). No `sorry` here.
+# Tests of the words : the hypotheses can be satisfied. No `sorry` here.
 -/
 
 set_option autoImplicit false

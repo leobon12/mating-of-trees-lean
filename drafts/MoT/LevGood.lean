@@ -3,7 +3,7 @@ import MoT.LevTree
 import MoT.LevOpen
 
 /-!
-# Probabilistic words, part 9: good paths, and the wider form of Lemma 2.2 (task LEV)
+# Probabilistic words, part 9: good paths, and the wider form of Lemma 2.2
 
 * `IsGoodPath`: the deterministic properties of a path from which the looptree facts of §27 follow (`docs/reading/sections-27-28.md`, 4.1). It also serves
   left and right paths, shifted paths and the reversed paths of §35.

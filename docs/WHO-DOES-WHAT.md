@@ -22,19 +22,23 @@ Last change: 2026-12-24, by group L.
 | Map of the proof and proposal for an even division | done: `docs/MAP.md`, `docs/DIVISION.md`. The division was changed (23.4 to 23.6 left out, Section 1 to Half 2) and agreed by both groups on 24 December |
 | Independent reading of all 35 sections, line by line, by readers who have not seen the text before; gaps, errors and repairs; each section cut into pieces for Lean | done on 24 December, all 35 sections (`docs/reading/`, `docs/CORRECTIONS.md`); in 24.7 to 24.10 not every step was compared with the edition. Second readings of the shorter proofs are in work |
 | Which classical theorems, and which parts of the quantum zipper library, are there, need a bridge or are missing | done: `docs/LIBRARY-LQG.md` and `docs/LIBRARY-CLASSICAL.md` |
-| First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | in work since 24 December. Ready for reading in `drafts/`: Section 1 with items 1.6 to 1.8; the probabilistic part with item 1.13 |
-| The same for items 1.14 to 1.19 | when the definitions of the surfaces are there |
-| Second reading of the shorter ways in our half: 11.6, Section 13, the critical weight, 15.4, 16.1, 31.1, 33.1 | in work since 24 December |
+| First draft in Lean of the definitions and of items 1.1 to 1.13, for reading by group A before anything is frozen | done on 24 December, in `drafts/`: Section 1 with items 1.6 to 1.8 (**frozen**, `docs/FROZEN.md`); the probabilistic part with item 1.13; the surfaces with items 1.1 to 1.5; the space-filling curve with items 1.9 to 1.12 |
+| The same for items 1.14 to 1.19 | in work since 24 December |
+| Second reading of the shorter ways in our half | done for 11.6, Section 13, the critical weight and removability ([report](reading/sections-11-13-second.md)) and for 31.1, 33.1 ([report](reading/sections-31-33-second.md)): all hold, most with repairs, which are in the reports. In work: 15.4, 16.1 |
+| **One table of the whole proof** (`docs/map.tsv`): every piece of both halves with its direct prerequisites, checked for circles and gaps. It will decide what is proved when | in work since 24 December |
+| Exact statements in Lean of the numbered statements of Sections 3 to 16 (first those which cross the border: 3.1 to 3.3, the laws of Section 4, Section 5, 11.1, 11.6, 12.1, 15.4, 16.1, 16.2), then of 27.3 to 27.6 and Sections 28 to 35 with items 1.14 to 1.19 | in work since 24 December |
+| Independent reading of the definitions of the surfaces and of items 1.1 to 1.5 | in work since 24 December |
 
-**Proofs in Half 1, begun on 24 December.** Only pieces which rest on the libraries alone, not on a statement that
-is still to be frozen. The names are those of the reports in `docs/reading/`.
+**Proofs in Half 1, begun on 24 December.** The order of work is now: the table and the statements first. Until they
+are complete we prove only pieces which rest on the libraries alone. The names are those of the reports in
+`docs/reading/`.
 
-| Sections | Pieces |
-|---|---|
-| 3 to 6 | F1 (models of the free field), A11 and M1 (abstract), L1 (motion conditioned to stay positive), B1 (Bessel clock), M2 (measurable domains), O1 (distortion in a strip), P4 (Harnack) |
-| 7 to 10 | 7.1 (reverse driver), 7.2 (abstract coupling), 7.6 (stationary gap), 8c (contact pairs), 10 (equal lengths on a slit) |
-| 11 to 13 | 11-U and 11-L (abstract), 11-H (size of the hull), 11-G (trivial germ), 12-R1 and 12-R2 (removability), 12-G (geometry of a forced chord) |
-| common tool | Poisson measures: existence, Laplace functional, images, marks, tilt; counting processes with independent increments (`LIBRARY-CLASSICAL.md`, B2) |
+| Sections | Proved (no `sorry`, only the three standard axioms, statement compared with the report) | In work |
+|---|---|---|
+| 3 to 6 | A11 and M1 (abstract), O1 (distortion in a strip), P4 (Harnack) | F1 to F4 (free field), L1 to L3 (motion conditioned to stay positive), B1 (Bessel clock), M2 (measurable domains), O2 (modes of a component field) |
+| 7 to 10 | 7.1 (reverse driver), 8c (contact pairs) | 7.2 (abstract coupling), 7.6 (stationary gap), 8d (components and gaps), 10 (equal lengths on a slit) |
+| 11 to 13 | 11-U and 11-L (abstract), 11-H (size of the hull), 11-G (trivial germ), 12-G (geometry of a forced chord) | 11-J (two charts of a slit), 12-R1 and 12-R2 (removability) |
+| common tool | | Poisson measures: existence, Laplace functional, images, marks, tilt; counting processes with independent increments; strong law for the jumps (`LIBRARY-CLASSICAL.md`, B2) |
 
 ## Group A is working on
 

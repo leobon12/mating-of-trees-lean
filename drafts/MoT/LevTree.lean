@@ -2,7 +2,7 @@ import MoT.LevBasic
 
 /-!
 # Probabilistic words, part 5: the looptree of a path with upward jumps, its line, its circles, its contour relation;
-Lemmas 27.1, 27.2 and the stable part of 27.5 of the text (task LEV)
+Lemmas 27.1, 27.2 and the stable part of 27.5 of the text
 
 The deterministic object is attached to every function `x : ℝ≥0 → ℝ`; `x` is thought right continuous with left limits, `x 0 = 0`,
 without downward jumps. The random object is this construction applied to the path of a spectrally positive stable process.
