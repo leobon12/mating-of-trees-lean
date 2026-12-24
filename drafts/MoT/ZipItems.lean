@@ -171,15 +171,18 @@ theorem item1_18 (hγ : Range γ) (H : Full γ P h c F) :
       ((For.forestedWedge γ (γ ^ 2 - 2) .left).prod (For.forestedWedge γ (γ ^ 2 - 2) .right)) ∧
     (∀ u : ℝ≥0, IdentDistrib (fun ω => deco γ (cutNat γ (h ω, c ω) u)) (fun ω => deco γ (h ω, c ω)) P P) ∧
     (∀ u : ℝ, IdentDistrib (fun ω => (codeOf γ (h ω, c ω) (fun e => F e ω)).shift u) (fun ω => codeOf γ (h ω, c ω) (fun e => F e ω)) P P) ∧
+    (Recovers P (fun ω => codeOf γ (h ω, c ω) (fun e => F e ω)) (fun ω => (deco γ (h ω, c ω), F .left ω, F .right ω)) ∧
+      Recovers P (fun ω => (deco γ (h ω, c ω), F .left ω, F .right ω)) (fun ω => codeOf γ (h ω, c ω) (fun e => F e ω))) ∧
     (∀ u : ℝ≥0, ∀ᵐ ω ∂P, let s := (codeOf γ (h ω, c ω) (fun e => F e ω)).shift u
       codeOf γ (cutNat γ (h ω, c ω) u) (lower s) = s) ∧
     ∀ w : ℝ≥0, ∃ (h' : Ω → HField) (c' : Ω → Curve) (F' : (e : Side) → Ω → For.Forest γ e.opp), Full γ P h' c' F' ∧
       ∀ᵐ ω ∂P, codeOf γ (h' ω, c' ω) (fun e => F' e ω) = (codeOf γ (h ω, c ω) (fun e => F e ω)).shift (-w) ∧
-        deco γ (cutNat γ (h' ω, c' ω) w) = deco γ (h ω, c ω) := by
-  refine ⟨(thm31_1_sides hγ H.setting).2, thm31_1 hγ H.setting, (thm35_2_law hγ H).1, fun u => ?_, fun w => ?_⟩
+        deco γ (cutNat γ (h' ω, c' ω) w) = deco γ (h ω, c ω) ∧
+        ∀ e, lower ((codeOf γ (h' ω, c' ω) (fun e => F' e ω)).shift w) e = F e ω := by
+  refine ⟨(thm31_1_sides hγ H.setting).2, thm31_1 hγ H.setting, (thm35_2_law hγ H).1, (thm35_2_law hγ H).2, fun u => ?_, fun w => ?_⟩
   · filter_upwards [thm35_2_unzip hγ H u] with ω hω using hω.1
   · obtain ⟨h', c', F', h1, -, h2⟩ := thm35_2_zip hγ H w
-    exact ⟨h', c', F', h1, by filter_upwards [h2] with ω hω using ⟨hω.1, hω.2.1⟩⟩
+    exact ⟨h', c', F', h1, by filter_upwards [h2] with ω hω using ⟨hω.1, hω.2.1, hω.2.2.1⟩⟩
 
 /-! ## DMS 1.19 -/
 

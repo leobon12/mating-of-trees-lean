@@ -30,6 +30,13 @@ stays `sorry` until the proof is there; the proof does not change the file of th
 |  | `drafts/MoT/Item13.lean` | `f0a79221409bf7ab557345c90dcafe4021e49eb1d26f06720e25081a8174ed83` |  |  |
 |  | `drafts/MoT/Item14.lean` | `4a9a1be9d4143224ae59a53a83487d4be51c84a274fd97e22be47a83ead0be22` |  |  |
 |  | `drafts/MoT/Item15.lean` | `819562b8919d3089137c295f02ad881b12f4f727378dc00e37c3e4168da86411` |  |  |
+| space-filling curve, quotient sphere, tree data, inverse; items 1.6 to 1.12 (`SfcItems`) | `drafts/MoT/SfcCurve.lean` | `075719535d18a7b86bad13b63fdf2710f3b44fde436557abaee9b3485364b2b5` | 24 December 2026 | author and one reader of each group |
+|  | `drafts/MoT/SfcCone.lean` | `214aef11f4b5e0db6efc42b649c0ff8bc8d23d57fb538cfcd0ede623b76448e3` |  |  |
+|  | `drafts/MoT/SfcTree.lean` | `9550fa7ed9915b0e4dc345ca4fcbc2d31e2a9a559b3ab896ed65776f60b015bc` |  |  |
+|  | `drafts/MoT/SfcLength.lean` | `df07e5aee0d5c5a664f1000aca8b10b6cd4e1bbe5c7d8a53131cd4c3026bdd3d` |  |  |
+|  | `drafts/MoT/SfcSides.lean` | `54270471f95bec099b38c3a0988c00ddd33f65b53d758f7320b5414479213d9b` |  |  |
+|  | `drafts/MoT/SfcInverse.lean` | `ca77067bcc9aef232c4b38f12eec20459562f5172eaa2ddb113e32eedf3382c7` |  |  |
+|  | `drafts/MoT/SfcItems.lean` | `4cc52e6dae49a1c07aa893d5fc09ef203fa9dd416258d1e366c07237bffa6b88` |  |  |
 
 1.2 is stated for every nondegenerate horizontal segment at an interior height, not only for maximal ones (accepted by
 both groups, 24 December). The files move out of `drafts/` when the build files are there, without a change.
