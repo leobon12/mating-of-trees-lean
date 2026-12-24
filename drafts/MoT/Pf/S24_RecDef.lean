@@ -59,4 +59,9 @@ def timeScaled (R : ℝ≥0) (q : Ω × ℝ≥0) : ℝ≥0 := q.2 / R ^ 2
 def pathScaled (σ ρ : ℝ) (Z : ℝ≥0 → Ω → ℝ × ℝ) (R : ℝ≥0) (q : Ω × ℝ≥0) (u : ℝ≥0) : ℂ :=
   backPath σ ρ (path Z q.1) q.2 (R ^ 2 * u) / (R : ℝ)
 
+/-- `∬ g(x,y) e^{-x} y 1{y > R} U(A(x,y)) dx dy` over the quadrant: the weight of `ℙ°( · ; Y > R)` in the two bank totals, up to the
+constant of the end density. -/
+def endInt (σ ρ R : ℝ) (g : ℝ × ℝ → ℝ≥0∞) : ℝ≥0∞ :=
+  ∫⁻ q in quadrant, tilt R (-q) * ENNReal.ofReal (potDens (expo ρ) (whiten σ ρ q)) * g q
+
 end MoT.Sec24Rec
