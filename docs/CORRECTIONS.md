@@ -73,3 +73,15 @@ Nine points, all repaired in the report. Those that touch a statement or the pla
 | 8.1 | which boundary points of a component are its two marks: a sketch | shorter proof by reflection across the banks (report, piece 8e) |
 
 Section 10 is contained in theorem 1.3 of the quantum zipper library, the part of 7.1 without force in its theorem 1.2.
+
+## Sections 3 to 6 (group L, 24 December)
+
+All statements are true, for every k in (0,4) and every weight, the critical one included; every computation was done
+again. Thirteen places are too short or imprecise for Lean (table 1.2 of the report). Those that change a statement:
+
+| Place | What | Repair |
+|---|---|---|
+| 3.1 | the fields for which it holds are not listed, and later sections use it for wedges, beads, disks and component fields | state it for the class of fields that are locally (zero boundary or mixed field) + continuous function |
+| 3.3 | "every similarity chart of a given type" and "a single Borel rule" are not formulas; the marked point is part of the input | one statement for one chart, one abstract statement for the group |
+| Section 4, beginning | "conditioned to stay positive" is defined only for positive drift | the norm of a three-dimensional Brownian motion with drift, for all d ≥ 0 at once |
+| 6.3 | "an initial segment, with a choice at the atom" | there are a Poisson process and a level such that the marks are the points below it, or up to it |
