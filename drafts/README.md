@@ -15,6 +15,8 @@ its imports. When both groups agree to a statement, it moves out of this folder.
 | `MoT/Anc_3*`, `Anc_4*`, `Anc_5*` (words `Anc3Def`, `Anc4Def`, `Anc5Def`; tests `Anc3Test`, `Anc4Test`; 4.1 is in `LevDrift.lean`) | exact statements of 3.1, 3.2, 3.3; from the text of Section 3: the class of fields, splitting, comparison of Gaussian fields, the rooted formula; of Section 4: the charts by last zero and level, decay, insertions, excursions, tails, given sizes, subordinators, labels, pinches; of Section 5: observation, common arc, gauges, a chain as a record. **All of this is border** | |
 | `MoT/Anc_6*` to `Anc_10_1` (words `Anc6Def`, `Anc6EDef`, `Anc7Def`, `Anc8Def`) | exact statements of 6.1, 6.2, 6.3, 7.1, 7.2, 8.1, 8.2, 9.1, 10.1 | |
 | `MoT/Anc_11*`, `Anc_12*`, `Anc_13*` (words `Anc11Def`, `Anc11Slit`, `Anc12Def`, `Anc12Weld`, `Anc13Def`) | exact statements of 11.1 to 11.4, 11.6, 12.1, 12.2, 13.1 to 13.4; border statements 11.1, 11.6, 12.1. In place of 13.2: the fan in one half-plane wedge | |
+| `MoT/AncAdd.lean` | two additions to 13.3 and to the kernel of Section 16, asked for by group A | |
+| `MoT/Sec22G8*.lean`, `Sec02C9.lean` (words `S02C9Def`), `Sec02C8b.lean` | exact statements of 22.G8 and 2.C9 (both proved), and what 2.C9 uses of 2.C8b | |
 | `MoT/Anc_15*`, `Anc_16*` (words `Anc15Def`, `Anc16Def`, `AncLen`) | exact statements of 15.1 (first half), 15.4, 16.1, 16.2 and of the passages which other sections use. `AncItems.lean` proves items 1.2, 1.4, 1.5 from them | |
 
 ## The words for the surfaces: how the text was read
