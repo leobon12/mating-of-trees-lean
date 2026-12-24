@@ -34,3 +34,15 @@ disks) and the *surface* (the same with the contour forgotten): 27.3 and the out
 the last sentence of 27.6 the surface, 28.1 goes from one to the other by 27.4. Proposal: both get a name in Lean;
 the record is the definition, the surface is its image, and that the surface determines the record (27.4) is part of
 item 1.14. Wherever the paper says "determines", the item is stated for the surface, the stronger reading.
+
+## Sections 14 to 16 (group L, 24 December)
+
+All ten statements are true as written, for all 0 < k < 4 and all weights of which they speak. Eight points of
+precision, all repairable, in the table 1.2 of the report; those that touch a statement: 14.3 (say which sets are
+meant by "whenever the local count limits hold"), 15.1 (the law after the hit is a law of stopped paths), 15.4 (the
+conditional law of a decorated chain is a kernel on chains), 16.1 (fix one direction; the clause "no interval of times
+lies in contacts" separately).
+
+Two shorter ways are proposed, **not yet read by a second person**: 15.4 without Section 14, by choosing the contact by
+the local time of the driver (report, 2.1); 16.1 from the pair of rays of nodes 74.0 and 77.1 (report, 2.4). The proofs
+of the text are right and remain the fallback. Lines 433 to 760 of part 22 are not needed, because node 76.6 is proved.
