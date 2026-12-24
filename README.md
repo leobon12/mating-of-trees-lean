@@ -20,8 +20,7 @@ contour read from the space (`S27IS`); the whole of 29.2 (`S29AR.lemma29_2`); in
 every definition, all 157 numbered statements which have a Lean statement, and all their proofs. There is no `sorry`, and the only axioms are
 Lean's three standard ones, `propext`, `Classical.choice` and `Quot.sound`. [`OPEN.md`](OPEN.md) lists the 157 statements. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the
 19 items and of all words which their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
-`MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md). New files are written in [`drafts/`](drafts) first; a program puts
-them in their places in `MoT/`.
+`MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md).
 
 ## The text
 

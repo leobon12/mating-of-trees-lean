@@ -4,6 +4,9 @@ A statement is frozen when both groups have compared it with the text and agree.
 statement, or a definition it uses, without the procedure in rule 3 of [`WHO-DOES-WHAT.md`](WHO-DOES-WHAT.md). The body
 stays `sorry` until the proof is there; the proof does not change the file of the statement.
 
+The files named below as `drafts/MoT/...` were removed from the tree on 24 December 2026, when all proofs were in `MoT/`; they are in the
+history, last in commit 93fa4f6.
+
 | Statements | Files | SHA-256 | Frozen | Read by |
 |---|---|---|---|---|
 | 1.1, 1.2, 1.3; items 1.6, 1.7, 1.8 | `drafts/MoT/TopDefs.lean` | `3c3726ad870a51ef65a9f61e8180551608ce522bc75892e972d824b5d3fcb29d` | 24 December 2026 | author and one reader of group L; two readers of group A |

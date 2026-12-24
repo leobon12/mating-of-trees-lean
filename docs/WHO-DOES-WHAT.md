@@ -5,6 +5,8 @@ keeps them on different things. **Read it before you start something, and again 
 
 Last change: 2026-12-24, by group L.
 
+The folder `drafts/`, which several rows name, was removed on 24 December 2026 by agreement of both groups; its files are in the history (last in commit 93fa4f6).
+
 ## Rules
 
 1. What stands in the table of a group belongs to it. The other group does not start it.
