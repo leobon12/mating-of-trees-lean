@@ -169,6 +169,19 @@ jobs:
           "$COMPARATOR_LANDRUN" --best-effort --ro / --rw /dev -ldd -add-exec \
             -- /bin/sh -c 'printf escaped > "$1"' sh "$probe" || true
           test ! -e "$probe"
+      - name: Add more swap, as far as the disk allows
+        shell: bash
+        run: |
+          # 23.6 needed 29 GB on our machine. Up to 32 GB more, and 10 GB of the disk stay free.
+          if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
+            free=$(df --output=avail -BG / | tail -n 1 | tr -dc '0-9')
+            more=$((free - 10))
+            if [ "$more" -gt 32 ]; then more=32; fi
+            if [ "$more" -ge 4 ]; then
+              sudo fallocate -l "${more}G" /swap2.lean && sudo chmod 600 /swap2.lean && sudo mkswap -q /swap2.lean && sudo swapon /swap2.lean
+            fi
+          fi
+          df -h /; free -g
       - name: Compare, the wrong copy first
         shell: bash
         env:
