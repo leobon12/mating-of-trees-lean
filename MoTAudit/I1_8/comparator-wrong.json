@@ -1,0 +1,13 @@
+{
+  "challenge_module": "MoTAudit.I1_8.ChallengeWrong",
+  "solution_module": "MoTAudit.I1_8.Solution",
+  "theorem_names": [
+    "MoTAudit.item_1_8"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

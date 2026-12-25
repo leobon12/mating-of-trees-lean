@@ -20,3 +20,7 @@ lean_lib MoT where
 @[default_target]
 lean_lib MoTWeld where
   globs := #[.submodules `MoTWeld]
+
+/-- The comparator pairs: statements restated over Mathlib, and their proofs from the library. Not built by default. -/
+lean_lib MoTAudit where
+  globs := #[.submodules `MoTAudit]
