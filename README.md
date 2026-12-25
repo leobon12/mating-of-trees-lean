@@ -108,13 +108,13 @@ nitromannitol:
 
 | Statement | State |
 |---|---|
-| 1.3, 1.6, 1.7, 1.8, 23.6 | accepted at the present Lean files |
+| 1.1, 1.2, 1.3, 1.6, 1.7, 1.8, 11.7, 14.3, 23.6 | accepted at the present Lean files |
+| 23.5, for the whole field; the local sentence of the lemma is not in the pair | accepted at the present Lean files |
 | 1.12, the last sentence and the analogue of the mesh sentences (two pairs) | accepted at the present Lean files |
-| 1.1, 1.2, 11.7, 14.3, 23.5 (whole field) | accepted at earlier commits; the repeat at the present files is running |
 
-In each pair of the first two rows, a copy with one place changed on purpose was refused, as it must be. The files
-`Challenge*.lean` state theorems with `sorry` on purpose, and no proof uses them. Other statements have no pair, and no
-second kernel has checked the whole library.
+In each pair, a copy with one place changed on purpose was refused, as it must be. The proofs were compiled before the
+comparison, outside comparator's sandbox. The files `Challenge*.lean` state theorems with `sorry` on purpose, and no proof
+uses them. Other statements have no pair, and no second kernel has checked the whole library.
 
 ## How to check it yourself
 
