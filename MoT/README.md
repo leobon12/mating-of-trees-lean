@@ -21,20 +21,19 @@ one the statement is in the file with its number, the definitions made for it in
 Needed:
 
 - Lean in the version of `lean-toolchain` (`elan` installs it);
-- access with `git` to two private repositories: `nitromannitol/Imaginary-Geometry-dev` (*Imaginary Geometry* II to IV) and
-  `leobon12/lean-research` (`InteractingSLE`, `QuantumZipper`, `LQGMetric` and others, on which that library builds).
+- `git`. All sources are public: `Imaginary-Geometry-dev` (*Imaginary Geometry* II to IV) and, through it, `lean-formalizations`
+  (`InteractingSLE`, `QuantumZipper`, `LQGMetric` and others) and Mathlib.
 
 The first time:
 
     ./check.sh              fetches everything, then builds
 
-`lake build` alone does not work in a fresh clone. The library reaches the files of `lean-research` through a link, and `./check.sh fetch`
-puts them where the link points. After that, `lake build` works as usual. Other commands:
+This compiles about 36,500 modules: on a machine with 4 cores it takes most of a day or longer. Other commands:
 
     ./check.sh build MoT.Item11                          one file and what it needs
     ./check.sh axioms MoT.Anc_10_1 MoT.Anc.anc_10_1      the axioms of a declaration (module, then names), after a build
     ./check.sh open                                      compares the `sorry`s in `MoT/` with `OPEN.md`; needs no build
-    LEAN_RESEARCH=/path/to/clone ./check.sh              with a clone of `lean-research` which is already there
 
-The commit of the library is in `lakefile.lean`, and the commit of `lean-research` which belongs to it is in `check.sh`. Change both together.
-The first run writes `lake-manifest.json`, which has to be committed.
+The commit of the library is in `lakefile.lean`; `lake-manifest.json` has the commits of all packages. To change it: edit `lakefile.lean`,
+run `lake update ig_blueprint`, and commit both files. Do not write `import LQGMetric`: `lean-formalizations` has the modules of
+that library, but not the file which imports them all. Import the modules which are needed.

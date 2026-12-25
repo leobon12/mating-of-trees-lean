@@ -13,7 +13,6 @@ import IGBlueprint.S53Dual
 import IGBlueprint.S60Lap
 import IGBlueprint.S76Quantum
 import IGBlueprint.S77Ordered
-import LQGMetric
 import MoT.S28C3B
 
 /-!

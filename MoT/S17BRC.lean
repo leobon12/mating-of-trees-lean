@@ -5,7 +5,6 @@ import IGBlueprint.Lib.N50_2FinYSim
 import IGBlueprint.Lib.N73_1FinSym
 import IGBlueprint.S32Walls
 import IGBlueprint.S76WeldingData
-import LQGMetric
 import MoT.SfcCurve
 
 /-!
