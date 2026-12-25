@@ -15,7 +15,8 @@ open IGBlueprint
 
 namespace MoT.N23
 
-/-- **The last sentence of Remark 1.12.** For every pair `H` of Minkowski lengths and every bounded Borel function `f` of the
+/-- **The analogue of the mesh sentences of Remark 1.12.** It follows from `item_1_12_last`, which is the last sentence of
+the remark (`area_of_last` in `N23_6Remark.lean`). For every pair `H` of Minkowski lengths and every bounded Borel function `f` of the
 curve which does not change under rotations, there are Borel functions `g n` of the observations `(H(j/n))_{j ∈ ℤ}` whose mean
 square distance to `f` tends to `0`: the mean conditional variance of `f` tends to `0`. -/
 theorem n1_12_area (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (H : Contour → ℝ → ℝ × ℝ) (hH : IsContentPair γ H)

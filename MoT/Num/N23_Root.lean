@@ -169,7 +169,7 @@ theorem n23_6_differences (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measu
     ∀ t : ℝ, ∀ᵐ c ∂Sfc.curveLaw γ, ∀ i z, IsNetMass γ c t i z → IsNetContent γ c t i z :=
   Piece.n23_6_differences γ hγ m hm hchart
 
-/-! ## The last sentence of 1.12 -/
+/-! ## The analogue of the mesh sentences of 1.12 -/
 
 /-- **1.12, mesh.** A bounded Borel function of an almost surely continuous process is a limit in `L²` of functions of its
 values at the multiples of `1/n`. Measure theory only. -/
@@ -328,7 +328,8 @@ theorem isFinite_curveLaw (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : IsFiniteMeasure (S
   have : IsProbabilityMeasure (Sfc.curveLaw γ) := MoT.Pf.S17_N17_3b.curve_prob hγ
   infer_instance
 
-/-- **The last sentence of Remark 1.12.** The statement of `N1_12_area.lean`. -/
+/-- **The analogue of the mesh sentences of Remark 1.12.** The statement of `N1_12_area.lean`. It follows from
+`item_1_12_last`, which is the last sentence of the remark (`area_of_last` in `N23_6Remark.lean`). -/
 theorem n1_12_area_root (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (H : Contour → ℝ → ℝ × ℝ) (hH : IsContentPair γ H)
     (f : Contour → ℝ) (hf : Measurable f) (hb : ∃ M, ∀ c, |f c| ≤ M) (hr : ∀ (θ : ℝ) (c : Contour), f (Sfc.rotate θ c) = f c) :
     ∃ g : ℕ → (ℤ → ℝ × ℝ) → ℝ, (∀ n, Measurable (g n)) ∧
