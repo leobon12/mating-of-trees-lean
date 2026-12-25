@@ -5,25 +5,25 @@ planar maps. Duplantier, Miller and Sheffield show that such a surface, explored
 is the same thing as two random continuum trees glued along their branches, a "mating": the two trees are coded by a pair
 of correlated Brownian motions, and this pair determines both the surface and the curve. On the way they show how such
 surfaces can be cut along SLE curves and welded back together.
-The 19 numbered items of Section 1 of the paper are proved here, in Lean 4, all but the last sentence of Remark 1.12. The
-proof has 98 numbered statements of its own; 96 of them are covered so far and 2 are in work.
+The 19 numbered items of Section 1 of the paper are proved here, in Lean 4. The proof has 98 numbered statements of its own; all of them are
+proved in Lean too.
 
 This repository is for a formalization in Lean 4 of Section 1 of Bertrand Duplantier, Jason Miller and
 Scott Sheffield, *Liouville quantum gravity as a mating of trees*
 ([arXiv:1409.7055v4](https://arxiv.org/abs/1409.7055v4)): all 19 numbered items, with the corrections and
 qualifications that the proof in [`paper/`](paper) makes to them. The last sentence of Remark 1.12, on the Euclidean analogue of
-Holden and Sun (statements 23.4 to 23.6 of the proof, of which 23.4 is proved), is in work.
+Holden and Sun, is there too (statements 23.4 to 23.6 of the proof).
 
-**State (25 December 2026):** 176 Lean statements proved; 96 of 98 numbered statements covered, 2 in work. The goal is
+**State (25 December 2026):** 181 Lean statements proved; 98 of 98 numbered statements covered, none in work. The goal is
 that nothing is assumed beyond Mathlib. The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
-groups. [`OPEN.md`](OPEN.md) lists the 176 statements: 22 for the 19 items, 113 for numbered statements of the proof, and
+groups. [`OPEN.md`](OPEN.md) lists the 181 statements: 23 for the 19 items, 117 for numbered statements of the proof, and
 41 for statements in its running text. There is no `sorry`, and the only axioms are Lean's three standard ones. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
 their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
 `MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md).
 
 ## The theorems
 
-The names are in the namespace `MoT.Items`. All are proved with no axiom beyond `propext`, `Classical.choice`, `Quot.sound`.
+The names are in the namespace `MoT.Items` (`item_1_12_last`: `MoT.N23`). All are proved with no axiom beyond `propext`, `Classical.choice`, `Quot.sound`.
 
 | Item | What it says | Lean |
 |---|---|---|
@@ -36,7 +36,7 @@ The names are in the namespace `MoT.Items`. All are proved with no axiom beyond 
 | 1.9 | cone and space-filling curve: Brownian motion | [`item_1_9`](MoT/ItemsB.lean) |
 | 1.10 | the covariance for all κ′ > 4 | [`item_1_10`](MoT/ItemsB.lean) |
 | 1.11 | the pair of lengths determines everything; each half; the scale | [`item_1_11`](MoT/ItemsB.lean), [`item_1_11_halves`](MoT/ItemsB.lean), [`item_1_11_scale`](MoT/ItemsB.lean) |
-| 1.12 | observations on a mesh; last sentence in work | [`item_1_12`](MoT/ItemsB.lean) |
+| 1.12 | observations on a mesh; the Euclidean analogue | [`item_1_12`](MoT/ItemsB.lean), [`item_1_12_last`](MoT/Num/N23_6Remark.lean) |
 | 1.13 | ancestor free times: stable processes, and the Brownian case | [`item_1_13`](MoT/ItemsB.lean), [`item_1_13_brownian`](MoT/ItemsB.lean) |
 | 1.14 | forested wedges; the glued space; left and right | [`item_1_14`](MoT/ItemsC.lean), [`item_1_14_quotient`](MoT/ItemsC.lean), [`item_1_14_sides`](MoT/ItemsC.lean) |
 | 1.15 | two forested lines make a wedge | [`item_1_15`](MoT/ItemsC.lean) |
@@ -44,13 +44,6 @@ The names are in the namespace `MoT.Items`. All are proved with no axiom beyond 
 | 1.17 | forested lines and the cone | [`item_1_17`](MoT/ItemsC.lean) |
 | 1.18 | the quantum zipper for SLE_κ′ | [`item_1_18`](MoT/ItemsD.lean) |
 | 1.19 | the changes of the lengths | [`item_1_19`](MoT/ItemsD.lean) |
-
-## In work
-
-The numbered statements of the proof which are in work:
-
-- 23.5: chaos on the chord's content, in work
-- 23.6: Minkowski lengths determine the curve, in work
 
 ## Where the Lean form differs from the paper
 
@@ -63,7 +56,7 @@ The comment above each item says it in full. In short:
 - **1.9** a half is cut open along its banks; the curve in the past half is read backwards.
 - **1.10** the whole range, also κ′ > 8.
 - **1.11** the scale of the embedding is fixed (`item_1_11_scale`); `item_1_11_halves` is an addition.
-- **1.12** the last sentence, on a theorem of another paper, is in work.
+- **1.12** the last sentence, on a theorem of another paper, is a statement of its own; the curve is recovered up to a rotation.
 - **1.13** the range of γ is that of Section 1.4.2 of the paper.
 - **1.14** two clauses are added which show that the definition does not depend on auxiliary data; the gluing is
   constructed, and the weight in the left and right statement is positive.
@@ -113,7 +106,7 @@ Earlier Lean on mating of trees is not used.
 
 The commit of the first library is in `lakefile.lean`, the commit of the others in `check.sh`. Lean version: see `lean-toolchain`, the same as there.
 
-What is in work, and where clauses of the text stand in further theorems, is in [`docs/SCOPE.md`](docs/SCOPE.md).
+Which clauses of the text stand in further theorems is said in [`docs/SCOPE.md`](docs/SCOPE.md).
 Who does what is in [`docs/TWO-GROUPS.md`](docs/TWO-GROUPS.md).
 
 ## License

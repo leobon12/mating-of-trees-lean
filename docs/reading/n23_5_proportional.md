@@ -1,5 +1,7 @@
 # 23.5, step e (`n23_5_proportional`): a proof on paper, with a cut into lemmas
 
+> This page is the plan from before the proof. The statement and all inputs which it calls open are proved now (`MoT/Num/N23_5e_*.lean`).
+
 The statement is in MoT/Num/N23_5_proportional.lean. Two readers found it true as typed; no extra hypothesis is needed. Nothing of the
 proof is written in Lean. The page was written from the text (paper/proof.tex l.10834-10961) without the definitions of this
 repository at hand; a row "NOT CHECKED" means this. File names N23_Root and N23_Zip refer to MoT/Num; lines are approximate.

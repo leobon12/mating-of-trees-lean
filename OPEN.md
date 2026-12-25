@@ -3,7 +3,7 @@
 This list is written by a program. In this tree the word `sorry` stands only at the statements of this list, once at each. Everything
 else is proved from them.
 
-**0 open statements.** Of 176 numbered statements 176 are proved completely, 0 rest on open ones.
+**0 open statements.** Of 181 numbered statements 181 are proved completely, 0 rest on open ones.
 
 "Id" is the number of the piece in the table of the whole proof (`docs/map.tsv`), or the number in the text. "Above" is the number of the
 numbered statements which rest on the open one (a numbered statement which is open itself counts too).
@@ -35,6 +35,7 @@ This list is about the tree `MoT/`.
 | `MoT.Sfc.item1_11` | `MoT/SfcItems.lean` | proved |
 | `MoT.Sfc.item1_11_scale` | `MoT/SfcItems.lean` | proved |
 | `MoT.Sfc.item1_12_mesh` | `MoT/SfcItems.lean` | proved |
+| `MoT.N23.item_1_12_last` | `MoT/Num/N23_6Remark.lean` | proved |
 | `MoT.Lev.item_1_13` | `MoT/LevCone.lean` | proved |
 | `MoT.For.item1_14` | `MoT/ForItems.lean` | proved |
 | `MoT.For.item1_15` | `MoT/ForItems.lean` | proved |
@@ -148,6 +149,10 @@ This list is about the tree `MoT/`.
 | `MoT.Pf.S21_main.thm23_2` | `MoT/Pf/S21_main.lean` | proved |
 | `MoT.Sfc.thm23_3` | `MoT/SfcInverse.lean` | proved |
 | `MoT.N23.n23_4` | `MoT/Num/N23_4.lean` | proved |
+| `MoT.N23.n23_5` | `MoT/Num/N23_5.lean` | proved |
+| `MoT.N23.n23_5_exists` | `MoT/Num/N23_5l_Main.lean` | proved |
+| `MoT.N23.n23_5_local` | `MoT/Num/N23_5l_Main.lean` | proved |
+| `MoT.N23.n23_6` | `MoT/Num/N23_6.lean` | proved |
 | `MoT.Lev.lemma_24_1` | `MoT/LevRecord.lean` | proved |
 | `MoT.Lev.lemma_24_2` | `MoT/LevRecord.lean` | proved |
 | `MoT.Sk24.thm24_3` | `MoT/Sk24Join.lean` | proved |
@@ -399,5 +404,7 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.Items.item_1_18_pieces` | `MoT/ItemsSupB4.lean` | proved |
 | `MoT.Items.item_1_18_clock` | `MoT/ItemsSupB4.lean` | proved |
 | `MoT.Items.item_1_19_point` | `MoT/ItemsSupB4.lean` | proved |
+| `MoT.N23.lemma_23_5` | `MoT/Num/N23_5l_Main.lean` | proved |
+| `MoT.N23.n1_12_area` | `MoT/Num/N1_12_area.lean` | proved |
 
 Left out: `MoT.Anc.anc_4_text_cont` (not needed: its only use, the continuity at the critical weight, is proved directly (13.W)).

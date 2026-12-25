@@ -9,11 +9,11 @@ states and where it is in the text. Everything else is proved from these stateme
 - A result which `OPEN.md` calls proved uses only the three standard axioms of Lean: `propext`, `Classical.choice`, `Quot.sound`. A result
   which rests on open statements shows `sorryAx` too.
 
-The files and `OPEN.md` are written by a program, except the folder `MoT/Num/`, its lines in `OPEN.md` and the three files `MoT/Pf/N23_4_*.lean`. Do not edit them here: a change would be lost the next time. When a proof is finished, the
+The files and `OPEN.md` are written by a program, except the folder `MoT/Num/`, its lines in `OPEN.md` and the files `MoT/Pf/N23_4_*.lean` and `MoT/S23Z*.lean`. Do not edit them here: a change would be lost the next time. When a proof is finished, the
 `sorry` disappears and the line in `OPEN.md` goes away.
 
-The folder [`Num/`](Num) has the numbered statements 11.5, 11.7, 11.8, 14.1, 14.2, 14.3, 14.4, 15.2, 15.3, 18.2, 23.4, 24.7, 24.8, 24.9, 24.10, 25.3, 25.4 and 30.1 (`MoT.Num.n11_5` and so on; `MoT.N14.n14_1`, `n14_2`, `n14_3_cov` with `n14_3`, `n14_4` and
-`MoT.N23.n23_4` for Section 14 and 23.4), which no file outside it uses. For each
+The folder [`Num/`](Num) has the numbered statements 11.5, 11.7, 11.8, 14.1, 14.2, 14.3, 14.4, 15.2, 15.3, 18.2, 23.4, 23.5, 23.6, 24.7, 24.8, 24.9, 24.10, 25.3, 25.4 and 30.1 (`MoT.Num.n11_5` and so on; `MoT.N14.n14_1`, `n14_2`, `n14_3_cov` with `n14_3`, `n14_4` and
+`MoT.N23.n23_4`, `n23_5`, `n23_6` for Sections 14 and 23), which no file outside it uses. For each
 one the statement is in the file with its number, the definitions made for it in `...Def.lean`, and the other files with the number are parts of the proof.
 
 ## Building

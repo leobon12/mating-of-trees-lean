@@ -63,7 +63,8 @@ statement. The two that matter for the plan:
 
 23.4 to 23.6 serve only the last sentence of Remark 1.12 of the paper and are used by nothing else. 23.5 and 23.6 rest
 on the theorem of Lawler and Rezaei on the Minkowski content of SLE, of which nothing is in a library. **Decided on 24 December: 23.4, 23.5 and
-23.6 are left out of the project.** The rest of Remark 1.12 (the values at the multiples of 1/n are enough in the
+23.6 are left out of the project.** (Changed later that day: they are
+proved in `MoT/Num/`.) The rest of Remark 1.12 (the values at the multiples of 1/n are enough in the
 limit) stays; it comes out of the proof of 23.3.
 
 ## Sections 7 to 10 (group L, 24 December)

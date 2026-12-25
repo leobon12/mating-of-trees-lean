@@ -20,7 +20,8 @@ The comment above it gives the item in words, says what each clause of the Lean 
 | 1.9 cone and space-filling curve: Brownian motion | `item_1_9` | `ItemsB` |
 | 1.10 the covariance for all `κ' > 4` | `item_1_10` | `ItemsB` |
 | 1.11 the pair of lengths determines everything; each half by itself; the scale | `item_1_11`, `item_1_11_halves`, `item_1_11_scale` | `ItemsB` |
-| 1.12 observations on a mesh (without the last sentence) | `item_1_12` | `ItemsB` |
+| 1.12 observations on a mesh | `item_1_12` | `ItemsB` |
+| 1.12 last sentence, the Euclidean analogue | `MoT.N23.item_1_12_last` | `Num/N23_6Remark` |
 | 1.13 ancestor free times: stable processes | `item_1_13`, `item_1_13_brownian` | `ItemsB` |
 | 1.14 forested wedges; the glued space; left and right | `item_1_14`, `item_1_14_quotient`, `item_1_14_sides` | `ItemsC` |
 | 1.15 two forested lines make a wedge | `item_1_15` | `ItemsC` |

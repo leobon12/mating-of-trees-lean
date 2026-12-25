@@ -152,7 +152,7 @@ theorem item_1_11_scale (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {Ω : Type} [Measurabl
 `g n` tends to `0`. The best `g n` is the conditional mean, so this says that the mean conditional variance of every such `f` tends to `0`.
 
 *Difference from the paper.* The meshes `1/n` need not be nested. The last sentence of the remark, on the analogue for Euclidean area (a
-theorem of Holden and Sun), is left out. The other sentences of the remark compare methods of proof and contain no claim. -/
+theorem of Holden and Sun), is a theorem of its own, `MoT.N23.item_1_12_last`. The other sentences of the remark compare methods of proof and contain no claim. -/
 theorem item_1_12 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (f : DSphere γ 1 → ℝ) (hf : Measurable f) (hb : ∃ M, ∀ y, |f y| ≤ M) :
     ∃ g : ℕ → (ℤ → ℝ × ℝ) → ℝ, (∀ n, Measurable (g n)) ∧
       ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (h : Ω → PlaneField) (ξ : Ω → Contour), AnyCoupled γ P h ξ →
