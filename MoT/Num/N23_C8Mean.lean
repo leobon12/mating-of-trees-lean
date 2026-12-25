@@ -190,5 +190,3 @@ theorem mean_pos {γ : ℝ} (hγ : γ ∈ Ioo 0 2) (h1 : OnePoint γ) (h4 : Step
   exact absurd (ha.trans_le h3) (lt_irrefl _)
 
 end MoT.N23.C8
-
-#print axioms MoT.N23.C8.mean_pos

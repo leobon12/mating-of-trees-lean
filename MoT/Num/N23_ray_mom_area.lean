@@ -555,5 +555,3 @@ theorem low_dens {γ : ℝ} (hγ : γ ∈ Ioo 0 2) (n : ℕ) (hn : 2 ≤ n) :
   exact mul_le_mul' hκ2 le_rfl
 
 end MoT.N23.RayMom
-
-#print axioms MoT.N23.RayMom.low_dens

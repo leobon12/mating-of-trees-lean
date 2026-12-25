@@ -221,11 +221,5 @@ theorem stationary_copy {κ : ℝ} (hκ : κ ∈ Ioo 0 4) :
   have := isProbabilityMeasure_tiltLaw hκ
   exact ⟨_, inferInstance, (tiltLaw κ).prod P, inferInstance, _, θ, Y, hθ, hY, he.mono fun _ h => h.2, hlaw⟩
 
-#print axioms tiltEq_mono
-#print axioms tiltEq_iff_gapEq
-#print axioms map_gapLaw_eq_tiltLaw
-#print axioms exists_isTiltedAngle
-#print axioms exists_stationary_copy
-#print axioms stationary_copy
 
 end MoT.N23

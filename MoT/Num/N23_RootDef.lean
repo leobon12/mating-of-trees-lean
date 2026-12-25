@@ -1,5 +1,5 @@
 import MoT.Num.N23_Chord
-import MoT.Num.N23_6
+import MoT.Num.N23_6Def
 
 /-! # The definitions of the root of 23.5 and 23.6
 

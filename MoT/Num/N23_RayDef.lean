@@ -1,5 +1,5 @@
 import MoT.Num.N23_RootDef
-import MoT.Num.N23_5
+import MoT.Num.N23_5Def
 import MoT.SfcCurve
 import MoT.SfcConeDef
 

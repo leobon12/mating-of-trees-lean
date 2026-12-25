@@ -1,5 +1,5 @@
 import MoT.Num.N23_RootDef
-import MoT.Num.N23_5
+import MoT.Num.N23_5Def
 import MoT.S03A5I
 import MoT.S03F1
 import MoT.S03F1I
@@ -1181,5 +1181,3 @@ theorem n23_5_chaos (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (Ω : Type) [MeasurableSpa
   exact hd z hz
 
 end MoT.N23.Piece
-
-#print axioms MoT.N23.Piece.n23_5_chaos

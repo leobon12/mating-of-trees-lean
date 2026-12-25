@@ -20,7 +20,7 @@ namespace MoT.N23.Piece
 open MoT.N23
 
 theorem ray_compare (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measure ℝ) (hm : IsChordContent γ m)
-    (hchart : type_of% @content_change_of_chart) (h5 : type_of% (n23_5 γ hγ))
+    (hchart : type_of% @content_change_of_chart) (h5 : Stmt23_5 γ)
     (hcov : ∀ S : Set Curve, (∀ᵐ C ∂adjLaw (γ ^ 2) 0 0, C ∈ S) → ∀ t : ℝ, ∀ᵐ c ∂Sfc.curveLaw γ, ∀ i,
       MoT.N23.Rays.Covered S (Sfc.walk (γ ^ 2) c t i))
     (hcon : ∀ t : ℝ, ∀ᵐ c ∂Sfc.curveLaw γ, ∀ i, MoT.N23.Rays.ContactsNull (dim γ) (Sfc.walk (γ ^ 2) c t i))

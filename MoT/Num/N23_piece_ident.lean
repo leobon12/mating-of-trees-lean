@@ -505,7 +505,7 @@ open PieceId
 /-- `piece_ident` from its five inputs: 23.5 (`h5`), the chord is open (`hopen`), the energy of the content (`hen`), the rule of the
 length for the free field of the plane in the shore charts of the chord (`hedge`), and the chaos over a fixed base (`hloc`). -/
 theorem piece_ident_of (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measure ℝ) (hm : IsChordContent γ m)
-    (h5 : type_of% (n23_5 γ hγ))
+    (h5 : Stmt23_5 γ)
     (hopen : ∀ᵐ C ∂adjLaw (γ ^ 2) 0 0, OpenChord C)
     (hen : ∀ᵐ C ∂adjLaw (γ ^ 2) 0 0, ∀ p : ℝ, 0 < p → p < dim γ → HasFiniteEnergy ((m C).map (point C)) p)
     (hedge : ∀ᵐ C ∂adjLaw (γ ^ 2) 0 0, ∀ᵐ g ∂planeGFF, MoT.Pf.S18_N4.Edge γ g C)

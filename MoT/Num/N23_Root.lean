@@ -1,7 +1,6 @@
 import MoT.Num.N23_RootDef
-import MoT.Num.N23_5
-import MoT.Num.N23_6
-import MoT.Num.N1_12_area
+import MoT.Num.N23_5Def
+import MoT.Num.N23_6Def
 import MoT.Num.N23_4Root
 import MoT.Num.N23_5_chaos
 import MoT.Num.N23_5_constant
@@ -158,7 +157,7 @@ theorem n23_seed (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measure ℝ) (
 /-- **23.6, b.** ("A local comparison", "Continuity including the seeds".) Finite mass at the seed and a continuous version,
 from 23.5 on localized patches. -/
 theorem n23_6_continuity (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measure ℝ) (hm : IsChordContent γ m)
-    (hchart : type_of% @content_change_of_chart) (h5 : type_of% (n23_5 γ hγ))
+    (hchart : type_of% @content_change_of_chart) (h5 : Stmt23_5 γ)
     (hseed : type_of% (n23_seed γ hγ m hm))
     (hrays : type_of% (n23_6_rays γ hγ m hm hchart)) : ∃ H : Contour → ℝ → ℝ × ℝ, IsMassPair γ H :=
   Piece.n23_6_continuity γ hγ m hm hchart h5 (Piece.n23_6_rays_cover γ hγ)
@@ -234,7 +233,7 @@ theorem measurable_content_image (γ : ℝ) (m : Curve → Measure ℝ) (hm : Me
   Piece.measurable_content_image γ m hm h
 
 /-- **23.5.** The statement of `N23_5.lean`. -/
-theorem n23_5_root (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : type_of% (n23_5 γ hγ) := by
+theorem n23_5_root (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : Stmt23_5 γ := by
   obtain ⟨m, hm⟩ := chord_content γ hγ
   replace hm : IsChordContent γ m := hm
   obtain ⟨c, hc, hid⟩ := n23_5_identity γ hγ
@@ -295,7 +294,9 @@ theorem n23_6_relations (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measure
     (fun S hS y => Piece.ray_content γ hγ hrays S hS y)
 
 /-- **23.6.** The statement of `N23_6.lean`. -/
-theorem n23_6_root (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : type_of% (n23_6 γ hγ) := by
+theorem n23_6_root (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
+    ∃ H : Contour → ℝ → ℝ × ℝ, IsContentPair γ H ∧
+      ∃ G : (ℝ → ℝ × ℝ) → Contour, Measurable G ∧ ∀ᵐ c ∂Sfc.curveLaw γ, ∃ θ : ℝ, c = Sfc.rotate θ (G (H c)) := by
   obtain ⟨m, hm⟩ := chord_content γ hγ
   replace hm : IsChordContent γ m := hm
   have hchart := @content_change_of_chart

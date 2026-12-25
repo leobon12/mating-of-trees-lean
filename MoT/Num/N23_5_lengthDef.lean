@@ -1,5 +1,5 @@
 import MoT.Num.N23_RootDef
-import MoT.Num.N23_5
+import MoT.Num.N23_5Def
 import MoT.Anc3Def
 
 /-! # 23.5, d: the definitions of the four steps to a common quantum length of the chord

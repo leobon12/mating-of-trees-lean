@@ -976,8 +976,3 @@ theorem n23_6_contacts_of_fwd (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → M
   exact contactsNull_of_fwd hd hchart (h1 i) (h2 i)
 
 end MoT.N23.Piece
-
-#print axioms MoT.N23.Rays.contactsNull_of_fwd
-#print axioms MoT.N23.Rays.ae_energy
-#print axioms MoT.N23.Rays.ae_inHalf
-#print axioms MoT.N23.Piece.n23_6_contacts_of_fwd

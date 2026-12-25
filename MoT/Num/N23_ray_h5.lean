@@ -1,4 +1,4 @@
-import MoT.Num.N23_5
+import MoT.Num.N23_5Def
 import MoT.S12NC
 import MoT.SfcCurve
 
@@ -26,7 +26,7 @@ def ChaosLength (γ : ℝ) (c : ℝ≥0) (g : PlaneField) (A : Curve) (φ : ℂ 
       Sfc.IsCommonLength γ (g + regular ⊤ φ) A ν ∧
       M = (c : ℝ≥0∞) • (ν.restrict (Ioo 0 1)).map (point A)
 
-theorem ray_h5 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (h5 : type_of% (n23_5 γ hγ)) :
+theorem ray_h5 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (h5 : Stmt23_5 γ) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ᵐ A ∂adjLaw (γ ^ 2) 0 0, ∀ᵐ g ∂planeGFF, ∀ φ : ℂ → ℝ, Continuous φ → ChaosLength γ c g A φ := by
   obtain ⟨c, hc, H⟩ := h5
   refine ⟨c, hc, ?_⟩

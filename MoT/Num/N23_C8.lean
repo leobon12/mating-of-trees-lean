@@ -57,7 +57,3 @@ theorem ae_full {γ : ℝ} (hγ : γ ∈ Ioo 0 2)
   C8.full hγ h7 hstart
 
 end MoT.N23
-
-#print axioms MoT.N23.mean_boxLim_pos
-#print axioms MoT.N23.ae_start_pos
-#print axioms MoT.N23.ae_full

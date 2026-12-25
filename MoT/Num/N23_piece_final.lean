@@ -22,7 +22,7 @@ open MoT.N23
 
 /-- `piece_ident` with the coupling step of 23.5 as a hypothesis. -/
 theorem piece_ident_of_lenC (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measure ℝ) (hm : IsChordContent γ m)
-    (h5 : type_of% (n23_5 γ hγ)) (hC : type_of% (n23_5_lenC γ hγ)) :
+    (h5 : Stmt23_5 γ) (hC : type_of% (n23_5_lenC γ hγ)) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ᵐ C ∂adjLaw (γ ^ 2) 0 0, ∀ (B : Window) (x y : ℝ), 0 < x → x < y → y < 1 →
       (∀ u ∈ Icc x y, C.run u = pt (point C u) ∧ point C u ∈ points B) → InjOn (point C) (Icc x y) →
       ∀ μ : Measure (Fld B), LocGFF B μ → ∀ᵐ k ∂μ, ∃ (M : Measure ℂ) (ν : Measure ℝ),
@@ -34,7 +34,7 @@ theorem piece_ident_of_lenC (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Mea
 /-- **23.6, the local comparison.** On a chord, the chaos over the content of a piece is a constant times the length of the piece, for
 every field which is near the piece a free field plus a continuous function. -/
 theorem piece_ident (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (m : Curve → Measure ℝ) (hm : IsChordContent γ m)
-    (h5 : type_of% (n23_5 γ hγ)) :
+    (h5 : Stmt23_5 γ) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ᵐ C ∂adjLaw (γ ^ 2) 0 0, ∀ (B : Window) (x y : ℝ), 0 < x → x < y → y < 1 →
       (∀ u ∈ Icc x y, C.run u = pt (point C u) ∧ point C u ∈ points B) → InjOn (point C) (Icc x y) →
       ∀ μ : Measure (Fld B), LocGFF B μ → ∀ᵐ k ∂μ, ∃ (M : Measure ℂ) (ν : Measure ℝ),

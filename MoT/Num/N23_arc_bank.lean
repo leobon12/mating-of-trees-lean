@@ -218,5 +218,3 @@ theorem arc_bank (p : ℝ → ℂ) (a b t : ℝ) (hat : a < t) (htb : t < b) (hc
     ring
 
 end MoT.N23
-
-#print axioms MoT.N23.arc_bank

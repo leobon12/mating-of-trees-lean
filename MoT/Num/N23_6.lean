@@ -1,4 +1,4 @@
-import MoT.Num.N23_6Def
+import MoT.Num.N23_Root
 
 /-! # Proposition 23.6
 
@@ -19,7 +19,7 @@ namespace MoT.N23
 /-- **Proposition 23.6.** There is a pair of Minkowski lengths, and it determines the curve up to rotation. -/
 theorem n23_6 (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
     ∃ H : Contour → ℝ → ℝ × ℝ, IsContentPair γ H ∧
-      ∃ G : (ℝ → ℝ × ℝ) → Contour, Measurable G ∧ ∀ᵐ c ∂Sfc.curveLaw γ, ∃ θ : ℝ, c = Sfc.rotate θ (G (H c)) := by
-  sorry
+      ∃ G : (ℝ → ℝ × ℝ) → Contour, Measurable G ∧ ∀ᵐ c ∂Sfc.curveLaw γ, ∃ θ : ℝ, c = Sfc.rotate θ (G (H c)) :=
+  n23_6_root γ hγ
 
 end MoT.N23

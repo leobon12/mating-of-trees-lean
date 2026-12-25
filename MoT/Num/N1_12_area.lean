@@ -1,4 +1,4 @@
-import MoT.Num.N23_6Def
+import MoT.Num.N23_Root
 
 /-! # Remark 1.12, last sentence: the analogue for Euclidean area
 
@@ -21,7 +21,7 @@ square distance to `f` tends to `0`: the mean conditional variance of `f` tends 
 theorem n1_12_area (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (H : Contour → ℝ → ℝ × ℝ) (hH : IsContentPair γ H)
     (f : Contour → ℝ) (hf : Measurable f) (hb : ∃ M, ∀ c, |f c| ≤ M) (hr : ∀ (θ : ℝ) (c : Contour), f (Sfc.rotate θ c) = f c) :
     ∃ g : ℕ → (ℤ → ℝ × ℝ) → ℝ, (∀ n, Measurable (g n)) ∧
-      Tendsto (fun n : ℕ => eLpNorm (fun c => f c - g n fun j => H c (j / n)) 2 (Sfc.curveLaw γ)) atTop (𝓝 0) := by
-  sorry
+      Tendsto (fun n : ℕ => eLpNorm (fun c => f c - g n fun j => H c (j / n)) 2 (Sfc.curveLaw γ)) atTop (𝓝 0) :=
+  n1_12_area_root γ hγ H hH f hf hb hr
 
 end MoT.N23

@@ -315,5 +315,3 @@ theorem full {γ : ℝ} (hγ : γ ∈ Ioo 0 2) (h7 : ∀ᵐ A ∂adjLaw (γ ^ 2)
   exact (tail_pos hA hm hτ htail hτ2 ht).trans_le (measure_mono (Icc_subset_Icc_left hτ1.le))
 
 end MoT.N23.C8
-
-#print axioms MoT.N23.C8.full

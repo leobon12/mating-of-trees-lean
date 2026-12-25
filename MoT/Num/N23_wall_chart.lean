@@ -1000,6 +1000,3 @@ theorem wall_chart (γ : ℝ) (hγ : γ ∈ Ioo 0 2) {U V : Window} {f : ℂ →
         measurableSet_Ioo).symm
 
 end MoT.N23.Piece
-
-#print axioms MoT.N23.Piece.piece_of_common
-#print axioms MoT.N23.Piece.wall_chart

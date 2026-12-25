@@ -306,5 +306,3 @@ theorem start_pos {γ : ℝ} (hγ : γ ∈ Ioo 0 2)
   · exact Or.inl hu1
 
 end MoT.N23.C8
-
-#print axioms MoT.N23.C8.start_pos
