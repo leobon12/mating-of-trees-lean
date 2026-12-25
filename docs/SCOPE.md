@@ -1,12 +1,11 @@
 # Scope
 
-175 Lean statements proved; 95 of 98 numbered statements covered, 3 in work:
+176 Lean statements proved; 96 of 98 numbered statements covered, 2 in work:
 
-- 11.7: SLE tends to critical curve, in work
 - 23.5: chaos on the chord's content, in work
 - 23.6: Minkowski lengths determine the curve, in work
 
-The proofs of 11.5, 11.8, 14.1, 14.2, 14.3, 14.4, 15.2, 15.3, 18.2, 23.4, 24.7, 24.8, 24.9, 24.10, 25.3, 25.4 and 30.1, which nothing else here uses, are in [`MoT/Num/`](../MoT/Num).
+The proofs of 11.5, 11.7, 11.8, 14.1, 14.2, 14.3, 14.4, 15.2, 15.3, 18.2, 23.4, 24.7, 24.8, 24.9, 24.10, 25.3, 25.4 and 30.1, which nothing else here uses, are in [`MoT/Num/`](../MoT/Num).
 
 Clauses of the text which stand in further theorems, not in the numbered ones: in 1.14 the glued space is the quotient of the text,
 Hausdorff, with closed pieces embedded (`S14HS`), and left and right forested wedges are told apart almost surely and exchanged by a reflection
