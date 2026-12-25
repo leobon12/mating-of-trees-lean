@@ -25,8 +25,8 @@ import MoT.Pf.S17_N17_3b
 /-! # 23.5, 23.6 and the last sentence of 1.12 from the content of the chord
 
 The two statements about the Minkowski content of `SLE` which are used are `chord_content` and `content_change_of_chart`
-(`N23_Chord.lean`). Every further step is a named lemma: proved in a file of its own, which this file imports, or still open with `sorry`
-(here, or in the imported file). No lemma may use another statement about the content: each gets the conclusions of the two as hypotheses (`IsChordContent γ m` for
+(`N23_Chord.lean`). Every further step is a named lemma, proved in a file of its own which this file imports.
+No lemma may use another statement about the content: each gets the conclusions of the two as hypotheses (`IsChordContent γ m` for
 `chord_content`, `type_of% @content_change_of_chart`). 23.4, which uses no content, is `n23_4_root`; 23.6 takes from it that the
 tree relations determine the curve. The theorems `n23_5_root`, `n23_6_root`, `n1_12_area_root` have the types of `n23_5`,
 `n23_6`, `n1_12_area`. The definitions are in `N23_RootDef.lean`; the file which proves a lemma imports that one and not
