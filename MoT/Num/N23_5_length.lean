@@ -5,6 +5,7 @@ import MoT.Num.N23_5_lenD
 import MoT.S12G
 import MoT.S12NC
 import MoT.S13GM
+import MoT.Pf.S18_N4base
 
 /-! # 23.5, d: the chord has a common quantum length, from the four steps -/
 
@@ -61,11 +62,11 @@ theorem ae_openChord (γ : ℝ) (hγ : γ ∈ Ioo 0 2) : ∀ᵐ A ∂adjLaw (γ 
   · exact key .left (show 0 < Side.sign .left * z.re by simp [Side.sign, h'])
   · exact key .right (show 0 < Side.sign .right * z.re by simp [Side.sign, h'])
 
-/-- **23.5, d.** The chord has a common quantum length (one measure which is the length from both sides). -/
-theorem n23_5_length (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+/-- The common length and the rule of the length in every shore chart, together. -/
+theorem n23_5_length_and_edge (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (g : Ω → PlaneField) (A : Ω → Curve)
     (hg : HasLawOn P g planeGFF) (hA : HasLawOn P A (adjLaw (γ ^ 2) 0 0)) (hi : IndepFun g A P) :
-    ∀ᵐ x ∂P, ∃ ν : Measure ℝ, Sfc.IsCommonLength γ (g x) (A x) ν := by
+    ∀ᵐ x ∂P, (∃ ν : Measure ℝ, Sfc.IsCommonLength γ (g x) (A x) ν) ∧ MoT.Pf.S18_N4.Edge γ (g x) (A x) := by
   have hlaw : P.map (fun x => (g x, A x)) = planeGFF.prod (adjLaw (γ ^ 2) 0 0) := by
     rw [(indepFun_iff_map_prod_eq_prod_map_map hg.1 hA.1).1 hi, hg.2, hA.2]
   have : IsProbabilityMeasure planeGFF := hg.2 ▸ (Measure.isProbabilityMeasure_map_iff hg.1).2 inferInstance
@@ -73,7 +74,8 @@ theorem n23_5_length (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (Ω : Type) [MeasurableSp
   obtain ⟨Z, _, ρ, _, W, hW, hdiff⟩ := n23_5_lenC γ hγ
   set μg := planeGFF with hμg
   set μc := adjLaw (γ ^ 2) 0 0 with hμc
-  have key : ∀ᵐ p ∂(μg.prod ρ).prod μc, ∃ ν : Measure ℝ, Sfc.IsCommonLength γ p.1.1 p.2 ν := by
+  have key : ∀ᵐ p ∂(μg.prod ρ).prod μc,
+      (∃ ν : Measure ℝ, Sfc.IsCommonLength γ p.1.1 p.2 ν) ∧ MoT.Pf.S18_N4.Edge γ p.1.1 p.2 := by
     set W' := hW.1.mk W with hW'
     have hW'm : Measurable W' := hW.1.measurable_mk
     have hmap : ((μg.prod ρ).prod μc).map (Prod.map W' id) = (thickField γ 4).prod μc := by
@@ -90,18 +92,35 @@ theorem n23_5_length (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (Ω : Type) [MeasurableSp
         ∃ φ : ℂ → ℝ, ContinuousOn φ IGBlueprint.H ∧ restrictField hWin p.1.1 = W' p.1 + regular hWin φ :=
       (Measure.quasiMeasurePreserving_fst (μ := μg.prod ρ) (ν := μc)).ae h3'
     filter_upwards [h1, h2, h3] with p ⟨ν, hν⟩ hin ⟨φ, hφ, hG⟩
-    exact n23_5_lenD γ hγ p.2 hin (n23_5_lenB p.2 hin) (W' p.1) p.1.1 φ hφ hG ν hν
-  have hfin : ∀ᵐ y ∂μg.prod μc, ∃ ν : Measure ℝ, Sfc.IsCommonLength γ y.1 y.2 ν := by
+    exact ⟨n23_5_lenD γ hγ p.2 hin (n23_5_lenB p.2 hin) (W' p.1) p.1.1 φ hφ hG ν hν,
+      fun i F J u hF => n23_5_lenD_edge γ p.2 hin (n23_5_lenB p.2 hin) (W' p.1) p.1.1 φ hφ hG ν hν i F J u hF⟩
+  have hfin : ∀ᵐ y ∂μg.prod μc,
+      (∃ ν : Measure ℝ, Sfc.IsCommonLength γ y.1 y.2 ν) ∧ MoT.Pf.S18_N4.Edge γ y.1 y.2 := by
     have hmp : MeasurePreserving (fun q : (PlaneField × Curve) × Z => ((q.1.1, q.2), q.1.2))
         ((μg.prod μc).prod ρ) ((μg.prod ρ).prod μc) :=
       ((measurePreserving_prodAssoc μg ρ μc).symm _).comp
         (((MeasurePreserving.id μg).prod (Measure.measurePreserving_swap (μ := μc) (ν := ρ))).comp
           (measurePreserving_prodAssoc μg μc ρ))
-    have h4 : ∀ᵐ q ∂(μg.prod μc).prod ρ, ∃ ν : Measure ℝ, Sfc.IsCommonLength γ q.1.1 q.1.2 ν :=
+    have h4 : ∀ᵐ q ∂(μg.prod μc).prod ρ,
+        (∃ ν : Measure ℝ, Sfc.IsCommonLength γ q.1.1 q.1.2 ν) ∧ MoT.Pf.S18_N4.Edge γ q.1.1 q.1.2 :=
       ae_of_ae_map hmp.measurable.aemeasurable (hmp.map_eq.symm ▸ key)
     filter_upwards [Measure.ae_ae_of_ae_prod h4] with y hy
     obtain ⟨_, hz⟩ := hy.exists
     exact hz
   exact ae_of_ae_map (hg.1.prodMk hA.1) (hlaw.symm ▸ hfin)
+
+/-- **23.5, d.** The chord has a common quantum length (one measure which is the length from both sides). -/
+theorem n23_5_length (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (g : Ω → PlaneField) (A : Ω → Curve)
+    (hg : HasLawOn P g planeGFF) (hA : HasLawOn P A (adjLaw (γ ^ 2) 0 0)) (hi : IndepFun g A P) :
+    ∀ᵐ x ∂P, ∃ ν : Measure ℝ, Sfc.IsCommonLength γ (g x) (A x) ν :=
+  (n23_5_length_and_edge γ hγ Ω P g A hg hA hi).mono fun _ h => h.1
+
+/-- The rule of the length in every shore chart of the chord, for the plane field and an independent chord. -/
+theorem n23_5_edge (γ : ℝ) (hγ : γ ∈ Ioo 0 2) (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (g : Ω → PlaneField) (A : Ω → Curve)
+    (hg : HasLawOn P g planeGFF) (hA : HasLawOn P A (adjLaw (γ ^ 2) 0 0)) (hi : IndepFun g A P) :
+    ∀ᵐ x ∂P, MoT.Pf.S18_N4.Edge γ (g x) (A x) :=
+  (n23_5_length_and_edge γ hγ Ω P g A hg hA hi).mono fun _ h => h.2
 
 end MoT.N23.Piece

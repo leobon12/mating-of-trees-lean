@@ -1,4 +1,5 @@
 import MoT.Num.N23_ChordDef
+import MoT.Num.N23_C1
 
 /-! # The content of the chord, in the form which 23.5 uses
 
@@ -60,7 +61,7 @@ theorem content_change_of_chart {d : ℝ} (hd : d ∈ Ioo 1 2) {a b : ℝ} {c : 
     (hcont : ∀ s t, a ≤ s → s ≤ t → t ≤ b → HasContent d (c '' Icc s t) (m (Icc s t)))
     {U : Set ℂ} (hU : IsOpen U) (hcU : MapsTo c (Icc a b) U) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hfi : InjOn f U) :
     ∀ s t, a ≤ s → s ≤ t → t ≤ b →
-      HasContent d ((f ∘ c) '' Icc s t) (∫⁻ u in Icc s t, ENNReal.ofReal (‖deriv f (c u)‖ ^ d) ∂m) := by
-  sorry
+      HasContent d ((f ∘ c) '' Icc s t) (∫⁻ u in Icc s t, ENNReal.ofReal (‖deriv f (c u)‖ ^ d) ∂m) :=
+  Piece.content_change_of_chart hd hc hi m hm hfin hcont hU hcU hf hfi
 
 end MoT.N23
