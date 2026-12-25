@@ -1,5 +1,7 @@
 # Sections 7 to 10
 
+> **Working paper of 24 December 2026.** A reading of the text by an AI agent. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../../SCOPE.md) and [`OPEN.md`](../../../OPEN.md).
+
 Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 
 **Verdict in ten lines.**
@@ -15,7 +17,7 @@ Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 10. **Size: 32 nodes, about 17,500 lines** (7: 5,000; 8: 7,600; 9: 4,520; 10: 400). Hardest: 8e, 8f, 8h, 9b2. Estimates by comparison with similar library files, not by a trial.
 
 Marks used below. **[H]** re-derived by hand; **[N]** also tested numerically (a test file); **[L]** found in a library, statement read; **[S]** searched and not found.
-Paths: QZ = `lean-research/formalizations/quantum_zipper/QuantumZipper`; ISLE = `lean-research-isle/formalizations/interacting_sle/InteractingSLE`; IG = `IGBlueprint`. That the statements of IG are proved is taken from `docs/nodes.tsv` there. No Lean was run for this report.
+Paths: QZ = `formalizations/quantum_zipper/QuantumZipper`; ISLE = `formalizations/interacting_sle/InteractingSLE`; IG = `IGBlueprint`. That the statements of IG are proved is taken from `docs/nodes.tsv` there. No Lean was run for this report.
 
 Letters: k=γ², Q=2/γ+γ/2, w>0, ρ=w-2, β=w/γ, c=γ/2-β, d=-c=(w-k/2)/γ, α0=Q-w/(2γ), S=ℝ×(0,π).
 

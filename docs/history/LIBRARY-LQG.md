@@ -1,5 +1,7 @@
 # What the quantum zipper library and the other LQG libraries give
 
+> **Working paper of 24 December 2026.** What the libraries had before this work; "missing" means missing then. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../SCOPE.md) and [`OPEN.md`](../../OPEN.md).
+
 Made by group L, 24 December 2026.
 
 *Reader's report, written in pieces. Part 1: words. Part 2: theorems 3.1 to 16.2, 24.4 to 24.6, 30.1.
@@ -106,7 +108,7 @@ Lengths on the two sides of a curve, on vertical edges of the strip, on circles:
 
 **Not in QZ, LM, LD, SCC and the others** (searched for `rho`, `force`, `Bessel`). It is in two other libraries, which the maps of the classical theorems and of Imaginary Geometry
 treat: `InteractingSLE.IsIntegratedSLEEvolution`, `InteractingSLE.IsIntegratedSLEPath`
-(`lean-research-isle/formalizations/interacting_sle/InteractingSLE/Frozen/Spec/`), chordal with force points, and the
+(`formalizations/interacting_sle/InteractingSLE/Frozen/Spec/`), chordal with force points, and the
 IGBlueprint/IG4 words for whole-plane flow lines. Both are **forward** flows. A reverse SLE_κ(ρ), as in 7.1, 7.2, 8, 9, is nowhere.
 
 ---

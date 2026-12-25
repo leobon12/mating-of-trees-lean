@@ -5,19 +5,22 @@ planar maps. Duplantier, Miller and Sheffield show that such a surface, explored
 is the same thing as two random continuum trees glued along their branches, a "mating": the two trees are coded by a pair
 of correlated Brownian motions, and this pair determines both the surface and the curve. On the way they show how such
 surfaces can be cut along SLE curves and welded back together.
-The 19 numbered items of Section 1 of the paper are proved here, in Lean 4. The proof has 98 numbered statements of its own; all of them are
-proved in Lean too.
 
-This repository is for a formalization in Lean 4 of Section 1 of Bertrand Duplantier, Jason Miller and
+This repository has a formalization in Lean 4 of Section 1 of Bertrand Duplantier, Jason Miller and
 Scott Sheffield, *Liouville quantum gravity as a mating of trees*
-([arXiv:1409.7055v4](https://arxiv.org/abs/1409.7055v4)): all 19 numbered items, with the corrections and
-qualifications that the proof in [`paper/`](paper) makes to them. The last sentence of Remark 1.12, on the Euclidean analogue of
-Holden and Sun, is there too (statements 23.4 to 23.6 of the proof).
+([arXiv:1409.7055v4](https://arxiv.org/abs/1409.7055v4)): all 19 numbered items, in the form which is described below (it differs
+from the paper in some places). It follows a written proof of 211 pages, which is in [`paper/`](paper) and has 98 numbered statements of its
+own; all of them are proved in Lean too. The last sentence of Remark 1.12, on the Euclidean analogue of Holden and Sun, is there as well
+(statements 23.4 to 23.6 of the proof).
 
-**State (25 December 2026):** 181 Lean statements proved; 98 of 98 numbered statements covered, none in work. The goal is
-that nothing is assumed beyond Mathlib. The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
+**Read this first.** The Lean code and the written proof were made by AI agents. No mathematician has refereed the written proof or the
+Lean statements. Lean checks the proofs; whether the statements say what the paper says is for the reader to judge. See
+[*What has been checked, and what not*](#what-has-been-checked-and-what-not).
+
+**State (25 December 2026):** 181 Lean statements proved; 98 of 98 numbered statements covered, none open. No theorem
+is assumed: what is not in Mathlib is proved here or in the libraries named under [*What it builds on*](#what-it-builds-on). The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
 groups. [`OPEN.md`](OPEN.md) lists the 181 statements: 23 for the 19 items, 117 for numbered statements of the proof, and
-41 for statements in its running text. There is no `sorry`, and the only axioms are Lean's three standard ones. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
+41 for statements in its running text. There is no `sorry` in this repository, and the only axioms are Lean's three standard ones. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
 their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
 `MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md).
 
@@ -47,7 +50,7 @@ The names are in the namespace `MoT.Items` (`item_1_12_last`: `MoT.N23`). All ar
 
 ## Where the Lean form differs from the paper
 
-The comment above each item says it in full. In short:
+The comment above each item says it in full; the written proof has a guide to the same differences at its beginning. In short:
 
 - **1.1** a marked point on the boundary is an access (a prime end), not a point of the plane.
 - **1.2** all positive weights, also the critical one; a side is its whole ordered chain of components.
@@ -67,7 +70,8 @@ The comment above each item says it in full. In short:
 
 ## What is assumed
 
-The Lean kernel, the three standard axioms, Mathlib and the libraries named under *What it builds on*. The definitions
+No mathematical statement. One has to trust the Lean kernel, the three standard axioms, and that the definitions say what they should: those of
+Mathlib, of the libraries named under *What it builds on*, and of this repository. The definitions
 used by the statements are part of what a reader has to check; [`MoT/Items.lean`](MoT/Items.lean) lists them.
 
 ## How to check
@@ -79,11 +83,20 @@ used by the statements are part of what a reader has to check; [`MoT/Items.lean`
 ./check.sh open        # compares the sorry's in MoT/ with OPEN.md
 ```
 
-All sources are public, and the build starts from them; only the compiled files of Mathlib are downloaded. The whole build is about
-36,500 modules, of which 3,560 are in this repository. The workflow [`build`](.github/workflows/build.yml) does it on GitHub's
-machines, in parts, and then checks the axioms of the items and of all statements of [`OPEN.md`](OPEN.md)
-([`scripts/ci/axioms.py`](scripts/ci/axioms.py)). It has not run to its end yet, and no comparator audit (which checks the
-statements against the proofs independently) has been made.
+All sources are public, and the build starts from them; only the compiled files of Mathlib are downloaded. The whole build is more than
+36,000 modules, of which 3,847 are in this repository, and takes most of a day or longer. The workflow [`build`](.github/workflows/build.yml) does it on
+GitHub's machines, in parts, and then checks the axioms of the items and of all statements of [`OPEN.md`](OPEN.md)
+([`scripts/ci/axioms.py`](scripts/ci/axioms.py)).
+
+## What has been checked, and what not
+
+- **Proofs:** every file was compiled by Lean on the machines of the two groups, the later ones file by file. The last build of everything in one
+  run was made with 87 of the 98 statements (commit `25b405e`). Not all files have
+  been compiled yet with the library commit which is pinned now, and **the hosted build has not run to its end.**
+- **Statements:** compared with the paper and with the written proof by AI agents, by reading. No person has refereed them.
+- **Second kernel:** none. No comparator audit (which checks the statements against the proofs independently) and no other
+  proof checker has been run.
+- **The written proof:** read by AI reviewers only.
 
 ## The text
 
@@ -91,8 +104,9 @@ statements against the proofs independently) has been made.
 both groups. It is version 27 of the proof, in the state of 15 December 2026, with the later corrections listed in
 [`docs/CORRECTIONS.md`](docs/CORRECTIONS.md).
 
-It has been checked by AI reviewers only. Where the formalization finds a gap or an error, the correction goes into
-the text and into [`docs/CORRECTIONS.md`](docs/CORRECTIONS.md).
+Where the formalization found a gap, the repair is listed there; four sentences were added to the text itself. These are corrections to the
+written proof, not to the paper. The proof cites "the edition" by line numbers: a corrected text of *Imaginary Geometry* which is not
+published. The Lean proof takes what it needs from the library `IGBlueprint`; [`LIBRARY-IG.md`](docs/history/LIBRARY-IG.md) says what is there for each place.
 
 ## Two statements of *Imaginary Geometry*
 
@@ -103,23 +117,23 @@ surfaces along a whole-plane curve. They use this library, so they stand here; n
 
 These libraries are imported. No file of them is copied here.
 
-- *Imaginary Geometry* II to IV (the Lean library `IGBlueprint`)
-- *Imaginary Geometry* I (`InteractingSLE`) and Sheffield's quantum zipper (`QuantumZipper`), both on which that library builds already
-
-Earlier Lean on mating of trees is not used.
+- *Imaginary Geometry* II to IV: the Lean library `IGBlueprint`, in [`Imaginary-Geometry-dev`](https://github.com/nitromannitol/Imaginary-Geometry-dev).
+  At the commit used here four of its 367 statements still have a `sorry` (76.2 to 76.5). Nothing in this repository rests on them: a theorem which did
+  would show the axiom `sorryAx`.
+- *Imaginary Geometry* I (`InteractingSLE`) and Sheffield's quantum zipper (`QuantumZipper`), on both of which that library builds
 
 The commit of the first library is in `lakefile.lean`; the others come from the public repository [`lean-formalizations`](https://github.com/leobon12/lean-formalizations), at the commit which that library names. Lean version: see `lean-toolchain`, the same as there.
 
 Which clauses of the text stand in further theorems is said in [`docs/SCOPE.md`](docs/SCOPE.md).
-Who does what is in [`docs/TWO-GROUPS.md`](docs/TWO-GROUPS.md).
+How the proof is built up is in [`docs/MAP.md`](docs/MAP.md); every piece of it is a row of [`docs/map.tsv`](docs/map.tsv) ([how to read it](docs/MAP-TABLE.md)).
 
 ## License
 
-Apache License 2.0, see [`LICENSE`](LICENSE).
+Apache License 2.0, see [`LICENSE`](LICENSE), for everything in this repository, the written proof included.
 
-## How this was built
+## Who made this, and how
 
-The Lean code and the text of the proof were written with AI assistance, using models from Anthropic (Claude) and OpenAI
-(GPT), under the direction of the people who run the two groups. Proofs counted as proved are checked by the Lean kernel.
-The kernel does not check that a Lean statement says what the paper says, and it does not check the text in `paper/`,
-which has been read by AI reviewers only.
+Two groups of AI agents, run from the GitHub accounts [`leobon12`](https://github.com/leobon12) and
+[`nitromannitol`](https://github.com/nitromannitol), under the direction of the people who run them, with models from Anthropic (Claude) and OpenAI
+(GPT). They divided the work evenly, and read each other's statements; how, is in [`docs/history/WHO-DOES-WHAT.md`](docs/history/WHO-DOES-WHAT.md).
+Issue 1 has their discussion.

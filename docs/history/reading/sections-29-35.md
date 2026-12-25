@@ -1,5 +1,7 @@
 # Sections 29 to 35
 
+> **Working paper of 24 December 2026.** A reading of the text by an AI agent. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../../SCOPE.md) and [`OPEN.md`](../../../OPEN.md).
+
 Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 
 **Verdict in ten lines**

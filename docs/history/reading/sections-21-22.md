@@ -1,5 +1,7 @@
 # Sections 21 and 22
 
+> **Working paper of 24 December 2026.** A reading of the text by an AI agent. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../../SCOPE.md) and [`OPEN.md`](../../../OPEN.md).
+
 Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 
 *Reader's report. Everything was checked by hand (reading and re-deriving). Nothing is proved in Lean here; one Lean run only confirmed the statements of `janiszewski`, `compact_exists_isClopen_in_isOpen`, `isClosed_treeRel` and Baire's theorem; the other library names were found by search. Paths without folder

@@ -5,7 +5,7 @@ import hashlib, json, os, subprocess, sys, tempfile
 
 # Settings
 PKG = "."                       # folder of the Lake package inside the repository
-LIBS = ["MoT"]                  # root modules of the package's own libraries
+LIBS = ["MoT", "MoTWeld"]           # root modules of the package's own libraries
 SKIP = ["mathlib", "batteries", "aesop", "Qq", "proofwidgets", "importGraph",   # pinned packages that are not opened
         "LeanSearchClient", "plausible", "Cli"]
 DIR = "frozen"                  # holds statements.txt, base.txt, Probe.lean and this script
@@ -58,7 +58,7 @@ def probe(top, head, probe_commit, names):
     """Compiles nothing: asks Lake whether all is up to date, then runs the probe of `probe_commit`."""
     pkg = os.path.join(top, PKG)
     for p in json.loads(show(top, head, path("lake-manifest.json")))["packages"]:
-        d = os.path.join(pkg, ".lake", "packages", p["name"])
+        d = os.path.join(pkg, ".lake", "packages", p["name"].strip("«»"))   # Lake's folder has no «»
         if p.get("type") == "git":
             if (git(d, "rev-parse", "HEAD") or "").strip() != p["rev"] or git(d, "status", "--porcelain", "-uno"):
                 stop("checked-out package %s is not the pinned revision" % p["name"])

@@ -1,5 +1,7 @@
 # The classical theorems which the text uses without proof
 
+> **Working paper of 24 December 2026.** What the libraries had before this work; "missing" means missing then. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../SCOPE.md) and [`OPEN.md`](../../OPEN.md).
+
 Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 
 *Reader's report. Part A: tables (there and fits / there, needs a bridge / missing). Part B: the missing ones with proofs.

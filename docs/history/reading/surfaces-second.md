@@ -1,5 +1,7 @@
 # Second reading of the definitions of the surfaces and of items 1.1 to 1.5
 
+> **Working paper of 24 December 2026.** A reading of the text by an AI agent. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../../SCOPE.md) and [`OPEN.md`](../../../OPEN.md).
+
 Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 
 *24 December. Read against `paper/refs/wedges_final.tex` (checked against `paper/dms.pdf`: Definition 1.1, Theorems 1.2, 1.4, 1.5, Remark 1.3) and the text: §3 (parts 05, 07), §4 (06), §12 (16), §13 (17, 18), §15 (21), §16 (22), also 03, 04, 13, 19, 20. No file of the author was changed.*

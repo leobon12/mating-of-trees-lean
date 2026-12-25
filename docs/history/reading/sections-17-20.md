@@ -1,5 +1,7 @@
 # Sections 17 to 20
 
+> **Working paper of 24 December 2026.** A reading of the text by an AI agent. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../../SCOPE.md) and [`OPEN.md`](../../../OPEN.md).
+
 Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 
 *Reader's report, written in pieces. All checks were made by hand (reading and re-deriving). No Lean run was made, nothing is proved in Lean here.*

@@ -1,8 +1,8 @@
 # The table of the whole proof
 
-[`map.tsv`](map.tsv) has one row for each piece of the proof, for both halves: 639 rows, of which 378 are pieces to prove, 95 are
-numbered statements of the text or items of the paper, 87 are definitions; the rest is optional or left out (with the reason).
-It joins the pieces of the twelve readings in [`reading/`](reading/) with the repairs of the second readings.
+[`map.tsv`](map.tsv) has one row for each piece of the proof, for both halves: 878 rows, of which 552 are pieces to prove, 159 are
+numbered statements of the text or items of the paper, 85 are definitions; 13 are optional, and 69 are outside the main proof (with the reason).
+It joins the pieces of the twelve readings in [`reading/`](history/reading/) with the repairs of the second readings.
 
 | Column | Meaning |
 |---|---|
@@ -12,9 +12,9 @@ It joins the pieces of the twelve readings in [`reading/`](reading/) with the re
 | `uses` | direct prerequisites only, read from the proof |
 | `libs` | the main library theorems it rests on |
 | `lines` | estimate of the reader; rough |
-| `state` | `proved` (no `sorry`, three standard axioms, statement compared with the reading), `work`, `open` |
+| `state` | `proved` (743 rows): in Lean, and nothing on which it rests is open; `not needed` (5 rows): not proved as stated, and used by nothing; empty: a definition, or a remark outside the proof |
 | `reading` | where the piece is described |
-| `note` | `GAP`: something the proof needs and no reading had as a piece; `SHORTCUT`; `BORDER`: the other half uses it |
+| `note` | written while the work went on (24 December 2026): "in work", "open", "drafts/" there are old, the column `state` is not. `GAP`: something the proof needs and no reading had as a piece; `SHORTCUT`; `BORDER`: the other half uses it |
 
 **Checked by a script:** every name in `uses` is a row, there is no circle, every item has its proof below it, nothing that is `out` is used.
 **Not yet checked:** that no edge and no piece is missing. This needs a reader who compares the table with the text.

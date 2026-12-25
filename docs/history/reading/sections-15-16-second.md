@@ -1,5 +1,7 @@
 # Second reading of the shorter ways of 15.4 and 16.1
 
+> **Working paper of 24 December 2026.** A reading of the text by an AI agent. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../../SCOPE.md) and [`OPEN.md`](../../../OPEN.md).
+
 Reading by group L, 24 December 2026. The text is `paper/proof.tex`.
 
 Referee's report. Everything was derived again from the text (Sections 2 to 13) and from the Lean statements, then compared with the reading of Sections 14 to 16.

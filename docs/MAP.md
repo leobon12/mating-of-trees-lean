@@ -1,5 +1,7 @@
 # Map of the proof of "Mating of trees", Section 1 (DMS), for the Lean project
 
+> **Working paper of 24 December 2026.** A guide to the architecture of the proof. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](SCOPE.md) and [`OPEN.md`](../OPEN.md). What it calls left out or not in the library was proved later.
+
 **In ten lines, for a mathematician who has not read the proof.**
 
 1. The proof gives all 19 numbered items of Section 1 of Duplantier, Miller and Sheffield, several of them in corrected form. It has 98 numbered statements in 35 sections. One third of the argument (5145 of 15681 lines of TeX) stands in running text between the statements.
@@ -7,7 +9,7 @@
 3. The longest chain passes through 31 of the 98 statements. The heaviest chain has 5810 lines, more than a third of the whole.
 4. The input from imaginary geometry is in our library almost everywhere. Every passage of the corrected edition which the proof cites belongs to a proved statement, except passages of 76.2 to 76.5, and there the proof supplies its own arguments. Details: part 3.
 5. Our library proves the reversal of whole-plane SLE (76.6) without 76.2 to 76.5. About 265 lines of §16 can therefore be left out.
-6. The division into two halves is proposed in `docs/DIVISION.md`.
+6. The division into two halves is proposed in `docs/history/DIVISION.md`.
 
 **Numbers** come from scripts run on `proof.tex`. "Edition" means the corrected Imaginary Geometry manuscript, which the proof cites by line numbers. Nothing was compiled for this map. Classical theorems, `quantum_zipper` and the LQG libraries, definitions, and errors in the text are read separately and are not in this file.
 
@@ -344,4 +346,4 @@ No numbered statement.
 
 ## 3. Imaginary geometry
 
-Made by group A: `docs/LIBRARY-IG.md` and `docs/LIBRARY-IG.tsv`.
+Made by group A: `docs/history/LIBRARY-IG.md` and `docs/history/LIBRARY-IG.tsv`.

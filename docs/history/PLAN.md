@@ -1,5 +1,7 @@
 # Plan
 
+> **Working paper of 24 December 2026.** The plan at the beginning. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../SCOPE.md) and [`OPEN.md`](../../OPEN.md). Step 5 is not finished: see the README.
+
 1. **Map.** Every numbered statement of the text: what it needs, how long its proof is, what the libraries already
    give. From it: an even division, with few statements crossing the border.
 2. **Definitions and target statements.** Quantum surfaces, wedges, cones, disks and spheres, boundary length and

@@ -1,7 +1,11 @@
 # Corrections to the text
 
+These are corrections to the 211 pages in `paper/`, not to the paper of Duplantier, Miller and Sheffield; where the Lean statements differ from
+that paper is said in the [README](../README.md). Written on 24 December 2026, before most of the proofs. The shorter ways which are called "not yet
+read by a second person" below were read by a second AI reader later that day.
+
 Place, what is wrong or missing, how it is repaired. Lines and numbers are those of `paper/proof.tex`. The full
-reports are in `docs/reading/`. No statement has been found false so far.
+reports are in `docs/history/reading/`. No statement has been found false so far.
 
 ## Sections 1 and 2 and the classical inputs (group L, 24 December)
 
@@ -61,11 +65,9 @@ statement. The two that matter for the plan:
 | 23.1 | uses 20.1 for a fact of Imaginary Geometry, and so would wait for Sections 18 to 20 | short proof without quantum lengths (report, G1): 23.1 can begin at once |
 | 23.3 | needs local removability of the frontiers (12.1); the source quoted for it lies in node 76.4, which is not proved | 12.1 has to be proved here in the local form, for every open patch, with the induction over finite unions (report, G2) |
 
-23.4 to 23.6 serve only the last sentence of Remark 1.12 of the paper and are used by nothing else. 23.5 and 23.6 rest
-on the theorem of Lawler and Rezaei on the Minkowski content of SLE, of which nothing is in a library. **Decided on 24 December: 23.4, 23.5 and
-23.6 are left out of the project.** (Changed later that day: they are
-proved in `MoT/Num/`.) The rest of Remark 1.12 (the values at the multiples of 1/n are enough in the
-limit) stays; it comes out of the proof of 23.3.
+23.4 to 23.6 serve only the last sentence of Remark 1.12 of the paper and are used by nothing else. 23.5 and 23.6 rest on the theorem of
+Lawler and Rezaei on the Minkowski content of SLE; the part of it which is needed is proved here (`chord_content`). All three are proved in
+`MoT/Num/`. The rest of Remark 1.12 (the values at the multiples of 1/n are enough in the limit) comes out of the proof of 23.3.
 
 ## Sections 7 to 10 (group L, 24 December)
 

@@ -1,5 +1,7 @@
 # Frozen statements
 
+> **Working paper of 24 December 2026.** The statements frozen before the proofs, with hashes of files which are now only in the history; the check of today is in `frozen/`. It was written before the proofs. All 98 numbered statements are proved now: see [`SCOPE.md`](../SCOPE.md) and [`OPEN.md`](../../OPEN.md).
+
 A statement is frozen when both groups have compared it with the text and agree. From then on nobody changes the
 statement, or a definition it uses, without the procedure in rule 3 of [`WHO-DOES-WHAT.md`](WHO-DOES-WHAT.md). The body
 stays `sorry` until the proof is there; the proof does not change the file of the statement.
