@@ -70,7 +70,7 @@ theorem first_below {R : ℝ → ℝ} (hc : ContinuousOn R (Ici 0)) (ha : Strict
   · exact ne_top_of_le_ne_top WithTop.coe_ne_top ((hτ s.toNNReal).2 ⟨s, hs, Real.le_coe_toNNReal s, h.le⟩)
 
 /-- **Case B, main part.** -/
-theorem caseB_main_proof {κ η c₀ C₀ α : ℝ} (hη : FarRange κ η) (hη2 : 2 * η ≤ 1 - κ / 8) (h1 : OnePointWith κ c₀ C₀ α) :
+theorem caseB_main {κ η c₀ C₀ α : ℝ} (hη : FarRange κ η) (hη2 : 2 * η ≤ 1 - κ / 8) (h1 : OnePointWith κ c₀ C₀ α) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (B : ℝ≥0 → Ω → ℝ),
       IsBrownianReal B P → ∀ (D : Set ℂ) (f : ℂ → ℂ) (z w : ℂ), TwoPoints D f z w → ∀ c c₁ e e₁ e₂ : ℝ, 0 < e → e ≤ 1 →
       0 < e₂ → e₂ ≤ e₁ → 10000 * e₁ ≤ c₁ → 100 * c₁ ≤ 1 →
