@@ -1,5 +1,9 @@
 import MoT.Num.N23_ChordDef
 import MoT.Num.N23_C1
+import MoT.Num.N23_C3Q8
+import MoT.Num.N23_C4
+import MoT.Num.N23_C4Bridge
+import MoT.Num.N23_ContRoot
 
 /-! # The content of the chord, in the form which 23.5 uses
 
@@ -52,7 +56,9 @@ theorem chord_content (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
         ∫⁻ A, ((m A).map (point A) (dyadicSquare n j k)) ^ 2 ∂adjLaw (γ ^ 2) 0 0 ≤
           C * ENNReal.ofReal ((2 : ℝ) ^ (-(dim γ) * (n : ℝ))) *
             ∫⁻ z in dyadicSquare n j k, ENNReal.ofReal (green γ z) := by
-  sorry
+  have hκ : γ ^ 2 ∈ Ioo (0 : ℝ) 4 := ⟨pow_pos hγ.1 2, by nlinarith [hγ.1, hγ.2]⟩
+  obtain ⟨c, C, β, hc, hC, hβ, h⟩ := one_point_domain hκ
+  exact chord_content_of_pairStep γ hγ (pairStep_of_half hγ (chord_decorrelation_half hκ ⟨hc, hC, hβ, h⟩))
 
 /-- **Change of chart.** For a simple arc whose compact subarcs have `d`-contents given by a measure `m` without atoms, the
 image under a conformal map `f` of a neighbourhood of the arc has the contents given by `|f'|^d m`. Nothing random. -/
@@ -61,7 +67,7 @@ theorem content_change_of_chart {d : ℝ} (hd : d ∈ Ioo 1 2) {a b : ℝ} {c : 
     (hcont : ∀ s t, a ≤ s → s ≤ t → t ≤ b → HasContent d (c '' Icc s t) (m (Icc s t)))
     {U : Set ℂ} (hU : IsOpen U) (hcU : MapsTo c (Icc a b) U) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hfi : InjOn f U) :
     ∀ s t, a ≤ s → s ≤ t → t ≤ b →
-      HasContent d ((f ∘ c) '' Icc s t) (∫⁻ u in Icc s t, ENNReal.ofReal (‖deriv f (c u)‖ ^ d) ∂m) :=
-  Piece.content_change_of_chart hd hc hi m hm hfin hcont hU hcU hf hfi
+      HasContent d ((f ∘ c) '' Icc s t) (∫⁻ u in Icc s t, ENNReal.ofReal (‖deriv f (c u)‖ ^ d) ∂m) := by
+  exact Piece.content_change_of_chart hd hc hi m hm hfin hcont hU hcU hf hfi
 
 end MoT.N23
