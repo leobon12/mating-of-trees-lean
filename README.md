@@ -79,7 +79,11 @@ used by the statements are part of what a reader has to check; [`MoT/Items.lean`
 ./check.sh open        # compares the sorry's in MoT/ with OPEN.md
 ```
 
-Neither a CI build nor a comparator audit (which checks the statements against the proofs independently) has run yet.
+All sources are public, and the build starts from them; only the compiled files of Mathlib are downloaded. The whole build is about
+36,500 modules, of which 3,560 are in this repository. The workflow [`build`](.github/workflows/build.yml) does it on GitHub's
+machines, in parts, and then checks the axioms of the items and of all statements of [`OPEN.md`](OPEN.md)
+([`scripts/ci/axioms.py`](scripts/ci/axioms.py)). It has not run to its end yet, and no comparator audit (which checks the
+statements against the proofs independently) has been made.
 
 ## The text
 
@@ -104,7 +108,7 @@ These libraries are imported. No file of them is copied here.
 
 Earlier Lean on mating of trees is not used.
 
-The commit of the first library is in `lakefile.lean`, the commit of the others in `check.sh`. Lean version: see `lean-toolchain`, the same as there.
+The commit of the first library is in `lakefile.lean`; the others come from the public repository [`lean-formalizations`](https://github.com/leobon12/lean-formalizations), at the commit which that library names. Lean version: see `lean-toolchain`, the same as there.
 
 Which clauses of the text stand in further theorems is said in [`docs/SCOPE.md`](docs/SCOPE.md).
 Who does what is in [`docs/TWO-GROUPS.md`](docs/TWO-GROUPS.md).

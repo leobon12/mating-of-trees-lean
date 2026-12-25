@@ -4,12 +4,12 @@ open Lake DSL
 /-- Section 1 of Duplantier, Miller, Sheffield, *Liouville quantum gravity as a mating of trees*. -/
 package mot
 
-/-- *Imaginary Geometry* II to IV, at the commit where all 359 statements which are needed are proved. It brings
-Mathlib, and it builds `InteractingSLE`, `QuantumZipper`, `LQGMetric` and the others from its folder `ig`. That folder
-is a link to `.lake/work/lean-research-main/formalizations` of this project; `./check.sh fetch` puts the sources there. -/
+/-- *Imaginary Geometry* II to IV. It brings Mathlib and `lean-formalizations`, the public repository with `InteractingSLE`,
+`QuantumZipper`, `LQGMetric` and the others. Later commits of that library (from ab460daa1 on) contain a copy of a part of `MoT`
+under the same module names, and its file `S76Welding` imports that copy: do not take one of them here. -/
 require ig_blueprint from git
   "https://github.com/nitromannitol/Imaginary-Geometry-dev.git" @
-    "5d4676e78f37a50af3cdaacbcaebbfbcb2a6fffe"
+    "f1843222767c281a30722cc7333a88782b3a0af2"
 
 /-- All files of the folder `MoT`. -/
 @[default_target]

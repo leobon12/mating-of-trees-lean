@@ -1,0 +1,53 @@
+name: One part of the build
+
+# Called by build.yml, for each part and at the end for the check.
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: Number of the part, or check for the last job, which has to finish the build and checks the axioms
+        type: string
+        required: true
+      fresh:
+        type: boolean
+        required: true
+      threads:
+        type: string
+        required: true
+    outputs:
+      done:
+        description: "true if everything is built, false if the time ran out"
+        value: ${{ jobs.build.outputs.done }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      done: ${{ steps.part.outputs.done }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - id: part
+        uses: ./.github/actions/part
+        with:
+          name: ${{ inputs.name }}
+          fresh: ${{ inputs.fresh }}
+          threads: ${{ inputs.threads }}
+      - name: The build is complete
+        if: inputs.name == 'check'
+        shell: bash
+        env:
+          DONE: ${{ steps.part.outputs.done }}
+        run: |
+          test "$DONE" = true || { echo "::error::The parts ran out before the build was finished. Run the failed job again, or add parts in build.yml."; exit 1; }
+      - name: Axioms of the items and of the numbered statements
+        if: inputs.name == 'check'
+        shell: bash
+        run: python3 -I scripts/ci/axioms.py

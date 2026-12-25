@@ -1,0 +1,109 @@
+name: One part of the build
+description: Restores what earlier parts and earlier runs compiled, builds until the time is over, and saves what is new.
+inputs:
+  name:
+    description: Name of the part; its compiled files are the artifact part-NAME
+    required: true
+  fresh:
+    description: "true: do not use the cache of earlier runs"
+    required: true
+  threads:
+    description: Number of files compiled at the same time
+    required: true
+outputs:
+  done:
+    description: "true if everything is built, false if the time ran out"
+    value: ${{ steps.build.outputs.done }}
+runs:
+  using: composite
+  steps:
+    - name: Make room, and add swap
+      shell: bash
+      run: |
+        # changes the machine: only on a machine which GitHub itself provides for one run
+        if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 16G /swap.lean && sudo chmod 600 /swap.lean && sudo mkswap -q /swap.lean && sudo swapon /swap.lean
+        fi
+        df -h /; free -g
+    - name: Install elan and the toolchain named in lean-toolchain
+      shell: bash
+      run: |
+        set -euo pipefail
+        curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/58e8d545e33641f66dbcbd22c4283109e71757be/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+        bash "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+    - name: Fetch the packages and the compiled files of Mathlib
+      shell: bash
+      run: |
+        set -euo pipefail
+        ./check.sh fetch
+        rm -rf "$HOME/.cache/mathlib" # the packed copy; it is unpacked now
+    # The two caches come after the packages: git does not clone into a folder which is there already.
+    - name: Fetch the libraries compiled by an earlier run
+      if: inputs.fresh != 'true'
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: |
+          .lake/packages/ig_blueprint/.lake/build
+          .lake/packages/lean-formalizations/.lake/build
+        key: libraries-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}
+        restore-keys: libraries-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+    - name: Fetch MoT and MoTWeld compiled by an earlier run
+      if: inputs.fresh != 'true'
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: .lake/build
+        key: mot-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}
+        restore-keys: mot-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+    - name: Fetch what earlier parts of this run compiled
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      with:
+        pattern: part-*
+        merge-multiple: true
+        path: ${{ runner.temp }}/parts
+    - name: Unpack it
+      shell: bash
+      run: |
+        set -euo pipefail
+        shopt -s nullglob
+        for f in "$RUNNER_TEMP"/parts/*.tar.zst; do
+          tar -I zstd -xf "$f"
+          rm "$f"
+        done
+        touch "$RUNNER_TEMP/marker"
+        df -h /
+    - name: Build
+      id: build
+      shell: bash
+      env:
+        LEAN_NUM_THREADS: ${{ inputs.threads }}
+      run: scripts/ci/build.sh 280 "$RUNNER_TEMP/build.log"
+    - name: Pack what is new
+      shell: bash
+      env:
+        NAME: ${{ inputs.name }}
+      run: scripts/ci/pack.sh "$RUNNER_TEMP/marker" "$RUNNER_TEMP/$NAME.tar.zst"
+    - name: Hand it on to the later parts
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: part-${{ inputs.name }}
+        path: ${{ runner.temp }}/${{ inputs.name }}.tar.zst
+        compression-level: 0
+        retention-days: 3
+        overwrite: true
+    # Only main writes the cache: what a pull request writes there no other branch can read, and it would use up the 10 GB.
+    - name: Keep the compiled libraries for later runs
+      if: steps.build.outputs.libraries == 'new' && github.ref == 'refs/heads/main'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: |
+          .lake/packages/ig_blueprint/.lake/build
+          .lake/packages/lean-formalizations/.lake/build
+        key: libraries-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}
+    - name: Keep the compiled MoT and MoTWeld for later runs
+      if: inputs.name == 'check' && steps.build.outputs.done == 'true' && github.ref == 'refs/heads/main'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: .lake/build
+        key: mot-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}

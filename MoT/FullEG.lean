@@ -3,7 +3,6 @@ import IGBlueprint.S17Reversal
 import IGBlueprint.S36Jordan
 import IGBlueprint.S76Quantum
 import IGBlueprint.S77Ordered
-import LQGMetric
 import MoT.Pf.S19_N19_U
 import MoT.S19BRBA
 
