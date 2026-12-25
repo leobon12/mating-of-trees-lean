@@ -20,7 +20,8 @@ Lean statements. Lean checks the proofs; whether the statements say what the pap
 **State (25 December 2026):** 181 Lean statements proved; 98 of 98 numbered statements covered, none open. No theorem
 is assumed: what is not in Mathlib is proved here or in the libraries named under [*What it builds on*](#what-it-builds-on). The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
 groups. [`OPEN.md`](OPEN.md) lists the 181 statements: 23 for the 19 items, 117 for numbered statements of the proof, and
-41 for statements in its running text. There is no `sorry` in this repository, and the only axioms are Lean's three standard ones. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
+41 for statements in its running text. There is no `sorry` in `MoT/` and `MoTWeld/`, and the only axioms are Lean's three standard ones. (The files `Challenge*.lean` in [`MoTAudit/`](MoTAudit)
+state theorems with `sorry` on purpose, to be compared with their proofs.) **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
 their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
 `MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md).
 
@@ -52,7 +53,8 @@ The names are in the namespace `MoT.Items` (`item_1_12_last`: `MoT.N23`). All ar
 
 The comment above each item says it in full; the written proof has a guide to the same differences at its beginning. In short:
 
-- **1.1** a marked point on the boundary is an access (a prime end), not a point of the plane.
+- **1.1** a marked point on the boundary is an access, given by nested open sets, not a point of the plane. Every prime end is one; the definition
+  admits more, for example a whole boundary arc as one mark.
 - **1.2** all positive weights, also the critical one; a side is its whole ordered chain of components.
 - **1.3** the statement that random walks on random triangulations have this limit is, as in the paper, not claimed.
 - **1.4, 1.5, 1.16, 1.17** "determined" refers to ordered tuples, and the order of beads is part of the data.
@@ -85,18 +87,20 @@ used by the statements are part of what a reader has to check; [`MoT/Items.lean`
 ```
 
 All sources are public, and the build starts from them; only the compiled files of Mathlib are downloaded. The whole build is more than
-36,000 modules, of which 3,847 are in this repository, and takes most of a day or longer. The workflow [`build`](.github/workflows/build.yml) does it on
+36,000 modules, of which 3,847 are in `MoT/` and `MoTWeld/`, and takes most of a day or longer. The workflow [`build`](.github/workflows/build.yml) does it on
 GitHub's machines, in parts, and then checks the axioms of the items and of all statements of [`OPEN.md`](OPEN.md)
 ([`scripts/ci/axioms.py`](scripts/ci/axioms.py)).
 
 ## What has been checked, and what not
 
-- **Proofs:** on 25 December 2026 all 3,847 files of this repository were compiled by Lean in one run, in a fresh clone (commit `0f8a228`; later commits
-  change no Lean file). For the two libraries below it the compiled files of an earlier complete build on the same machine were taken. After it
+- **Proofs:** on 25 December 2026 all 3,847 Lean files of `MoT` and `MoTWeld` were compiled by Lean in one run, in a fresh clone (commit `0f8a228`; later commits
+  change no Lean file in these two folders). For the two libraries below it the compiled files of an earlier complete build on the same machine were taken. After it
   the axioms of all statements of `OPEN.md` and the base of the frozen statements ([`frozen/`](frozen)) were checked. **The hosted build has not run to its end.**
 - **Statements:** compared with the paper and with the written proof by AI agents, by reading. No person has refereed them.
-- **Second kernel:** none. No comparator audit (which checks the statements against the proofs independently) and no other
-  proof checker has been run.
+- **Comparator** (checks with a second kernel that a statement written over Mathlib alone is the one which is proved): the folder [`MoTAudit/`](MoTAudit) has
+  the pairs for twelve statements. Those for 1.1, 1.2, 11.7, 14.3 and 23.5 were accepted on machines of the GitHub account nitromannitol, at
+  earlier commits; the runs at the present commit and on GitHub follow. Other statements have no pair yet, and no second
+  kernel has checked the whole library.
 - **The written proof:** read by AI reviewers only.
 
 ## The text
