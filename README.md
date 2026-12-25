@@ -6,7 +6,7 @@ is the same thing as two random continuum trees glued along their branches, a "m
 of correlated Brownian motions, and this pair determines both the surface and the curve. On the way they show how such
 surfaces can be cut along SLE curves and welded back together.
 The 19 numbered items of Section 1 of the paper are proved here, in Lean 4, all but the last sentence of Remark 1.12. The
-proof has 98 numbered statements of its own; 85 of them are covered so far and 13 are in work.
+proof has 98 numbered statements of its own; 87 of them are covered so far and 11 are in work.
 
 This repository is for a formalization in Lean 4 of Section 1 of Bertrand Duplantier, Jason Miller and
 Scott Sheffield, *Liouville quantum gravity as a mating of trees*
@@ -14,9 +14,9 @@ Scott Sheffield, *Liouville quantum gravity as a mating of trees*
 qualifications that the proof in [`paper/`](paper) makes to them. The last sentence of Remark 1.12, on the Euclidean analogue of
 Holden and Sun (statements 23.4 to 23.6 of the proof), is in work.
 
-**State (24 December 2026):** 164 Lean statements proved; 85 of 98 numbered statements covered, 13 in work. The goal is
+**State (24 December 2026):** 166 Lean statements proved; 87 of 98 numbered statements covered, 11 in work. The goal is
 that nothing is assumed beyond Mathlib. The folder [`MoT/`](MoT) has the proof as one Lean library, with the work of both
-groups. [`OPEN.md`](OPEN.md) lists the 164 statements: 22 for the 19 items, 101 for numbered statements of the proof, and
+groups. [`OPEN.md`](OPEN.md) lists the 166 statements: 22 for the 19 items, 103 for numbered statements of the proof, and
 41 for statements in its running text. There is no `sorry`, and the only axioms are Lean's three standard ones. **Start reading at [`MoT/Items.lean`](MoT/Items.lean)**: a table of the 19 items and of all words which
 their statements use; the items themselves, each with an explanation in words, are in `MoT/ItemsA.lean` to
 `MoT/ItemsD.lean`. How to build it: [`MoT/README.md`](MoT/README.md).
@@ -49,9 +49,7 @@ The names are in the namespace `MoT.Items`. All are proved with no axiom beyond 
 
 The numbered statements of the proof which are in work:
 
-- 11.5: convergence of the slit charts, in work
 - 11.7: SLE tends to critical curve, in work
-- 11.8: cutting at the critical weight, in work
 - 14.1: counting measure of real contacts, in work
 - 14.2: contact measure has finite mean, in work
 - 14.3: covariance of mean contact measure, in work

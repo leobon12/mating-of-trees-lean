@@ -313,10 +313,10 @@ D16.S	1	def	16.1	Upper and lower shore measure of a whole-plane curve on its tim
 11.2	1	anchor	11.2	Equal lengths on the forced finite slit	13-roots 179-224	11.S,11.M			proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	
 11.3	1	anchor	11.3	Joint zoom at the two preimages: W_w x W_2	13-roots 226-286	11.P			proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	
 11.4	1	anchor	11.4	Zoom at the tip: W_{w+2} with an independent complete curve	13-roots 288-311	11.T			proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	
-11.5	1	out	11.5	Convergence of the slit charts, boundary values included	14-joining 7-74					drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	In work for its own sake since 24 December 2026. replaced by 11.J (second reading: HOLDS); used only by 11.6 to 11.8
+11.5	1	out	11.5	Convergence of the slit charts, boundary values included	14-joining 7-74				proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	Lean n11_5 (MoT/Num/N11_5.lean). Not used: 11.J replaces it in the proof here.
 11.6	1	anchor	11.6	W>k/2: W_{w+2} cut by SLE_k(w-2) is W_w x W_2 with matching lengths	14-joining 76-165	11.C,12.N,13.C,4.S1			proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	
 11.7	1	out	11.7	SLE_k(rho) tends to the critical curve as rho decreases to k/2-2	15-critical 7-158					drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	In work for its own sake since 24 December 2026. not needed: 13.K replaces 11.8; only its hull bound is used later, node 11.H
-11.8	1	out	11.8	11.6 at the critical weight	15-critical 160-179					drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	In work for its own sake since 24 December 2026. follows from 13.A with 13.K; no later section cites it
+11.8	1	out	11.8	11.6 at the critical weight	15-critical 160-179				proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	Lean n11_8 (MoT/Num/N11_8.lean), from 13.A with 13.K. No later section cites it.
 12.1	1	anchor	12.1	Chords and whole-plane traces have area zero and are locally removable	16-inverse 41-133	12.R3,12.R4			proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	BORDER (17, 23)
 12.2	1	anchor	12.2	Two welded configurations with the same ordered chains agree up to dilation; measurable form	16-inverse 175-240	12.E2,12.E3,13.C0			proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	
 13.1	1	anchor	13.1	Auxiliary laws P_w; cuts (2,w) and (u,2-u)	17-splits 69-213	13.A,13.B,13.I,13.K			proved	drafts/MoT/Anc*.lean, drafts/MoT/Anc*.lean	

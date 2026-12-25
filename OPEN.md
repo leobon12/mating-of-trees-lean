@@ -3,7 +3,7 @@
 This list is written by a program. In this tree the word `sorry` stands only at the statements of this list, once at each. Everything
 else is proved from them.
 
-**0 open statements.** Of 164 numbered statements 164 are proved completely, 0 rest on open ones.
+**0 open statements.** Of 166 numbered statements 166 are proved completely, 0 rest on open ones.
 
 "Id" is the number of the piece in the table of the whole proof (`docs/map.tsv`), or the number in the text. "Above" is the number of the
 numbered statements which rest on the open one (a numbered statement which is open itself counts too).
@@ -103,7 +103,9 @@ This list is about the tree `MoT/`.
 | `MoT.Anc.anc_11_2` | `MoT/Anc_11_2.lean` | proved |
 | `MoT.Anc.anc_11_3` | `MoT/Anc_11_3.lean` | proved |
 | `MoT.Anc.anc_11_4` | `MoT/Anc_11_4.lean` | proved |
+| `MoT.Num.n11_5` | `MoT/Num/N11_5.lean` | proved |
 | `MoT.Anc.anc_11_6` | `MoT/Anc_11_6.lean` | proved |
+| `MoT.Num.n11_8` | `MoT/Num/N11_8.lean` | proved |
 | `MoT.Anc.anc_12_1` | `MoT/Anc_12_1.lean` | proved |
 | `MoT.Anc.anc_12_2` | `MoT/Anc_12_2.lean` | proved |
 | `MoT.Anc.anc_13_1` | `MoT/Anc_13_1.lean` | proved |
