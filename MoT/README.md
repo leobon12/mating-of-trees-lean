@@ -12,8 +12,8 @@ states and where it is in the text. Everything else is proved from these stateme
 The files and `OPEN.md` are written by a program, except the folder `MoT/Num/`, its lines in `OPEN.md` and the three files `MoT/Pf/N23_4_*.lean`. Do not edit them here: a change would be lost the next time. When a proof is finished, the
 `sorry` disappears and the line in `OPEN.md` goes away.
 
-The folder [`Num/`](Num) has the numbered statements 11.5, 11.8, 14.1, 14.2, 14.4, 15.2, 15.3, 18.2, 23.4, 24.7, 24.8, 24.9, 24.10, 25.3 and 25.4 (`MoT.Num.n11_5` and so on; `MoT.N14.n14_1`, `n14_2`, `n14_4` and
-`MoT.N23.n23_4` for Section 14 and 23.4), which no file outside it uses, and of 14.3 the covariance and the density (`MoT.N14.n14_3_cov`, `n14_3_mean`). For each
+The folder [`Num/`](Num) has the numbered statements 11.5, 11.8, 14.1, 14.2, 14.3, 14.4, 15.2, 15.3, 18.2, 23.4, 24.7, 24.8, 24.9, 24.10, 25.3 and 25.4 (`MoT.Num.n11_5` and so on; `MoT.N14.n14_1`, `n14_2`, `n14_3_cov` with `n14_3`, `n14_4` and
+`MoT.N23.n23_4` for Section 14 and 23.4), which no file outside it uses. For each
 one the statement is in the file with its number, the definitions made for it in `...Def.lean`, and the other files with the number are parts of the proof.
 
 ## Building

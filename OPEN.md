@@ -3,7 +3,7 @@
 This list is written by a program. In this tree the word `sorry` stands only at the statements of this list, once at each. Everything
 else is proved from them.
 
-**0 open statements.** Of 172 numbered statements 172 are proved completely, 0 rest on open ones.
+**0 open statements.** Of 174 numbered statements 174 are proved completely, 0 rest on open ones.
 
 "Id" is the number of the piece in the table of the whole proof (`docs/map.tsv`), or the number in the text. "Above" is the number of the
 numbered statements which rest on the open one (a numbered statement which is open itself counts too).
@@ -114,6 +114,8 @@ This list is about the tree `MoT/`.
 | `MoT.Anc.anc_13_4` | `MoT/Anc_13_4.lean` | proved |
 | `MoT.N14.n14_1` | `MoT/Num/N14_1.lean` | proved |
 | `MoT.N14.n14_2` | `MoT/Num/N14_2.lean` | proved |
+| `MoT.N14.n14_3_cov` | `MoT/Num/N14_3Cov.lean` | proved |
+| `MoT.N14.n14_3` | `MoT/Num/N14_3.lean` | proved |
 | `MoT.N14.n14_4` | `MoT/Num/N14_4.lean` | proved |
 | `MoT.Anc.anc_15_text_fan` | `MoT/Anc_15_text.lean` | proved |
 | `MoT.Anc.anc_15_text_kernel` | `MoT/Anc_15_text.lean` | proved |
@@ -249,8 +251,8 @@ Fuller wordings of numbered statements, and theorems which no numbered statement
 | `MoT.Full.thm27_6` | `MoT/FullG.lean` | proved |
 | `MoT.Full.thm35_2_law` | `MoT/FullVF.lean` | proved |
 | `MoT.Full.weldable_dilate` | `MoT/FullVC.lean` | proved |
-| `MoT.N14.n14_3_cov` | `MoT/Num/N14_3Cov.lean` | proved |
 | `MoT.N14.n14_3_mean` | `MoT/Num/N14_3Mean.lean` | proved |
+| `MoT.N14.n14_3_4` | `MoT/Num/N14_Root.lean` | proved |
 | `MoT.S02CL.coneExc_limit` | `MoT/S02CL.lean` | proved |
 | `MoT.S02CL.coneExc_spec` | `MoT/S02CL.lean` | proved |
 | `MoT.S02CL.existsUnique_coneExc` | `MoT/S02CL.lean` | proved |
