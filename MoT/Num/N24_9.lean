@@ -1,5 +1,6 @@
 import MoT.Num.N24_9Records
 import MoT.Num.N24_9Measurable
+import MoT.Num.N24_9Joining
 
 /-!
 # 24.9: a local interval test
@@ -11,7 +12,9 @@ The image between two seeds is the closure of the seeds of a dense list which ar
 colour the two arms stay in `V` or have a common tail from before their exits from `V` on, so by 24.8 any two samples with the same restriction, of the same disk or of two disks, have the same image; a closed
 set which is constant on the fibres of the restriction is a measurable function of it.
 
-Here: `hits`, the events "the record meets `U`" in terms of the times of the visits; `one_host`, the rule for one disk; and the theorem.
+The sentence on the joining arcs: they are in the image itself, for every disk and every pair of seeds (`arcs_ae` in `N24_9Joining`).
+
+Here: `hits`, the events "the record meets `U`" in terms of the times of the visits; `one_host`, the rule for one disk; `record_text`, the record with the condition on the arcs; and the theorem.
 -/
 
 set_option autoImplicit false
@@ -157,22 +160,33 @@ theorem one_host (hK : K ∈ Ioo (4 : ℝ) 8) (hV : RoundCap V) (hV' : RoundCap 
   choose T t1 t2 using one
   exact ⟨T, t1, ae_all_iff.2 fun i => ae_all_iff.2 fun j => t2 i j⟩
 
+/-- **The record of the text**, with the condition on the arcs, is almost surely the record `DiskHost.record`. -/
+theorem record_text (hK : K ∈ Ioo (4 : ℝ) 8) (hE : E.Valid) (hz : ∀ i, z i ∈ Metric.ball (0 : ℂ) 1) :
+    ∀ᵐ g ∂Word.bare.field K, ∀ i j, E.record K V (z i) (z j) g =
+      if E.image K (z i) (z j) g ⊆ V ∧ ∀ s : Side, joinArc E K s (z i) (z j) g ⊆ pt '' V then E.image K (z i) (z j) g else ∅ := by
+  filter_upwards [arcs_ae hK hE hz] with g hg i j
+  unfold DiskHost.record
+  exact if_congr ⟨fun h => ⟨h, fun s => (hg i j s).trans (image_mono h)⟩, fun h => h.1⟩ rfl rfl
+
 end N24_9
 
 open N24_8 N24_9
 
 /-- **24.9.** `K = 16/γ² ∈ (4, 8)`; caps, disks with two ends and seeds as in 24.8. The record of two seeds is the closed image of the filling between their visits if this image is in `V`, and the cemetery
 symbol otherwise. (1) For each choice of the ends the records of all pairs of distinct seeds are measurable from the field on `V' ∩ 𝔻`, up to null sets. (2) For two disks with the same bank on `V'` the rules
-agree at almost every restriction, for every law absolutely continuous with respect to both restriction laws, jointly for all pairs.
-
-The text asks for the record also that the two arcs which join the seeds are in `V`. This condition is not written, because by the text itself it holds whenever the image is in `V`
-(see `DiskHost.record`). -/
+agree at almost every restriction, for every law absolutely continuous with respect to both restriction laws, jointly for all pairs. (3) "The arc condition is automatic if `I ⊂ V`": almost surely, for all
+pairs of distinct seeds, if the closed image `I` is in `V`, then the two joining arcs (`joinArc`, one for each colour), with the pieces of the matching walls between them, are in `V`. The text asks this of the
+arcs for the record; by (3) the record without this condition, `DiskHost.record`, is almost surely the record of the text (`N24_9.record_text`). -/
 theorem n24_9 (K : ℝ) (hK : K ∈ Ioo (4 : ℝ) 8) (V V' : Set ℂ) (hV : RoundCap V) (hV' : RoundCap V') (hVV : closure V ⊆ V') (z : ℕ → ℂ)
     (hz : ∀ i, z i ∈ V ∩ Metric.ball 0 1) :
     (∀ E : DiskHost, EndsOff E V' → ∃ T, ReadsRecords K V V' E z T) ∧
-    ∀ E₁ E₂ : DiskHost, EndsOff E₁ V' → EndsOff E₂ V' → SameBank E₁ E₂ V' → ∀ T₁ T₂, ReadsRecords K V V' E₁ z T₁ → ReadsRecords K V V' E₂ z T₂ →
-      ∀ ν : Measure (Fld (win V')), ν ≪ E₁.restrLaw K V' → ν ≪ E₂.restrLaw K V' → ∀ᵐ x ∂ν, ∀ i j, z i ≠ z j → T₁ i j x = T₂ i j x := by
-  refine ⟨fun E hE => one_host hK hV hV' hVV hz hE, fun E₁ E₂ h₁ h₂ hE T₁ T₂ R₁ R₂ ν hν₁ hν₂ => ?_⟩
+    (∀ E₁ E₂ : DiskHost, EndsOff E₁ V' → EndsOff E₂ V' → SameBank E₁ E₂ V' → ∀ T₁ T₂, ReadsRecords K V V' E₁ z T₁ → ReadsRecords K V V' E₂ z T₂ →
+      ∀ ν : Measure (Fld (win V')), ν ≪ E₁.restrLaw K V' → ν ≪ E₂.restrLaw K V' → ∀ᵐ x ∂ν, ∀ i j, z i ≠ z j → T₁ i j x = T₂ i j x) ∧
+    ∀ E : DiskHost, EndsOff E V' → ∀ᵐ g ∂Word.bare.field K, ∀ i j, z i ≠ z j → E.image K (z i) (z j) g ⊆ V → ∀ s : Side, joinArc E K s (z i) (z j) g ⊆ pt '' V := by
+  refine ⟨fun E hE => one_host hK hV hV' hVV hz hE, fun E₁ E₂ h₁ h₂ hE T₁ T₂ R₁ R₂ ν hν₁ hν₂ => ?_, fun E hE => ?_⟩
+  swap
+  · filter_upwards [arcs_ae hK hE.1 fun i => (hz i).2] with g hg i j _ h s
+    exact (hg i j s).trans (image_mono h)
   have hP : IsProbabilityMeasure (Word.bare.field K) := N7_1F.isProb_word K .bare
   obtain ⟨ζ, hζ, hi, hζz⟩ := exists_list fun i => (hz i).2
   choose a ha using hζz
