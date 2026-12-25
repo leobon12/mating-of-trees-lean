@@ -59,7 +59,8 @@ The comment above each item says it in full; the written proof has a guide to th
 - **1.9** a half is cut open along its banks; the curve in the past half is read backwards.
 - **1.10** the whole range, also κ′ > 8.
 - **1.11** the scale of the embedding is fixed (`item_1_11_scale`); `item_1_11_halves` is an addition.
-- **1.12** the last sentence, on a theorem of another paper, is a statement of its own; the curve is recovered up to a rotation.
+- **1.12** the last sentence, on a theorem of another paper, is a statement of its own, for the whole plane;
+  the curve is recovered up to a rotation.
 - **1.13** the range of γ is that of Section 1.4.2 of the paper.
 - **1.14** two clauses are added which show that the definition does not depend on auxiliary data; the gluing is
   constructed, and the weight in the left and right statement is positive.

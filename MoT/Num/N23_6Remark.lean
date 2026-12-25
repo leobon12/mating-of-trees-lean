@@ -36,7 +36,8 @@ about `0`.
 whose two values at each fixed time are almost surely the net Minkowski contents, of dimension `1 + 2/κ'`, of the left and of the right
 frontier ray. 2. For every such pair one Borel function `G` of the pair gives almost surely the curve, up to a rotation.
 
-*Difference from the paper.* The rotation is not mentioned there. It cannot be left out: contents, and the law of the curve, do not change
+*Differences from the paper.* The remark speaks of a Euclidean domain; here it is the whole plane, the case of the theorem of Holden and
+Sun. The rotation is not mentioned in the remark. It cannot be left out: contents, and the law of the curve, do not change
 under a rotation. -/
 theorem item_1_12_last (γ : ℝ) (hγ : γ ∈ Ioo 0 2) :
     (∃ H : Contour → ℝ → ℝ × ℝ, IsContentPair γ H) ∧
