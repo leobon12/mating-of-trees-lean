@@ -150,7 +150,12 @@ All 11 statements are true as written, for 2 < k < 4. Seven small gaps, all repa
 32.1 uses 2.2, which is stated only for continuous paths without marks; 2.2 has to be stated for paths with jumps.
 A new proof of 31.1 by unique welding makes 29.2 and Section 30 unnecessary, and 33.1 follows from the stable process
 alone (report, 2.1 and 2.2). Both were read by a second person, repaired, and are proved in Lean. The clauses of 29.2 are proved for
-their own sake; 30.1 is left out.
+their own sake, and so is 30.1 (`MoT/Num/N30_1.lean`).
+
+30.1 is true as written; the proof in Lean goes another way than the text. The bound (eq:smallcap) at time one is proved as in the text (Kahane's comparison, one-point
+bound, Gaussian sum); for small times it follows by dilation. After that no Palm formula (eq:oldtilt), no inverse clock and no tightness is used, but the stationary
+clock: the pair cut at a fixed time has the law of the pair, and the weighted clock e^{-c C_t} m_H(dt) is a cocycle, so (eq:palmordinary) is, exactly and for every n, n times the
+same integral over (0, 1/n]. A Gaussian change of measure in this small cell gives the field, and the independence of the cell from the continuation gives the chord.
 
 ## Section 24 (group L, 24 December)
 
