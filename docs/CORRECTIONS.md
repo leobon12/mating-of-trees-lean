@@ -47,6 +47,10 @@ Two shorter ways are proposed, **not yet read by a second person**: 15.4 without
 the local time of the driver (report, 2.1); 16.1 from the pair of rays of nodes 74.0 and 77.1 (report, 2.4). The proofs
 of the text are right and remain the fallback. Lines 433 to 760 of part 22 are not needed, because node 76.6 is proved.
 
+15.2 and 15.3 are proved in Lean for their own sake (`MoT/Num/`), from 14.1, 14.3 and 14.4, by other proofs than the text. Of 14.3 only the density of the mean measure
+(`eq:density`) is used, not the formula after a reset; of 14.4 only the density of the contact. 15.3 follows from 15.2: the bound there is uniform in the event
+and holds for all large heights at once, and `P_w` and `W_w` are equal, so the average over the height has the same limit.
+
 ## Section 23 (group L, 24 December)
 
 All six statements are true as written, for all 0 < k < 4. Eight gaps, all repaired in the report; none touches a

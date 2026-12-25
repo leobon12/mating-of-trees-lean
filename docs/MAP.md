@@ -243,7 +243,7 @@ No numbered statement.
 | 23.1 | Every curve interval image of diameter D contains a disk of radius D^{5/4}/C, C with all moments | 20.1 | 3 | IG4:locality of the graph ed.15474-15505,18680-18687,19177-19223,23065-23142 | 164 | 4 |
 | 23.2 | Expected sum of (diam/capacity)^3 over a partition tends to zero | 3.2, 23.1 | 4 | – | 63 | 1 |
 | 23.3 | Z determines curve and field up to rotation; each half from its own path (DMS 1.11), with counterexample **[DMS 1.11 1.12]** | 3.3, 19.1, 19.2, 21.2, 23.2 | 4, 5, 17, 22 | CL:Efron-Stein (proved), area theorem | 256 | 1 |
-| 23.4 | **In work.** In Euclidean area time the two closed relations determine the curve up to rotation (part of DMS 1.12) **[DMS 1.12]** | 20.1, 21.2, 23.1 | 3, 17 | – | 226 | 1 |
+| 23.4 | In Euclidean area time the two closed relations determine the curve up to rotation (part of DMS 1.12) **[DMS 1.12]** | 20.1, 21.2, 23.1 | 3, 17 | – | 226 | 1 |
 | 23.5 | **In work.** LQG chaos on Minkowski content of the chord = constant times quantum length | 3.1, 11.1, 11.6, 12.1 | 3, 11, 18 | CL:Lawler-Rezaei Minkowski content (Thms 1.1, 3.1, Prop 3.3) | 121 | 1 |
 | 23.6 | **In work.** The pair of Minkowski lengths of Holden-Sun is continuous and determines the curve (part of DMS 1.12) **[DMS 1.12]** | 12.1, 18.1, 20.1, 23.4, 23.5 | 3, 4, 17, 18, 20, 23 | IG4:ed.18153ff,18680-19026 | 213 | 0 |
 
