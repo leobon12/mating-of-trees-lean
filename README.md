@@ -91,9 +91,9 @@ GitHub's machines, in parts, and then checks the axioms of the items and of all 
 
 ## What has been checked, and what not
 
-- **Proofs:** every file was compiled by Lean on the machines of the two groups, the later ones file by file. The last build of everything in one
-  run was made with 87 of the 98 statements (commit `25b405e`). Not all files have
-  been compiled yet with the library commit which is pinned now, and **the hosted build has not run to its end.**
+- **Proofs:** on 25 December 2026 all 3,847 files of this repository were compiled by Lean in one run, in a fresh clone (commit `0f8a228`; later commits
+  change no Lean file). For the two libraries below it the compiled files of an earlier complete build on the same machine were taken. After it
+  the axioms of all statements of `OPEN.md` and the base of the frozen statements ([`frozen/`](frozen)) were checked. **The hosted build has not run to its end.**
 - **Statements:** compared with the paper and with the written proof by AI agents, by reading. No person has refereed them.
 - **Second kernel:** none. No comparator audit (which checks the statements against the proofs independently) and no other
   proof checker has been run.
