@@ -46,7 +46,7 @@ stop() { # after run has returned $1, which is not 0
 cleaner=$!
 trap 'kill "$cleaner" 2>/dev/null' EXIT
 
-mapfile -t libraries < <(grep -rhoE --include='*.lean' '^(public )?import +[A-Za-z][^ ]*' MoT MoTWeld | awk '{print $NF}' |
+mapfile -t libraries < <(grep -rhoE --include='*.lean' '^(public )?import +[A-Za-z][^ ]* *$' MoT MoTWeld | awk '{print $NF}' |
   grep -vE '^(MoT|MoTWeld|Mathlib|Lean|Std|Init|Batteries|Aesop|Qq|Plausible|ProofWidgets)(\.|$)' | sort -u)
 [ "${#libraries[@]}" -gt 0 ] || { echo 'found no import of the other libraries' >&2; exit 1; }
 echo "The files import ${#libraries[@]} modules of the other libraries."
