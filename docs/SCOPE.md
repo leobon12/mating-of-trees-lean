@@ -1,6 +1,6 @@
 # Scope
 
-163 Lean statements proved; 84 of 98 numbered statements covered, 14 in work:
+164 Lean statements proved; 85 of 98 numbered statements covered, 13 in work:
 
 - 11.5: convergence of the slit charts, in work
 - 11.7: SLE tends to critical curve, in work
@@ -14,11 +14,9 @@
 - 23.4: reconstruction in the Euclidean setting, in work
 - 23.5: chaos on the chord's content, in work
 - 23.6: Minkowski lengths determine the curve, in work
-- 24.9: interval images determined by field, in work
 - 30.1: field seen at typical time, in work
 
-The Lean statement of 24.9 is in the separate folder [`MoTNum/`](../MoTNum/README.md), with `sorry`. The proofs of 18.2, 24.7, 24.8, 24.10, 25.3
-and 25.4, which nothing else here uses, are in [`MoT/Num/`](../MoT/Num).
+The proofs of 18.2, 24.7, 24.8, 24.9, 24.10, 25.3 and 25.4, which nothing else here uses, are in [`MoT/Num/`](../MoT/Num).
 
 Clauses of the text which stand in further theorems, not in the numbered ones: in 1.14 the glued space is the quotient of the text,
 Hausdorff, with closed pieces embedded (`S14HS`), and left and right forested wedges are told apart almost surely and exchanged by a reflection

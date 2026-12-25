@@ -9,12 +9,11 @@ states and where it is in the text. Everything else is proved from these stateme
 - A result which `OPEN.md` calls proved uses only the three standard axioms of Lean: `propext`, `Classical.choice`, `Quot.sound`. A result
   which rests on open statements shows `sorryAx` too.
 
-The files and `OPEN.md` are written by a program, except the folder `MoT/Num/` and its six lines in `OPEN.md`. Do not edit them here: a change would be lost the next time. When a proof is finished, the
+The files and `OPEN.md` are written by a program, except the folder `MoT/Num/` and its seven lines in `OPEN.md`. Do not edit them here: a change would be lost the next time. When a proof is finished, the
 `sorry` disappears and the line in `OPEN.md` goes away.
 
-The folder [`Num/`](Num) has the numbered statements 18.2, 24.7, 24.8, 24.10, 25.3 and 25.4 (`MoT.Num.n18_2`, `n24_7`, `n24_8`, `n24_10`, `n25_3`, `n25_4`), which no other file uses. For each
+The folder [`Num/`](Num) has the numbered statements 18.2, 24.7, 24.8, 24.9, 24.10, 25.3 and 25.4 (`MoT.Num.n18_2`, `n24_7`, `n24_8`, `n24_9`, `n24_10`, `n25_3`, `n25_4`), which no other file uses. For each
 one the statement is in the file with its number, the definitions made for it in `...Def.lean`, and the other files with the number are parts of the proof.
-The statements which are typed and still open are outside this tree, in [`MoTNum/`](../MoTNum/README.md); a statement moves to `Num/` when it is proved.
 
 ## Building
 

@@ -20,8 +20,9 @@ namespace DiskHost
 def image (E : DiskHost) (K : ℝ) (z z' : ℂ) (g : HField) : Set ℂ :=
   pt ⁻¹' ((E.fill K g).run '' uIcc ((E.fill K g).firstTime {pt z}) ((E.fill K g).firstTime {pt z'}))
 
-/-- **The record of 24.9**: the closed image if it is in `V`, otherwise the empty set, which is the cemetery symbol (an image has the two seeds). The condition of the text on
-the joining arcs is not written: by the text it holds whenever the image is in `V`. -/
+/-- **The record of 24.9**: the closed image if it is in `V`, otherwise the empty set, which is the cemetery symbol (an image has the two seeds). The text asks also that the
+two arcs which join the seeds, with the pieces of the matching walls between them, are in `V`. This condition is not written here, because it is no restriction: the
+lemma of the text says itself that it holds whenever the image is in `V`. (That remark is not proved in Lean.) -/
 def record (E : DiskHost) (K : ℝ) (V : Set ℂ) (z z' : ℂ) (g : HField) : Set ℂ := if E.image K z z' g ⊆ V then E.image K z z' g else ∅
 
 end DiskHost

@@ -3,13 +3,12 @@
 This list is written by a program. In this tree the word `sorry` stands only at the statements of this list, once at each. Everything
 else is proved from them.
 
-**0 open statements.** Of 163 numbered statements 163 are proved completely, 0 rest on open ones.
+**0 open statements.** Of 164 numbered statements 164 are proved completely, 0 rest on open ones.
 
 "Id" is the number of the piece in the table of the whole proof (`docs/map.tsv`), or the number in the text. "Above" is the number of the
 numbered statements which rest on the open one (a numbered statement which is open itself counts too).
 
-This list is about the tree `MoT/`. One more statement of the text, 24.9, is typed and open in the separate folder
-[`MoTNum/`](MoTNum/README.md); nothing in `MoT/` imports that folder.
+This list is about the tree `MoT/`.
 
 | Above | Id | Lean name | File | What it says |
 |---|---|---|---|---|
@@ -146,6 +145,7 @@ This list is about the tree `MoT/`. One more statement of the text, 24.9, is typ
 | `MoT.Sk24t.thm24_6` | `MoT/Sk24tJoin.lean` | proved |
 | `MoT.Num.n24_7` | `MoT/Num/N24_7.lean` | proved |
 | `MoT.Num.n24_8` | `MoT/Num/N24_8.lean` | proved |
+| `MoT.Num.n24_9` | `MoT/Num/N24_9.lean` | proved |
 | `MoT.Num.n24_10` | `MoT/Num/N24_10.lean` | proved |
 | `MoT.Sk25.thm25_1` | `MoT/Sk25Join.lean` | proved |
 | `MoT.Sk25.thm25_2` | `MoT/Sk25JoinB.lean` | proved |
