@@ -1,4 +1,4 @@
-import MoT.Num.N23_C4Def
+import MoT.Num.N23_C4CaseB1
 
 /-! # Case B, the main part
 
@@ -24,6 +24,6 @@ theorem caseB_main {κ η c₀ C₀ α : ℝ} (hη : FarRange κ η) (hη2 : 2 *
       |e₁ ^ (-(1 - κ / 8)) * P.real {ω | MainB D f (drive κ B ω) z w c c₁ e ∧ Hits D f (drive κ B ω) w e₁} -
           e₂ ^ (-(1 - κ / 8)) * P.real {ω | MainB D f (drive κ B ω) z w c c₁ e ∧ Hits D f (drive κ B ω) w e₂}| ≤
         C * (c₁ ^ (-(1 - κ / 8)) * (e₁ / c₁) ^ α * (e * c₁) ^ (1 - κ / 8 - η) * (1 + ‖z - w‖ ^ (-(1 - κ / 8)))) := by
-  sorry
+  exact caseB_main_proof hη hη2 h1
 
 end MoT.N23
