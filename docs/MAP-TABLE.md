@@ -14,7 +14,7 @@ It joins the pieces of the twelve readings in [`reading/`](history/reading/) wit
 | `lines` | estimate of the reader; rough |
 | `state` | `proved` (743 rows): in Lean, and nothing on which it rests is open; `not needed` (5 rows): not proved as stated, and used by nothing; empty: a definition, or a remark outside the proof |
 | `reading` | where the piece is described |
-| `note` | written while the work went on (24 December 2026): "in work", "open", "drafts/" there are old, the column `state` is not. `GAP`: something the proof needs and no reading had as a piece; `SHORTCUT`; `BORDER`: the other half uses it |
+| `note` | written while the work went on (24 December 2026): "in work", "open", "drafts/" there are old, the column `state` is not. `GAP`: something the proof needs and no reading had as a piece; `SHORTCUT`; `BORDER`: the other half uses it. `proved` at a node means that the theorems listed for it are proved without an open premise and that the numbered statements it was planned for are proved; the wording of each node was not compared with its theorems one by one |
 
 **Checked by a script:** every name in `uses` is a row, there is no circle, every item has its proof below it, nothing that is `out` is used.
 **Not yet checked:** that no edge and no piece is missing. This needs a reader who compares the table with the text.
