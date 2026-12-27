@@ -82,7 +82,18 @@ jobs:
           # changes the machine: only on a machine which GitHub itself provides for one run
           if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
             sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+            # What is moved to the swap stays in the memory, compressed, as long as there is room.
+            for s in compressor=zstd max_pool_percent=50 enabled=1; do
+              echo "${s#*=}" | sudo tee "/sys/module/zswap/parameters/${s%%=*}" > /dev/null || true
+            done
+            sudo sysctl -q vm.page-cluster=0
             sudo fallocate -l 16G /swap.lean && sudo chmod 600 /swap.lean && sudo mkswap -q /swap.lean && sudo swapon /swap.lean
+            # Lean reads small pieces all over the compiled files. With the usual setting (128 KB) the system reads nearly all of
+            # the files, and drops them again when the memory is full.
+            for q in /sys/block/sd*/queue/read_ahead_kb /sys/block/nvme*/queue/read_ahead_kb; do
+              if [ -e "$q" ]; then echo 16 | sudo tee "$q" > /dev/null; fi
+            done
+            grep -s . /sys/module/zswap/parameters/* /sys/block/*/queue/read_ahead_kb || true
           fi
           df -h /; free -g
       - name: Install elan and the toolchain named in lean-toolchain
@@ -220,8 +231,9 @@ jobs:
               -E COMPARATOR_NANODA="$COMPARATOR_NANODA" \
               -- "$(command -v lake)" env "$COMPARATOR_BIN" "$1" 2>&1 | tee "$2"
           }
-          # memory and swap in use, every ten seconds, for the summary
-          while true; do free -m | awk '/^Mem:/ { m = $3 } /^Swap:/ { s = $3 } END { print m, s }'; sleep 10; done > "$out/memory.txt" &
+          # memory and swap in use, and of the swap the part kept in memory, compressed and before (MB), every ten seconds, for the summary
+          while true; do free -m | awk '/^Mem:/ { m = $3 } /^Swap:/ { s = $3 } END { print m, s }' | tr '\n' ' '
+            awk '/^Zswap:/ { z = $2 } /^Zswapped:/ { y = $2 } END { print int(z / 1024), int(y / 1024) }' /proc/meminfo; sleep 10; done > "$out/memory.txt" &
           sampler=$!
           trap 'kill "$sampler"' EXIT
           echo "wrong copy: started $(date -u +%H:%MZ)" >> "$out/times.txt"
