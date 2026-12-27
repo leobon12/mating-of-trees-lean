@@ -3,9 +3,10 @@ name: "comparator: statements restated over Mathlib against their proofs"
 # Each folder of MoTAudit/ with a comparator.json is a pair: Challenge.lean states theorems with `sorry`, over definitions
 # copied from the library (MoTAudit/Defs*.lean, which import Mathlib only), and Solution.lean proves the same statements from
 # the library. leanprover/comparator checks, with two kernels, that the statements and every constant they use agree and that
-# the proofs use the three standard axioms. ChallengeWrong.lean is the challenge with one place changed on purpose: each job
-# compares it first, and it must be refused. There is one job for each pair, so that one which runs out of memory or time
-# does not hide the others; the summary of a job gives its times, memory and disk. The last job succeeds only if every pair did.
+# the proofs use the three standard axioms. ChallengeWrong.lean is the challenge with one place changed on purpose, and it must
+# be refused. There are two jobs for each pair, one for the wrong copy and one for the pair, so that each comparison has the
+# whole time of a job, and one which runs out of memory or time does not hide the others; the summary of a job gives its
+# times, memory and disk. The last job succeeds only if every job did.
 #
 # The compiled library is taken from a run of the build workflow: its caches, and its parts (kept for three days).
 # It starts after a green build of main in a public repository, and by hand. In a private repository nothing starts by itself.
@@ -62,7 +63,7 @@ jobs:
           EOF
 
   pair:
-    name: ${{ matrix.pair }}
+    name: ${{ matrix.pair }} (${{ matrix.copy }})
     needs: list
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -70,6 +71,7 @@ jobs:
       fail-fast: false
       matrix:
         pair: ${{ fromJSON(needs.list.outputs.pairs) }}
+        copy: [pair, wrong copy]
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -193,10 +195,11 @@ jobs:
             fi
           fi
           df -h /; free -g
-      - name: Compare, the wrong copy first
+      - name: Compare
         shell: bash
         env:
           PAIR: ${{ matrix.pair }}
+          COPY: ${{ matrix.copy }}
         run: |
           set -euo pipefail
           test "${GITHUB_ACTIONS:-}" = true && test "${RUNNER_ENVIRONMENT:-}" = github-hosted
@@ -236,32 +239,36 @@ jobs:
             awk '/^Zswap:/ { z = $2 } /^Zswapped:/ { y = $2 } END { print int(z / 1024), int(y / 1024) }' /proc/meminfo; sleep 10; done > "$out/memory.txt" &
           sampler=$!
           trap 'kill "$sampler"' EXIT
-          echo "wrong copy: started $(date -u +%H:%MZ)" >> "$out/times.txt"
-          start=$SECONDS
-          if compare "$out/wrong.json" "$out/wrong.log"; then
-            echo "::error::The wrong copy was accepted."; exit 1
-          fi
-          if ! grep -qE "does not match between challenge and target|statement do not match" "$out/wrong.log"; then
-            echo "::error::The wrong copy failed, but not because of the difference."; exit 1
-          fi
-          echo "wrong copy: refused, as it has to be, in $((SECONDS - start)) s" | tee -a "$out/times.txt"
-          echo "$PAIR: started $(date -u +%H:%MZ)" >> "$out/times.txt"
-          start=$SECONDS
-          if compare "$out/$PAIR.json" "$out/$PAIR.log" && grep -Fxq 'Your solution is okay!' "$out/$PAIR.log"; then
-            echo "$PAIR: OK in $((SECONDS - start)) s" | tee -a "$out/times.txt"
+          if [ "$COPY" = "wrong copy" ]; then
+            echo "wrong copy: started $(date -u +%H:%MZ)" >> "$out/times.txt"
+            start=$SECONDS
+            if compare "$out/wrong.json" "$out/wrong.log"; then
+              echo "::error::The wrong copy was accepted."; exit 1
+            fi
+            if ! grep -qE "does not match between challenge and target|statement do not match" "$out/wrong.log"; then
+              echo "::error::The wrong copy failed, but not because of the difference."; exit 1
+            fi
+            echo "wrong copy: refused, as it has to be, in $((SECONDS - start)) s" | tee -a "$out/times.txt"
           else
-            echo "$PAIR: FAILED after $((SECONDS - start)) s" | tee -a "$out/times.txt"
-            exit 1
+            echo "$PAIR: started $(date -u +%H:%MZ)" >> "$out/times.txt"
+            start=$SECONDS
+            if compare "$out/$PAIR.json" "$out/$PAIR.log" && grep -Fxq 'Your solution is okay!' "$out/$PAIR.log"; then
+              echo "$PAIR: OK in $((SECONDS - start)) s" | tee -a "$out/times.txt"
+            else
+              echo "$PAIR: FAILED after $((SECONDS - start)) s" | tee -a "$out/times.txt"
+              exit 1
+            fi
           fi
       - name: Times, memory and disk, into the job summary
         if: always()
         shell: bash
         env:
           PAIR: ${{ matrix.pair }}
+          COPY: ${{ matrix.copy }}
         run: |
           out="$RUNNER_TEMP/audit"
           {
-            echo "### $PAIR"
+            echo "### $PAIR ($COPY)"
             echo '```'
             cat "$out/times.txt" 2>/dev/null || echo "the comparison was not reached"
             awk '$1 + $2 > a { a = $1 + $2; m = $1; s = $2 } END { if (NR) print "peak while comparing: " m " MB of memory, " s " MB of swap" }' "$out/memory.txt" 2>/dev/null || true
@@ -273,7 +280,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: comparator-logs-${{ matrix.pair }}
+          name: comparator-logs-${{ matrix.pair }}-${{ matrix.copy }}
           path: ${{ runner.temp }}/audit/
           if-no-files-found: warn
 
