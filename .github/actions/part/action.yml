@@ -24,6 +24,11 @@ runs:
         if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           sudo fallocate -l 16G /swap.lean && sudo chmod 600 /swap.lean && sudo mkswap -q /swap.lean && sudo swapon /swap.lean
+          # Lean reads small pieces all over the compiled files. With the usual setting (128 KB) the system reads nearly all of
+          # the files, for each file again when the memory is full. Measured: 14 GB read for one file, 4 GB with less read-ahead.
+          for q in /sys/block/sd*/queue/read_ahead_kb /sys/block/nvme*/queue/read_ahead_kb; do
+            if [ -e "$q" ]; then echo 16 | sudo tee "$q" > /dev/null; fi
+          done
         fi
         df -h /; free -g
     - name: Install elan and the toolchain named in lean-toolchain
